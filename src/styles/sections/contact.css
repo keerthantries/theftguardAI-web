@@ -1,0 +1,179 @@
+/* Contact + form
+   Extracted from the original single-file build; visual output unchanged. */
+
+/* contact */
+.cgrid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .cgrid {
+    grid-template-columns: 1fr;
+  }
+}
+.cinfo {
+  display: grid;
+  gap: 14px;
+  margin-top: 30px;
+}
+.cinfo div {
+  border-left: 3px solid var(--cy);
+  padding-left: 16px;
+}
+.cinfo small {
+  display: block;
+  color: #8fa6cc;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.cinfo b {
+  font-weight: 600;
+}
+.radar {
+  position: relative;
+  width: 200px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-top: 34px;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 23px,
+    rgba(34, 211, 238, 0.25) 24px 25px
+  );
+  overflow: hidden;
+}
+.radar i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 300deg,
+    rgba(34, 211, 238, 0.55) 360deg
+  );
+  animation: rot 4s linear infinite;
+}
+.radar:after {
+  content: "";
+  position: absolute;
+  left: 62%;
+  top: 30%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: ping 2s infinite;
+}
+@keyframes rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgba(255, 77, 79, 0);
+  }
+}
+.cform {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 34px;
+  display: grid;
+  gap: 18px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+}
+.cform label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.fg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 560px) {
+  .fg2 {
+    grid-template-columns: 1fr;
+  }
+}
+.cform input,
+.cform select,
+.cform textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+.cform input:focus,
+.cform select:focus,
+.cform textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.15);
+}
+.cform textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.cform .ck {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 500;
+  color: var(--mute);
+}
+.cform .ck input {
+  width: 16px;
+  margin-top: 3px;
+}
+.cform .btn {
+  width: 100%;
+  padding: 15px;
+}
+
+/* Form feedback ---------------------------------------------------------- */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffc9a8;
+}
+.form-status {
+  min-height: 1.4rem;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+.form-status[data-state="success"] {
+  color: #8ff0d2;
+}
+.form-status[data-state="error"] {
+  color: #ffc2c2;
+}
+.cform [data-busy] {
+  opacity: 0.65;
+  cursor: progress;
+}

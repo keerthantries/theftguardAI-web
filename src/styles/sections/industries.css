@@ -1,0 +1,59 @@
+/* Industries
+   Extracted from the original single-file build; visual output unchanged. */
+
+.sec {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  margin-top: 20px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .sec {
+    grid-template-columns: 1fr;
+  }
+}
+.sec h3 {
+  font-size: 1.6rem;
+}
+.sec ul {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--mute);
+}
+.sec li {
+  margin: 7px 0;
+}
+.sec li::marker {
+  color: var(--blue);
+}
+.bars {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.bars h3 {
+  font-size: 1.05rem;
+}
+.br {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.br div {
+  grid-column: 1/-1;
+  height: 10px;
+  background: #e8eefa;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.br i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2f6bff, #22d3ee);
+  border-radius: 99px;
+  transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}

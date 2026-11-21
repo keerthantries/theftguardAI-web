@@ -1,0 +1,34 @@
+/* AI features
+   Extracted from the original single-file build; visual output unchanged. */
+
+.fgrid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  margin-top: 20px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
+}
+.hmw {
+  position: sticky;
+  top: 96px;
+  background: var(--navy);
+  border: 1px solid #17305c;
+  border-radius: 22px;
+  padding: 20px 16px 16px;
+  box-shadow: 0 30px 60px -30px rgba(7, 20, 43, 0.7);
+}
+.hmw canvas {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+.hml {
+  color: #9fb3d6;
+  font-size: 0.85rem;
+  margin-top: 12px;
+}

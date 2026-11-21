@@ -1,0 +1,97 @@
+/* Proof
+   Extracted from the original single-file build; visual output unchanged. */
+
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  margin-top: 48px;
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .proof {
+    grid-template-columns: 1fr;
+  }
+}
+.rings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.ring {
+  position: relative;
+  text-align: center;
+}
+.ring svg {
+  width: 100%;
+  max-width: 136px;
+  transform: rotate(-90deg);
+}
+.ring b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  font:
+    800 1.5rem "Inter",
+    sans-serif;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+.ring span {
+  display: block;
+  color: #9fb3d6;
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+.rt {
+  fill: none;
+  stroke: #17305c;
+  stroke-width: 9;
+}
+.rf {
+  fill: none;
+  stroke: var(--cy);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 301.6;
+  stroke-dashoffset: 301.6;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ring:nth-child(2) .rf {
+  stroke: #6ea0ff;
+}
+.ring:nth-child(3) .rf {
+  stroke: #fff;
+}
+.chartbox {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #17305c;
+  border-radius: 20px;
+  padding: 16px;
+}
+.chartbox svg {
+  width: 100%;
+}
+.gl {
+  stroke: #17305c;
+  stroke-width: 1;
+}
+#lc {
+  fill: none;
+  stroke: var(--cy);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#la {
+  fill: url(#lg);
+  opacity: 0;
+  transition: opacity 1s 1.4s;
+}
+.ct {
+  fill: #9fb3d6;
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+}

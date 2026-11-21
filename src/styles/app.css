@@ -1,0 +1,30 @@
+/* Tailwind entry.
+   Preflight is intentionally not imported: the legacy design system already
+   normalises the document, and preflight would change the existing visual
+   output. Theme + utilities are enough for incremental adoption.
+   Utilities are imported last so they win over same-specificity component
+   classes. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "./main.css";
+@import "tailwindcss/utilities.css";
+
+@source "../../index.html";
+@source "../js/**/*.js";
+
+@theme {
+  /* Brand scale exposed to Tailwind utilities (bg-brand-600, text-ink, …) */
+  --color-brand-50: #eaf1ff;
+  --color-brand-100: #d3e1ff;
+  --color-brand-400: #7fa8ff;
+  --color-brand-500: #2f6bff;
+  --color-brand-600: #1f4fd8;
+  --color-accent: #22d3ee;
+  --color-navy-900: #07142b;
+  --color-navy-800: #0b1f44;
+  --color-ink: #0b1b33;
+  --color-muted: #5b6b85;
+  --color-line: #e3e9f3;
+  --color-surface: #f6f9ff;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}

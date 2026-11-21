@@ -1,0 +1,101 @@
+/* AI assistant
+   Extracted from the original single-file build; visual output unchanged. */
+
+.chat {
+  background: #0b1f44;
+  border: 1px solid #17305c;
+  border-radius: 22px;
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 400px;
+  box-shadow: 0 30px 60px -30px rgba(47, 107, 255, 0.5);
+}
+.msgs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.95rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.m {
+  padding: 10px 16px;
+  border-radius: 16px;
+  max-width: 92%;
+}
+.m.u {
+  background: linear-gradient(135deg, #2f6bff, #1f4fd8);
+  align-self: flex-end;
+  font-weight: 600;
+}
+.m.a {
+  background: #112a58;
+  border: 1px solid #1d3a70;
+  color: #e4ecfb;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips button {
+  font:
+    600 0.85rem "Inter",
+    sans-serif;
+  background: transparent;
+  color: #d6e2fa;
+  border: 1px solid #2a4a85;
+  border-radius: 99px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.chips button:hover {
+  border-color: var(--cy);
+  color: #fff;
+  background: rgba(34, 211, 238, 0.12);
+}
+.typing i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9fb3d6;
+  margin-right: 4px;
+  animation: ty 1s infinite;
+}
+.typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes ty {
+  50% {
+    transform: translateY(-5px);
+    opacity: 0.5;
+  }
+}
+.clipc {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  background: #0b1a33;
+  border: 1px solid #1d3a70;
+  border-radius: 12px;
+  padding: 8px;
+}
+.clipc .cth {
+  width: 110px;
+  flex: none;
+  margin: 0;
+}
+.clipc span {
+  display: block;
+  color: #9fb3d6;
+  font-size: 0.78rem;
+}

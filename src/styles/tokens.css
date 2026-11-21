@@ -1,0 +1,21 @@
+/* Design tokens
+   Extracted from the original single-file build; visual output unchanged. */
+
+:root {
+  --blue: #2f6bff;
+  --lens: #2f6bff;
+  --blue2: #1f4fd8;
+  --cy: #22d3ee;
+  --navy: #07142b;
+  --navy2: #0b1f44;
+  --ink: #0b1b33;
+  --mute: #5b6b85;
+  --line: #e3e9f3;
+  --sf: #fff;
+  --bg: #f6f9ff;
+  --amber: #ffb020;
+  --red: #ff4d4f;
+  --ok: #22d3ee;
+  --pk: #2f6bff;
+  color-scheme: light;
+}

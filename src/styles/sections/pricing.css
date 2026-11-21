@@ -1,0 +1,141 @@
+/* Pricing
+   Extracted from the original single-file build; visual output unchanged. */
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  background: #fff;
+  margin-top: 26px;
+}
+.seg button {
+  font:
+    600 0.9rem "Inter",
+    sans-serif;
+  border: 0;
+  background: transparent;
+  color: #41536f;
+  padding: 8px 22px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 40px;
+}
+@media (max-width: 900px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+}
+.plan h3 {
+  font-size: 1.3rem;
+}
+.plan.sel {
+  border: 2px solid var(--blue);
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -26px rgba(47, 107, 255, 0.55);
+}
+.plan .tag {
+  position: absolute;
+  top: -13px;
+  right: 24px;
+  background: linear-gradient(135deg, #2f6bff, #22d3ee);
+  color: #fff;
+  font:
+    700 0.75rem "Inter",
+    sans-serif;
+  padding: 4px 14px;
+  border-radius: 99px;
+}
+.price {
+  font:
+    800 2.6rem/1 "Inter",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.price small {
+  font:
+    500 0.9rem "Inter",
+    sans-serif;
+  color: var(--mute);
+  letter-spacing: 0;
+}
+.plan ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 0.94rem;
+  flex: 1;
+}
+.plan li {
+  padding-left: 26px;
+  position: relative;
+}
+.plan li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 800;
+}
+.picker {
+  margin-top: 44px;
+}
+.picker h3 {
+  font-size: 1.25rem;
+}
+.mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.mods button {
+  font:
+    600 0.88rem "Inter",
+    sans-serif;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #41536f;
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.mods button:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.mods button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #2f6bff, #1f4fd8);
+  border-color: transparent;
+  color: #fff;
+}
+.mods button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.addons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 22px;
+  color: var(--mute);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,100 @@
+/* About / leak diagram
+   Extracted from the original single-file build; visual output unchanged. */
+
+/* window chrome */
+.hmw:before,
+.chat:before,
+.leak:before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow:
+    16px 0 #febc2e,
+    32px 0 #28c840;
+  margin: 0 0 18px;
+}
+.leak {
+  background: var(--navy);
+  border: 1px solid #17305c;
+  border-radius: 22px;
+  padding: 22px 24px 26px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 30px 60px -30px rgba(7, 20, 43, 0.7);
+}
+.leak svg {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  margin: 0 auto;
+}
+.bk {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+}
+#wat {
+  fill: #2f6bff;
+  opacity: 0.95;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: drain 6s ease-in-out infinite alternate;
+}
+.leak.on #wat {
+  animation: none;
+  transform: scaleY(0.96);
+  transition: transform 1.4s;
+}
+@keyframes drain {
+  from {
+    transform: scaleY(0.88);
+  }
+  to {
+    transform: scaleY(0.4);
+  }
+}
+.drop {
+  fill: #22d3ee;
+  opacity: 0;
+  animation: dp 1.3s linear infinite;
+}
+@keyframes dp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(56px);
+    opacity: 0;
+  }
+}
+.leak.on .drop {
+  display: none;
+}
+.plug {
+  fill: #22d3ee;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.leak.on .plug {
+  transform: scale(1);
+}
+.lbl {
+  font:
+    600 13px "Inter",
+    sans-serif;
+  fill: #b4c6e6;
+  text-anchor: middle;
+}
+.leak .note {
+  color: #b4c6e6;
+  margin: 8px 0 16px;
+}

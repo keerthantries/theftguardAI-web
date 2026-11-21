@@ -1,0 +1,20 @@
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mq div,
+  .tr,
+  .mv,
+  .notif,
+  .drop,
+  .vid:before,
+  .radar i,
+  .flow .dash,
+  .hero:after {
+    animation: none;
+  }
+  .notif {
+    opacity: 1;
+  }
+}
+    

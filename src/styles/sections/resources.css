@@ -1,0 +1,191 @@
+.vids {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.vcard {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 10px 10px 20px;
+  box-shadow: 0 14px 34px -24px rgba(11, 27, 51, 0.3);
+  transition:
+    transform 0.4s,
+    box-shadow 0.4s;
+}
+.vcard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 46px -22px rgba(47, 107, 255, 0.4);
+}
+.vid {
+  aspect-ratio: 16/10;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f2a5c, #07142b);
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.vcard:nth-child(3n + 2) .vid {
+  background: linear-gradient(135deg, #123b7a, #07142b);
+}
+.vcard:nth-child(3n) .vid {
+  background: linear-gradient(135deg, #0b3a4d, #07142b);
+}
+.vid:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cy);
+  box-shadow: 0 0 14px var(--cy);
+  animation: sc 3.5s linear infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+@keyframes sc {
+  from {
+    top: 0;
+  }
+  to {
+    top: 100%;
+  }
+}
+.vid video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #07142b;
+}
+.vid.rec {
+  border: 1px solid #1c3a6b;
+}
+.vid.rec:after {
+  content: "● LIVE";
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  font:
+    700 0.68rem "IBM Plex Mono",
+    monospace;
+  color: #fff;
+  background: var(--red);
+  padding: 2px 9px;
+  border-radius: 99px;
+  letter-spacing: 0.06em;
+  z-index: 3;
+  animation: pls 1.6s infinite;
+}
+.vid i {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  display: block;
+  position: relative;
+  backdrop-filter: blur(6px);
+}
+.vid i:after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 18px;
+  border-left: 16px solid #fff;
+  border-block: 11px solid transparent;
+}
+.vid em {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font:
+    500 0.78rem "IBM Plex Mono",
+    monospace;
+  color: #c7d6f3;
+  font-style: normal;
+}
+.vcard h3,
+.vcard p {
+  padding: 0 14px;
+}
+.vcard h3 {
+  font-size: 1.05rem;
+}
+.vcard p {
+  color: var(--mute);
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+.vcard:nth-child(6n + 2) .mv {
+  --d: -2s;
+}
+.vcard:nth-child(6n + 3) .mv {
+  --d: -4s;
+}
+.vcard:nth-child(6n + 4) .mv {
+  --d: -1s;
+}
+.vcard:nth-child(6n + 5) .mv {
+  --d: -5s;
+}
+.vcard:nth-child(6n + 6) .mv {
+  --d: -3s;
+}
+.res {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.res a {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s;
+  display: block;
+}
+.res a:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-3px);
+}
+.res small {
+  display: block;
+  color: var(--mute);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.partner {
+  background: linear-gradient(120deg, #1f4fd8, #2f6bff 60%, #22a6ee);
+  border-radius: 26px;
+  padding: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  color: #fff;
+}
+.partner h2 {
+  color: #fff;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+}
+.partner p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 10px;
+  max-width: 50ch;
+}
+.partner .btn {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: none;
+}

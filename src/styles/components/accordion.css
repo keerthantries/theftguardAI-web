@@ -1,0 +1,38 @@
+details {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 24px;
+  margin-bottom: 14px;
+  transition: all 0.3s;
+}
+details[open] {
+  border-color: #b9ccff;
+  box-shadow: 0 14px 36px -22px rgba(47, 107, 255, 0.5);
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--blue);
+  transition: transform 0.25s;
+}
+details[open] summary:after {
+  transform: rotate(45deg);
+}
+details p {
+  color: var(--mute);
+  margin-top: 10px;
+  max-width: 68ch;
+}

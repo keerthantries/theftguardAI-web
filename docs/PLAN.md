@@ -8,11 +8,14 @@ no inline styles or scripts, and a clear seam for the backend.
 
 ```
 web1/
-├─ index.html              markup only (no <style>, no <script> beyond the entry)
-├─ package.json            vite + tailwind
-├─ vite.config.js
+├─ app/
+│  ├─ layout.jsx           metadata, fonts, JSON-LD, JS flag
+│  ├─ page.jsx             the whole page (static markup)
+├─ components/Boot.jsx     loads the behaviour modules after hydration
+├─ next.config.mjs         output: "export" -> out/
+├─ postcss.config.mjs      @tailwindcss/postcss
 ├─ .env.example            leads endpoint + firebase keys
-├─ public/                 favicon.svg, robots.txt (copied as-is to dist)
+├─ public/                 favicon.svg, robots.txt
 ├─ src/
 │  ├─ styles/
 │  │  ├─ app.css           entry: tailwind theme, then main.css, then utilities
@@ -31,10 +34,17 @@ web1/
 └─ docs/PLAN.md
 ```
 
+React owns structure only: `page.jsx` is a server component with no state, and
+`Boot.jsx` runs the 22 DOM modules once after hydration. That keeps the canvas
+simulations, scroll spy and pricing state out of React until they are rewritten
+one section at a time.
+
 Rules of the house:
 
-- `index.html` holds structure only. Any new styling goes in a section file or
+- `app/page.jsx` holds structure only. Any new styling goes in a section file or
   a Tailwind utility; any new behaviour goes in a module.
+- New interactive UI should be a React client component (`"use client"`) rather
+  than another entry in the boot bundle.
 - A module must early-return when its markup is absent, so sections can be
   deleted without breaking the bundle.
 - Files in `src/styles/main.css` are imported in cascade order. New files go at
@@ -66,7 +76,7 @@ names, ids, autocomplete hints, `novalidate`, a honeypot field and an
 `modules/lead-form.js` validates inline and calls `lib/api.js`.
 
 `submitLead()` currently runs in demo mode: it logs the payload and resolves
-after 600 ms. Point `VITE_LEADS_ENDPOINT` at a real endpoint and it POSTs JSON:
+after 600 ms. Point `NEXT_PUBLIC_LEADS_ENDPOINT` at a real endpoint and it POSTs JSON:
 
 ```json
 {
@@ -79,7 +89,7 @@ after 600 ms. Point `VITE_LEADS_ENDPOINT` at a real endpoint and it POSTs JSON:
 ## Phase 2 — backend (Firebase + SMTP)
 
 1. **Firebase project**: Firestore (region `asia-south1`), App Check
-   (reCAPTCHA Enterprise), Hosting (`web1/dist`), Functions (Node).
+   (reCAPTCHA Enterprise), Hosting (`web1/out`), Functions (Node).
 2. **`POST /api/leads` Cloud Function** (HTTPS callable or plain HTTPS):
    - verify App Check token, validate schema (zod), trim/reject unknown keys
    - rate limit per IP (Firestore counter or Cloud Armor)
@@ -89,7 +99,7 @@ after 600 ms. Point `VITE_LEADS_ENDPOINT` at a real endpoint and it POSTs JSON:
    - return `{ ok: true, id }`; failures return 4xx/5xx so the UI shows an error
 3. **Secrets**: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`,
    `LEADS_TO`, `LEADS_FROM` — Secret Manager only, never in the repo.
-4. **Frontend**: set `VITE_LEADS_ENDPOINT` at build time; add App Check token
+4. **Frontend**: set `NEXT_PUBLIC_LEADS_ENDPOINT` at build time; add App Check token
    header inside `lib/api.js` only.
 5. **Anti-spam**: honeypot (already in markup), time-to-submit check, App Check,
    server-side rate limit. No CAPTCHA unless abuse shows up.
@@ -114,8 +124,8 @@ after 600 ms. Point `VITE_LEADS_ENDPOINT` at a real endpoint and it POSTs JSON:
 - **SEO**: `sitemap.xml`, real canonical domain, `og:image` 1200×630, per-page
   `BreadcrumbList` if more pages are added.
 - **Deploy**: Firebase Hosting with `cleanUrls`, immutable cache for
-  `/assets/**`, `no-cache` for `index.html`, CSP + `X-Content-Type-Options`
-  headers in `firebase.json`.
+  `/_next/static/**`, `no-cache` for `index.html`, CSP + `X-Content-Type-Options`
+  headers in `firebase.json`. `next build` must run before deploy (`public: "out"`).
 - **Quality gates**: Lighthouse (perf ≥ 90 mobile), axe-core clean, keyboard
   pass over nav, form, FAQ, pricing, calculator.
 

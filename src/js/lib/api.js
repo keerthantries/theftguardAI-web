@@ -1,16 +1,16 @@
-/**
+﻿/**
  * Lead submission API — the single seam between the website and the backend.
  *
  * Today the site runs in demo mode: nothing leaves the browser.
  *
- * Phase 2 (Firebase): point VITE_LEADS_ENDPOINT at a Cloud Function that
+ * Phase 2 (Firebase): point NEXT_PUBLIC_LEADS_ENDPOINT at a Cloud Function that
  *   - validates + rate-limits the payload (App Check),
  *   - writes the lead to Firestore,
  *   - sends the notification email over SMTP (Nodemailer / SendGrid).
  * Never write to Firestore directly from the browser: it would expose the
  * collection to spam and add no validation.
  */
-const ENDPOINT = (import.meta.env.VITE_LEADS_ENDPOINT || "").trim();
+const ENDPOINT = (process.env.NEXT_PUBLIC_LEADS_ENDPOINT || "").trim();
 
 const DEMO_DELAY_MS = 600;
 

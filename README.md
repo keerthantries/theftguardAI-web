@@ -1,17 +1,19 @@
 # VSAAS Surveillance
 
-Static marketing site built with Vite + Tailwind CSS. One page, no framework.
+Marketing site on Next.js (App Router) + Tailwind CSS, exported as static HTML.
 
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production bundle in dist/
-npm run preview  # serve dist/ locally
+npm run dev      # http://localhost:3000
+npm run build    # static export -> out/
+npm run preview  # serve out/ locally
 ```
 
-- Markup: `index.html` (structure only)
+- Markup: `app/page.jsx` (one page, plain JSX — no client state)
+- Head/metadata: `app/layout.jsx`
+- Client behaviour: `src/js/modules/*`, loaded after hydration by `components/Boot.jsx`
 - Styles: `src/styles/` — `main.css` controls cascade order
-- Behaviour: `src/js/modules/` — one module per section; entry is `src/js/main.js`
 - Plan and backend roadmap: `docs/PLAN.md`
 
-Set `VITE_LEADS_ENDPOINT` (see `.env.example`) once the lead API exists.
+Deploy: Firebase Hosting with `public: "out"` (`next build` runs first).
+Set `NEXT_PUBLIC_LEADS_ENDPOINT` (see `.env.example`) once the lead API exists.

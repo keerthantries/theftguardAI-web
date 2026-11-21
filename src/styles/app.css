@@ -1,14 +1,9 @@
-/* Tailwind entry.
-   Preflight is intentionally not imported: the legacy design system already
-   normalises the document, and preflight would change the existing visual
-   output. Theme + utilities are enough for incremental adoption.
-   Utilities are imported last so they win over same-specificity component
-   classes. */
 @import "tailwindcss/theme.css" layer(theme);
 @import "./main.css";
 @import "tailwindcss/utilities.css";
 
-@source "../../index.html";
+@source "../../app";
+@source "../../components";
 @source "../js/**/*.js";
 
 @theme {

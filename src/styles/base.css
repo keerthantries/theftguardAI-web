@@ -7,11 +7,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
+  overscroll-behavior: none;
 }
 body {
   margin: 0;
   background: #fff;
   color: var(--ink);
+  overscroll-behavior: none;
   font:
     400 17px/1.65 "Inter",
     system-ui,

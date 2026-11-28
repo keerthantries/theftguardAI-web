@@ -120,19 +120,20 @@ header.solid .navbar {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .navlinks a {
   position: relative;
   z-index: 1;
-  padding: 9px 15px;
+  padding: 8px 13px;
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: -0.005em;
   color: var(--mute);
   text-decoration: none;
   transition: color 0.2s ease;
+  white-space: nowrap;
 }
 .navlinks a:hover,
 .navlinks a.act {

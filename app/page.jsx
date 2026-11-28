@@ -584,10 +584,12 @@ export default function Page() {
             </a>
             <nav className="navlinks" id="nl" aria-label="Main">
               <span className="nbg" id="nbg"></span>
+              <a href="#how">How it works</a>
               <a href="#about">About</a>
-              <a href="#features">AI features</a>
+              <a href="#features">AI capabilities</a>
               <a href="#industries">Industries</a>
               <a href="#pricing">Pricing</a>
+              <a href="#faq">FAQ</a>
             </nav>
             <div className="nright">
               <a className="btn nbtn" href="#contact">
@@ -618,10 +620,12 @@ export default function Page() {
             </div>
           </div>
           <div className="mmenu" id="mm">
+            <a href="#how">How it works</a>
             <a href="#about">About</a>
-            <a href="#features">AI features</a>
+            <a href="#features">AI capabilities</a>
             <a href="#industries">Industries</a>
             <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
             <a className="mbtn" href="#contact">
               Book a demo{" "}
               <svg

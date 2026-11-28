@@ -2,6 +2,26 @@
 import Boot from "../components/Boot";
 import { useState, useEffect, useRef } from "react";
 
+const HX_PATHS = {
+  "l-dn": "M0 50 C55 50 45 90 100 90",
+  "l-up": "M0 50 C55 50 45 10 100 10",
+  "r-dn": "M0 90 C55 90 45 50 100 50",
+  "r-up": "M0 10 C55 10 45 50 100 50",
+};
+
+function HxLink({ side, dir }) {
+  const d = HX_PATHS[`${side}-${dir}`];
+  return (
+    <i className={`hx-link ${dir}`} aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path className="base" d={d} />
+        <path className="flow" d={d} />
+      </svg>
+      <b className="a"></b>
+      <b className="z"></b>
+    </i>
+  );
+}
 const HIW_STEPS = [
   {
     title: "Connect",
@@ -646,7 +666,10 @@ export default function Page() {
 
       <main id="top">
         <section className="hero" id="home">
-          <div className="hero-bg" aria-hidden="true"></div>
+          <div className="hero-bg" aria-hidden="true">
+            <i className="hx-glow"></i>
+          </div>
+
           <div className="w">
             {/* TOP: centered copy */}
             <div className="hero-copy">
@@ -674,63 +697,61 @@ export default function Page() {
               </div>
             </div>
 
-            {/* STAGE: AI Telemetry & Compact CCTV Video Feed */}
-            <div className="hero-stage hero-stage-split">
-              {/* Left Telemetry Nodes */}
-              <div className="hero-node-col hero-node-left">
-                <div className="tele-card">
-                  <div className="tele-tag">
-                    <span className="dot dot-amber"></span> Zone Analysis
+            {/* STAGE */}
+            <div className="hx-stage">
+              <div className="hx-rings" aria-hidden="true"></div>
+
+              {/* LEFT */}
+              <div className="hx-col hx-col-l">
+                <div className="hx-card hx-float-a">
+                  <div className="hx-tag">
+                    <i className="hx-dot hx-dot-amber"></i> Zone Analysis
                   </div>
-                  <div className="tele-head">
-                    <b>Rack 04 · High-Risk Cosmetics</b>
-                  </div>
-                  <div className="tele-desc">
+                  <b className="hx-title">Rack 04 · High-Risk Cosmetics</b>
+                  <p className="hx-desc">
                     Shopper movement tracked near shelf tier 2. Interaction
                     duration: 18s.
+                  </p>
+                  <div className="hx-row">
+                    <span>Shelf Activity</span>
+                    <strong className="hx-amber">Item Handled</strong>
                   </div>
-                  <div className="tele-metric">
-                    <span>Shelf Activity:</span>
-                    <strong className="text-amber">Item Handled</strong>
-                  </div>
+                  <HxLink side="l" dir="dn" />
                 </div>
 
-                <div className="tele-card tele-card-alert">
-                  <div className="tele-tag">
-                    <span className="dot dot-red"></span> Action Triggered
+                <div className="hx-card hx-card-alert hx-float-b">
+                  <div className="hx-tag">
+                    <i className="hx-dot hx-dot-red"></i> Action Triggered
                   </div>
-                  <div className="tele-head">
-                    <b>Concealment in Pocket</b>
-                  </div>
-                  <div className="tele-desc">
-                    Hand-to-pocket motion verified via posture & object
+                  <b className="hx-title">Concealment in Pocket</b>
+                  <p className="hx-desc">
+                    Hand-to-pocket motion verified via posture &amp; object
                     occlusion AI.
+                  </p>
+                  <div className="hx-meter">
+                    <i style={{ width: "98%" }}></i>
                   </div>
-                  <div className="tele-bar">
-                    <div
-                      className="tele-bar-fill"
-                      style={{ width: "98%" }}
-                    ></div>
+                  <div className="hx-row">
+                    <span>Priority Rate</span>
+                    <strong className="hx-red">98% High Priority</strong>
                   </div>
-                  <div className="tele-footer">
-                    <span>Priority Rate:</span>
-                    <strong className="text-red">98% High Priority</strong>
-                  </div>
+                  <HxLink side="l" dir="up" />
                 </div>
               </div>
 
-              {/* Center Compact Video Monitor */}
+              {/* CENTER: live feed */}
               <div
-                className="scene scene-compact"
+                className="hx-device"
                 role="group"
                 aria-label="CCTV Video Intelligence: real-time AI security detection"
               >
-                <div className="scene-tag" aria-hidden="true">
-                  <i></i>CAM-03 · Rack 04 Overhead
+                <div className="hx-chip on" id="chip">
+                  <i></i>Alert Dispatched in 3.8s
                 </div>
-                <div className="video-viewport">
+
+                <div className="hx-view">
                   <video
-                    className="hero-video"
+                    className="hx-video"
                     src="https://res.cloudinary.com/doqbjnliq/video/upload/v1795766512/herovideo_tfqys3.mp4"
                     autoPlay
                     loop
@@ -738,54 +759,83 @@ export default function Page() {
                     playsInline
                     preload="auto"
                   ></video>
+
+                  <div className="hx-hud" aria-hidden="true">
+                    <span className="hx-cam">
+                      <i></i>CAM-03 · Rack 04 Overhead
+                    </span>
+                    <span className="hx-corner hx-c1"></span>
+                    <span className="hx-corner hx-c2"></span>
+                    <span className="hx-corner hx-c3"></span>
+                    <span className="hx-corner hx-c4"></span>
+                    <i className="hx-scan"></i>
+                    <div className="hx-box">
+                      <span>Concealment · 98%</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="chip on" id="chip">
-                  Alert Dispatched in 3.8s
-                </div>
+
+                <ol className="hx-flow" aria-label="Detection pipeline">
+                  <li className="s1">
+                    <i>1</i>Detect
+                  </li>
+                  <li className="s2">
+                    <i>2</i>Verify
+                  </li>
+                  <li className="s3">
+                    <i>3</i>Alert
+                  </li>
+                  <span className="hx-track" aria-hidden="true">
+                    <em></em>
+                  </span>
+                </ol>
               </div>
 
-              {/* Right Telemetry Nodes */}
-              <div className="hero-node-col hero-node-right">
-                <div className="tele-card">
-                  <div className="tele-tag">
-                    <span className="dot dot-green"></span> Live Incident Feed
+              {/* RIGHT */}
+              <div className="hx-col hx-col-r">
+                <div className="hx-card hx-float-b">
+                  <div className="hx-tag">
+                    <i className="hx-dot hx-dot-green"></i> Live Incident Feed
                   </div>
-                  <div className="tele-head">
-                    <b>Floor Dispatch Alert</b>
-                  </div>
-                  <div className="tele-desc">
+                  <b className="hx-title">Floor Dispatch Alert</b>
+                  <p className="hx-desc">
                     Evidence clip + rack coordinate pushed to floor supervisors.
-                  </div>
-                  <div className="tele-pills">
+                  </p>
+                  <div className="hx-pills">
                     <span>3 Staff Phones</span>
                     <span>1 Guard Tablet</span>
                   </div>
+                  <HxLink side="r" dir="dn" />
                 </div>
 
-                <div className="tele-card">
-                  <div className="tele-tag">
-                    <span className="dot dot-blue"></span> Location Metadata
+                <div className="hx-card hx-float-a">
+                  <div className="hx-tag">
+                    <i className="hx-dot hx-dot-red"></i> Location Metadata
                   </div>
-                  <div className="tele-kv">
+                  <dl className="hx-kv">
                     <div>
-                      <span>Aisle:</span> <strong>Aisle 02 (East)</strong>
+                      <dt>Aisle</dt>
+                      <dd>Aisle 02 (East)</dd>
                     </div>
                     <div>
-                      <span>Rack ID:</span> <strong>RCK-04-B</strong>
+                      <dt>Rack ID</dt>
+                      <dd>RCK-04-B</dd>
                     </div>
                     <div>
-                      <span>Camera:</span> <strong>4K Dome #03</strong>
+                      <dt>Camera</dt>
+                      <dd>4K Dome #03</dd>
                     </div>
                     <div>
-                      <span>Alert Delay:</span>{" "}
-                      <strong className="text-green">&lt; 4 seconds</strong>
+                      <dt>Alert Delay</dt>
+                      <dd className="hx-red">&lt; 4 seconds</dd>
                     </div>
-                  </div>
+                  </dl>
+                  <HxLink side="r" dir="up" />
                 </div>
               </div>
             </div>
 
-            <ul className="hero-feats hero-feats-pills" role="list">
+            <ul className="hx-feats" role="list">
               <li>
                 <i>✓</i>Real-time AI Detection
               </li>
@@ -1481,7 +1531,8 @@ export default function Page() {
                 <p className="note">
                   Recoverable at the selected reduction:{" "}
                   <span>
-                    {formatInr(recoverable)} · {formatInr(recoverable / calcStores)} per store
+                    {formatInr(recoverable)} ·{" "}
+                    {formatInr(recoverable / calcStores)} per store
                   </span>
                 </p>
               </div>

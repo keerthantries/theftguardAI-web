@@ -1,11 +1,9 @@
-/* Site header + nav — floating glass pill
-   Same markup as before. Drop-in replacement for header.css.
-   Shared .btn base/variants are kept untouched (used elsewhere). */
+/* Site header + nav — bold glass command bar */
 
-/* ---------- floating shell ---------- */
+/* ---------- floating shell (fixed at top with smooth shadow elevation) ---------- */
 header#hd {
   position: fixed;
-  top: 14px;
+  top: 16px;
   left: 0;
   right: 0;
   z-index: 70;
@@ -13,95 +11,54 @@ header#hd {
   background: transparent;
   border: 0;
   color: var(--ink);
-  pointer-events: none; /* clicks pass through the gaps */
-  transition: top 0.3s ease;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 header#hd.solid {
-  top: 8px;
+  top: 12px;
 }
 header#hd .w {
-  max-width: 1120px;
+  max-width: 1240px;
 }
 .navbar,
 .mmenu {
   pointer-events: auto;
 }
 
-/* ---------- glass bar ---------- */
+/* ---------- bold, fatter glass bar ---------- */
 .navbar {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 10px 10px 10px 22px;
-  border-radius: 22px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.78),
-    rgba(255, 255, 255, 0.5)
-  );
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
+  gap: 20px;
+  padding: 14px 16px 14px 28px;
+  min-height: 68px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(220, 224, 230, 0.7);
   box-shadow:
-    0 18px 50px -20px rgba(40, 10, 20, 0.35),
-    0 2px 8px rgba(40, 10, 20, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 24px 60px -20px rgba(15, 23, 42, 0.16),
+    0 8px 24px -8px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
-    padding 0.3s ease,
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    min-height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
 }
-/* gradient hairline border (white → red → cyan) */
-.navbar:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.95),
-    rgba(224, 16, 42, 0.28) 45%,
-    rgba(0, 168, 200, 0.32)
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  pointer-events: none;
-}
-/* soft glow line along the bottom edge */
-.navbar:after {
-  content: "";
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: -1px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(224, 16, 42, 0.55),
-    rgba(0, 168, 200, 0.55),
-    transparent
-  );
-  filter: blur(0.5px);
-  pointer-events: none;
-}
+
 header.solid .navbar {
-  padding: 7px 8px 7px 20px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.9),
-    rgba(255, 255, 255, 0.7)
-  );
+  padding: 11px 14px 11px 24px;
+  min-height: 60px;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(200, 208, 220, 0.85);
   box-shadow:
-    0 22px 56px -18px rgba(40, 10, 20, 0.42),
-    0 2px 8px rgba(40, 10, 20, 0.08),
+    0 24px 64px -16px rgba(15, 23, 42, 0.22),
+    0 10px 28px -6px rgba(15, 23, 42, 0.12),
     inset 0 1px 0 #fff;
 }
 
@@ -109,10 +66,16 @@ header.solid .navbar {
   display: flex;
   align-items: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 .logo img {
-  height: 30px;
+  height: 38px;
+  width: auto;
   display: block;
+  transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+header.solid .logo img {
+  height: 34px;
 }
 
 /* ---------- links ---------- */
@@ -120,120 +83,77 @@ header.solid .navbar {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
 }
 .navlinks a {
   position: relative;
   z-index: 1;
-  padding: 8px 13px;
-  border-radius: 12px;
-  font-size: 0.88rem;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--mute);
+  letter-spacing: -0.01em;
+  color: #4b5563;
   text-decoration: none;
   transition: color 0.2s ease;
   white-space: nowrap;
 }
 .navlinks a:hover,
 .navlinks a.act {
-  color: var(--ink);
+  color: #0f172a;
 }
-/* sliding glass pill (position/width still driven by your JS) */
+
+/* sliding active background pill */
 .nbg {
   position: absolute;
   top: 50%;
   left: 0;
-  height: 36px;
-  margin-top: -18px;
+  height: 40px;
+  margin-top: -20px;
   width: 0;
-  border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    rgba(224, 16, 42, 0.1),
-    rgba(0, 168, 200, 0.1)
-  );
-  border: 1px solid rgba(224, 16, 42, 0.14);
-  box-shadow:
-    0 8px 20px -10px rgba(224, 16, 42, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  background: rgba(153, 0, 14, 0.08);
+  border: 1px solid rgba(153, 0, 14, 0.15);
+  box-shadow: 0 4px 12px -4px rgba(153, 0, 14, 0.25);
   opacity: 0;
   transition:
-    left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.2s;
+    left 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease;
 }
 .nright {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
-/* ---------- buttons (shared base lives here) ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--blue);
-  color: #fff;
-  padding: 12px 22px;
-  border-radius: 10px;
-  font:
-    600 0.92rem "Inter",
-    sans-serif;
-  text-decoration: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-.btn:hover {
-  background: var(--blue2);
-}
-.btn.g {
-  background: #fff;
-  color: var(--ink);
-  border-color: var(--line);
-}
-.btn.g:hover {
-  border-color: var(--ink);
-  background: #fff;
-}
-.btn.wh {
-  background: #fff;
-  color: var(--blue);
-}
-.btn.wh:hover {
-  background: #f6efee;
-}
-.btn.ol {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
-}
-.btn.ol:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #fff;
-}
-
-/* nav CTA — glossy glowing pill */
+/* nav CTA — bolder glossy button */
 .nbtn {
   position: relative;
   overflow: hidden;
-  padding: 11px 20px;
-  border-radius: 14px;
-  font-size: 0.9rem;
-  background: linear-gradient(135deg, #f01530, #99000e);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 13px 24px;
+  border-radius: 16px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #e0122b, #99000e);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow:
-    0 12px 28px -10px rgba(224, 16, 42, 0.75),
+    0 12px 28px -8px rgba(153, 0, 14, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.nbtn:hover {
+  background: linear-gradient(135deg, #f21833, #a80010);
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 36px -8px rgba(153, 0, 14, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .nbtn:hover {
   background: linear-gradient(135deg, #f01530, #99000e);

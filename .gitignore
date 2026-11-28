@@ -33,11 +33,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Internal documentation, plans, and markdown files
+# Internal documentation, markdown files, and plans
 *.md
 docs/
-*PLAN*
-*plan*
-
-# Exception for project README if desired (uncomment if you wish to keep root README only):
-# !README.md
+*-PLAN.md
+*-plan.md

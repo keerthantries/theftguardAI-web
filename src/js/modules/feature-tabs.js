@@ -45,7 +45,7 @@ var CAP = {
   "Coming next": [
     ["Warehouses", "Bay control, vehicle and person tracking."],
     ["Banks and ATMs", "Tailgating and loitering near cash points."],
-    ["Hospitals", "Restricted zones with privacy blur."],
+    ["Hospitals", "Restricted-zone alerts for wards and pharmacies."],
     ["Jewellery", "High-value counter and display monitoring."],
     ["Education", "Campus gates and after-hours areas."],
     ["Industrial", "PPE and hazard-zone compliance."],

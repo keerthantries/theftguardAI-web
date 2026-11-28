@@ -8,18 +8,18 @@
 
 @theme {
   /* Brand scale exposed to Tailwind utilities (bg-brand-600, text-ink, …) */
-  --color-brand-50: #eaf1ff;
-  --color-brand-100: #d3e1ff;
-  --color-brand-400: #7fa8ff;
-  --color-brand-500: #2f6bff;
-  --color-brand-600: #1f4fd8;
-  --color-accent: #22d3ee;
-  --color-navy-900: #07142b;
-  --color-navy-800: #0b1f44;
-  --color-ink: #0b1b33;
-  --color-muted: #5b6b85;
-  --color-line: #e3e9f3;
-  --color-surface: #f6f9ff;
+  --color-brand-50: #fdeceb;
+  --color-brand-100: #fbd6d4;
+  --color-brand-400: #c93a3a;
+  --color-brand-500: #99000e;
+  --color-brand-600: #7a000b;
+  --color-accent: #99000e;
+  --color-navy-900: #1a1012;
+  --color-navy-800: #261719;
+  --color-ink: #1c1416;
+  --color-muted: #6f6264;
+  --color-line: #eae3e0;
+  --color-surface: #ffffff;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }

@@ -56,27 +56,16 @@ section {
   background: #fff;
 }
 .s-grid {
-  background-color: var(--bg);
-  background-image: radial-gradient(#cfdbf1 1px, transparent 1px);
+  background-color: #fff;
+  background-image: radial-gradient(#eee8e6 1px, transparent 1px);
   background-size: 26px 26px;
 }
 .s-navy {
-  background:
-    radial-gradient(
-      50% 60% at 90% 0%,
-      rgba(47, 107, 255, 0.35),
-      transparent 65%
-    ),
-    radial-gradient(
-      40% 50% at 0% 100%,
-      rgba(34, 211, 238, 0.18),
-      transparent 65%
-    ),
-    var(--navy);
+  background: var(--navy);
   color: #fff;
 }
 .s-blue {
-  background: linear-gradient(135deg, #1f4fd8, #2f6bff 55%, #1fa6e8);
+  background: linear-gradient(135deg, #7a000b, #99000e 55%, #a00010);
   color: #fff;
 }
 .big {
@@ -93,7 +82,7 @@ section {
   margin-top: 16px;
 }
 .s-navy .lead {
-  color: #9fb3d6;
+  color: #c9a9ad;
 }
 .s-blue .lead {
   color: rgba(255, 255, 255, 0.88);
@@ -102,9 +91,9 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #eaf1ff;
+  background: #fdeceb;
   color: var(--blue2);
-  border: 1px solid #d3e1ff;
+  border: 1px solid #f6d5d3;
   border-radius: 99px;
   padding: 6px 16px;
   font-size: 0.8rem;
@@ -119,9 +108,9 @@ section {
   background: var(--blue);
 }
 .s-navy .pill {
-  background: rgba(47, 107, 255, 0.16);
-  border-color: rgba(110, 160, 255, 0.35);
-  color: #bfd3ff;
+  background: rgba(153, 0, 14, 0.16);
+  border-color: rgba(200, 120, 128, 0.35);
+  color: #f0c4c8;
 }
 .s-navy .pill:before {
   background: var(--cy);
@@ -144,7 +133,7 @@ section {
   margin-top: 12px;
 }
 .s-navy .note {
-  color: #8fa6cc;
+  color: #c9a9ad;
 }
 .js .rv {
   opacity: 0;
@@ -163,7 +152,7 @@ section {
   left: 0;
   height: 3px;
   width: 0;
-  background: linear-gradient(90deg, var(--blue), var(--cy));
+  background: var(--blue);
   z-index: 80;
 }
 

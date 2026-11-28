@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Lead submission API — the single seam between the website and the backend.
  *
  * Today the site runs in demo mode: nothing leaves the browser.
@@ -10,34 +10,48 @@
  * Never write to Firestore directly from the browser: it would expose the
  * collection to spam and add no validation.
  */
-const ENDPOINT = (process.env.NEXT_PUBLIC_LEADS_ENDPOINT || "").trim();
-
-const DEMO_DELAY_MS = 600;
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api"
+).replace(/\/+$/, "");
+const ENDPOINT = `${API_BASE}/leads`;
 
 export async function submitLead(values) {
   const payload = buildPayload(values);
 
-  if (!ENDPOINT) {
-    // Demo mode: simulate a round trip so the UI states are exercised.
-    await new Promise((resolve) => setTimeout(resolve, DEMO_DELAY_MS));
-    console.info("[lead] demo mode — payload not sent", payload);
-    return { ok: true, demo: true, id: crypto.randomUUID() };
-  }
-
   const response = await fetch(ENDPOINT, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
     body: JSON.stringify(payload),
   });
 
   if (!response.ok) {
-    throw new Error(`Lead submission failed with status ${response.status}`);
+    const detail = await response.json().catch(() => null);
+    const message =
+      detail?.errors?.map((e) => e.message).join(" ") || detail?.message || "";
+    throw new Error(
+      `Lead submission failed with status ${response.status}${message ? `: ${message}` : ""}`,
+    );
   }
 
   return response.json().catch(() => ({ ok: true }));
 }
 
 function buildPayload(values) {
+  let aiModules = [];
+  if (Array.isArray(values.aiModules)) {
+    aiModules = values.aiModules;
+  } else if (typeof values.aiModules === "string" && values.aiModules.trim()) {
+    try {
+      const parsed = JSON.parse(values.aiModules);
+      aiModules = Array.isArray(parsed) ? parsed : [values.aiModules];
+    } catch {
+      aiModules = values.aiModules.split(",").map((s) => s.trim()).filter(Boolean);
+    }
+  }
+
   return {
     firstName: values.firstName?.trim() || "",
     email: values.email?.trim().toLowerCase() || "",
@@ -45,9 +59,11 @@ function buildPayload(values) {
     businessType: values.businessType || "",
     location: values.location?.trim() || "",
     message: values.message?.trim() || "",
-    consent: values.consent === "on",
-    page: window.location.pathname,
-    referrer: document.referrer || null,
-    submittedAt: new Date().toISOString(),
+    consent: values.consent === "on" || values.consent === true,
+    plan: values.plan || values.planSlug || undefined,
+    aiModules,
+    page: typeof window !== "undefined" ? window.location.pathname : "",
+    referrer: typeof document !== "undefined" ? document.referrer || null : null,
+    source: "website",
   };
 }

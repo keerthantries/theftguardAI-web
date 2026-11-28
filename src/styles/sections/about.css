@@ -16,14 +16,29 @@
     32px 0 #28c840;
   margin: 0 0 18px;
 }
+#about .split {
+  align-items: stretch;
+}
+#about .split > .rv {
+  display: flex;
+  flex-direction: column;
+}
+#about .split > .rv .mcs {
+  margin-top: auto;
+}
 .leak {
   background: var(--navy);
-  border: 1px solid #17305c;
+  border: 1px solid #3a2a2c;
   border-radius: 22px;
   padding: 22px 24px 26px;
   color: #fff;
   text-align: center;
-  box-shadow: 0 30px 60px -30px rgba(7, 20, 43, 0.7);
+  box-shadow: 0 30px 60px -30px rgba(20, 10, 12, 0.7);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }
 .leak svg {
   width: 100%;
@@ -33,11 +48,11 @@
 }
 .bk {
   fill: none;
-  stroke: #fff;
+  stroke: rgba(255, 255, 255, 0.28);
   stroke-width: 4;
 }
 #wat {
-  fill: #2f6bff;
+  fill: var(--blue);
   opacity: 0.95;
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -57,7 +72,7 @@
   }
 }
 .drop {
-  fill: #22d3ee;
+  fill: #ff4d4f;
   opacity: 0;
   animation: dp 1.3s linear infinite;
 }
@@ -78,7 +93,7 @@
   display: none;
 }
 .plug {
-  fill: #22d3ee;
+  fill: #22c58b;
   transform-box: fill-box;
   transform-origin: center;
   transform: scale(0);
@@ -91,10 +106,10 @@
   font:
     600 13px "Inter",
     sans-serif;
-  fill: #b4c6e6;
+  fill: #e9d3d5;
   text-anchor: middle;
 }
 .leak .note {
-  color: #b4c6e6;
+  color: #c9a9ad;
   margin: 8px 0 16px;
 }

@@ -1,5 +1,4 @@
-/* Loss calculator
-   Extracted from the original single-file build; visual output unchanged. */
+/* Loss calculator */
 
 .split {
   display: grid;
@@ -7,12 +6,14 @@
   gap: 56px;
   align-items: center;
 }
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .split {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
 .calc {
+  --thumb: 20px;
   display: grid;
   gap: 18px;
 }
@@ -22,22 +23,77 @@
   font-weight: 600;
   font-size: 0.92rem;
 }
+
 .calc input[type="range"] {
-  accent-color: var(--blue);
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+.calc input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 99px;
+  background: transparent;
+}
+.calc input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((8px - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--blue);
+  box-shadow: 0 3px 10px rgba(20, 14, 16, 0.45);
+  transition: transform 0.15s ease;
+  cursor: grab;
+}
+.calc input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.15);
+}
+.calc input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 99px;
+  background: transparent;
+}
+.calc input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--blue);
+  box-shadow: 0 3px 10px rgba(20, 14, 16, 0.45);
+  cursor: grab;
+}
+.sbarcap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.sbarcap b {
+  color: var(--blue);
 }
 .sbar {
-  height: 12px;
+  height: 10px;
   border-radius: 99px;
-  background: #e8eefa;
+  background: rgba(255, 255, 255, 0.25);
   overflow: hidden;
 }
 .sbar i {
   display: block;
   height: 100%;
   width: 30%;
-  background: linear-gradient(90deg, #2f6bff, #22d3ee);
-  transition: width 0.8s;
+  background: linear-gradient(90deg, #99000e, #c8102e);
+  transition: width 0.35s ease;
 }
 .res2 {
   border-top: 1px solid var(--line);
@@ -53,4 +109,52 @@
 }
 .res2 .note {
   color: var(--mute);
+}
+
+/* the calculator is a white card on the red band */
+.s-blue .calc .sbarcap,
+.s-blue .calc .res2 .note {
+  color: var(--mute);
+}
+.s-blue .calc .sbarcap b,
+.s-blue .calc .res2 #loss {
+  color: var(--blue);
+}
+.s-blue .calc .res2 {
+  border-top-color: var(--line);
+}
+
+@media (max-width: 639px) {
+  .calc {
+    --thumb: 18px;
+    gap: 14px;
+  }
+  .calc label {
+    font-size: 0.82rem;
+    gap: 4px;
+  }
+  .calc input[type="range"] {
+    height: 6px;
+  }
+  .calc input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+  }
+  .calc input[type="range"]::-webkit-slider-thumb {
+    margin-top: calc((6px - var(--thumb)) / 2);
+  }
+  .sbarcap {
+    font-size: 0.72rem;
+  }
+  .sbar {
+    height: 8px;
+  }
+  .res2 {
+    padding-top: 12px;
+  }
+  .res2 #loss {
+    font-size: 1.9rem;
+  }
+  .res2 .note {
+    font-size: 0.78rem;
+  }
 }

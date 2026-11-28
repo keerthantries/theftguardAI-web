@@ -68,23 +68,30 @@ const burger = $("bgr");
 const menu = $("mm");
 
 if (burger && menu) {
-  burger.addEventListener("click", () => {
-    const open = menu.classList.toggle("open");
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.classList.toggle("menu-open", open);
+    if (open) menu.querySelector("a")?.focus({ preventScroll: true });
+  };
+
+  burger.addEventListener("click", () => {
+    setMenu(!menu.classList.contains("open"));
   });
 
   menu.addEventListener("click", (event) => {
     if (!event.target.closest("a")) return;
-    menu.classList.remove("open");
-    burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-label", "Open menu");
+    setMenu(false);
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !menu.classList.contains("open")) return;
-    menu.classList.remove("open");
-    burger.setAttribute("aria-expanded", "false");
+    setMenu(false);
     burger.focus();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && menu.classList.contains("open")) setMenu(false);
   });
 }

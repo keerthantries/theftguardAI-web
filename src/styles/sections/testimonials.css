@@ -62,3 +62,102 @@
   font-size: 0.86rem;
   font-weight: 600;
 }
+/* ===== TESTIMONIALS ===== */
+#testimonials .tr figure {
+  position: relative;
+  width: 380px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 30px 28px 26px;
+  box-shadow: 0 20px 40px -28px rgba(40, 20, 22, 0.35);
+  transition: transform 0.35s;
+}
+#testimonials .tr figure:before {
+  content: "“";
+  position: absolute;
+  right: 22px;
+  top: 4px;
+  font:
+    800 6rem/1 "Inter",
+    sans-serif;
+  color: var(--cy);
+  opacity: 0.35;
+  pointer-events: none;
+}
+#testimonials .tr figure:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+#testimonials .tr blockquote {
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+#testimonials .tr figcaption {
+  color: var(--mute);
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #d9d2c3;
+}
+#testimonials .av {
+  box-shadow: 0 0 0 4px rgba(20, 14, 16, 0.12);
+}
+
+#testimonials .tr figure:nth-child(3n + 2) {
+  background: linear-gradient(160deg, #241518, #120b0d);
+  color: #fdeceb;
+  border-color: rgba(217, 122, 128, 0.3);
+}
+#testimonials .tr figure:nth-child(3n + 2) figcaption {
+  color: #c9a9ad;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+@media (max-width: 639px) {
+  .tqm {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    margin: 18px -16px 0;
+    padding: 6px 16px 4px;
+    gap: 12px;
+  }
+  .tqm::-webkit-scrollbar {
+    display: none;
+  }
+  .tr {
+    animation: none;
+    width: max-content;
+    gap: 12px;
+    padding: 0;
+  }
+  #testimonials .tr figure {
+    width: 85vw;
+    max-width: 290px;
+    scroll-snap-align: center;
+    padding: 18px 16px 16px;
+    border-radius: 20px;
+  }
+  #testimonials .tr figure:before {
+    font-size: 4.5rem;
+    right: 16px;
+    top: -2px;
+  }
+  #testimonials .tr blockquote {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  #testimonials .tr figcaption {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 0.76rem;
+  }
+  #testimonials .av {
+    width: 34px;
+    height: 34px;
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+  }
+}

@@ -23,7 +23,7 @@
         a: 0.25 + Math.random() * 0.5,
         tw: Math.random() * 6.28,
         ts: 0.004 + Math.random() * 0.012,
-        c: Math.random() < 0.22 ? "34,211,238" : "185,212,255"
+        c: Math.random() < 0.22 ? "200,16,46" : "230,200,202"
       });
     }
   }
@@ -67,7 +67,7 @@
           cx.moveTo(p.x, p.y);
           cx.lineTo(q.x, q.y);
           cx.strokeStyle =
-            "rgba(125,175,255," + (0.34 * (1 - d / lim)).toFixed(3) + ")";
+            "rgba(217,122,128," + (0.34 * (1 - d / lim)).toFixed(3) + ")";
           cx.lineWidth = 1;
           cx.stroke();
         }

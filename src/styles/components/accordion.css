@@ -7,8 +7,8 @@ details {
   transition: all 0.3s;
 }
 details[open] {
-  border-color: #b9ccff;
-  box-shadow: 0 14px 36px -22px rgba(47, 107, 255, 0.5);
+  border-color: #f0c4c8;
+  box-shadow: 0 14px 36px -22px rgba(20, 14, 16, 0.5);
 }
 summary {
   cursor: pointer;
@@ -35,4 +35,106 @@ details p {
   color: var(--mute);
   margin-top: 10px;
   max-width: 68ch;
+}
+
+/* FAQ layout: two fluid columns so the section has no dead space */
+#faq .faq-head .lead {
+  margin-top: 14px;
+}
+#faq .faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-top: 36px;
+}
+#faq .faq-col {
+  display: grid;
+  gap: 16px;
+}
+#faq details {
+  margin-bottom: 0;
+  padding: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    background 0.3s;
+}
+#faq details:hover {
+  border-color: #f0c4c8;
+  background: #fff;
+}
+#faq summary {
+  padding: 18px 22px;
+  align-items: center;
+  font-size: 0.97rem;
+}
+#faq summary:after {
+  font-size: 1.35rem;
+  flex: none;
+}
+#faq details[open] {
+  background: #fff;
+  box-shadow: 0 20px 44px -28px rgba(20, 14, 16, 0.55);
+}
+#faq details[open] summary:after {
+  color: var(--cy);
+}
+#faq details p {
+  margin: 0;
+  padding: 0 22px 20px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.faq-more {
+  margin-top: 30px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.faq-more a {
+  color: var(--blue);
+}
+@media (max-width: 900px) {
+  #faq .faq-grid {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+}
+@media (max-width: 639px) {
+  #faq summary {
+    padding: 14px 14px;
+    font-size: 0.88rem;
+  }
+  #faq details p {
+    padding: 0 14px 14px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  #faq .faq-grid,
+  #faq .faq-col {
+    gap: 10px;
+  }
+  #faq summary:after {
+    font-size: 1.2rem;
+  }
+  .faq-more {
+    margin-top: 22px;
+    font-size: 0.86rem;
+  }
+  /* general details too */
+  details {
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+  summary {
+    font-size: 0.9rem;
+  }
+  details p {
+    font-size: 0.84rem;
+    margin-top: 8px;
+  }
 }

@@ -24,7 +24,7 @@
 }
 .cinfo small {
   display: block;
-  color: #8fa6cc;
+  color: #c9a9ad;
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -39,11 +39,11 @@
   aspect-ratio: 1;
   border-radius: 50%;
   margin-top: 34px;
-  border: 1px solid rgba(34, 211, 238, 0.5);
+  border: 1px solid rgba(200, 16, 46, 0.5);
   background: repeating-radial-gradient(
     circle,
     transparent 0 23px,
-    rgba(34, 211, 238, 0.25) 24px 25px
+    rgba(200, 16, 46, 0.25) 24px 25px
   );
   overflow: hidden;
 }
@@ -54,7 +54,7 @@
   background: conic-gradient(
     from 0deg,
     transparent 0 300deg,
-    rgba(34, 211, 238, 0.55) 360deg
+    rgba(200, 16, 46, 0.55) 360deg
   );
   animation: rot 4s linear infinite;
 }
@@ -76,11 +76,11 @@
 }
 @keyframes ping {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 77, 79, 0.6);
+    box-shadow: 0 0 0 0 rgba(20, 14, 16, 0.6);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 16px rgba(255, 77, 79, 0);
+    box-shadow: 0 0 0 16px rgba(20, 14, 16, 0);
   }
 }
 .cform {
@@ -103,9 +103,58 @@
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
-@media (max-width: 560px) {
+@media (max-width: 639px) {
   .fg2 {
     grid-template-columns: 1fr;
+  }
+  .cgrid {
+    gap: 24px;
+  }
+  .cinfo {
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .cinfo div {
+    padding-left: 12px;
+  }
+  .cinfo small {
+    font-size: 0.65rem;
+  }
+  .cinfo b {
+    font-size: 0.9rem;
+  }
+  .cform {
+    padding: 18px 16px;
+    border-radius: 18px;
+    gap: 14px;
+  }
+  .cform label {
+    font-size: 0.8rem;
+  }
+  .cform input,
+  .cform select,
+  .cform textarea {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+  .cform textarea {
+    min-height: 90px;
+  }
+  .cform .ck {
+    font-size: 0.8rem;
+  }
+  .cform .ck input {
+    width: 14px;
+  }
+  .cform .btn {
+    padding: 13px;
+    font-size: 0.9rem;
+  }
+  .radar {
+    display: none;
+  }
+  .form-status {
+    font-size: 0.8rem;
   }
 }
 .cform input,
@@ -125,7 +174,7 @@
 .cform textarea:focus {
   outline: none;
   border-color: var(--blue);
-  box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.15);
+  box-shadow: 0 0 0 4px rgba(20, 14, 16, 0.15);
 }
 .cform textarea {
   min-height: 110px;

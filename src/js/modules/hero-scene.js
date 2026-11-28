@@ -1,11 +1,12 @@
 import { $ } from "../lib/dom.js";
 
 /* live demo: shopper pockets an item */
-var cv = $("cv"),
-  c = cv.getContext("2d"),
-  reduce = matchMedia("(prefers-reduced-motion:reduce)").matches,
-  on = false,
-  done = false;
+var cv = $("cv");
+if (cv && cv.getContext) {
+  var c = cv.getContext("2d"),
+    reduce = matchMedia("(prefers-reduced-motion:reduce)").matches,
+    on = false,
+    done = false;
 function lp(a, b, t) {
   return a + (b - a) * t;
 }
@@ -31,7 +32,7 @@ function human(px, fy, s, wk, hand) {
     K = {};
   ln(px, hy, px + sw, fy, 17 * s, "#3c4043");
   ln(px, hy, px - sw, fy, 17 * s, "#3c4043");
-  c.fillStyle = "#9aa0a6";
+  c.fillStyle = "#a08f91";
   c.beginPath();
   c.roundRect(px - 32 * s, sy, 64 * s, 92 * s, 14 * s);
   c.fill();
@@ -43,7 +44,7 @@ function human(px, fy, s, wk, hand) {
   c.beginPath();
   c.arc(px, fy - 264 * s, 24 * s, 0, 7);
   c.fill();
-  c.fillStyle = "#1b2a3b";
+  c.fillStyle = "#3a2a2c";
   c.beginPath();
   c.arc(px, fy - 272 * s, 24 * s, Math.PI, 0);
   c.fill();
@@ -53,8 +54,8 @@ function human(px, fy, s, wk, hand) {
   var fs = [px - 26 * s, sy + 14 * s],
     fh = [px - 36 * s - Math.sin(wk + 3) * 12 * s, hy + 2 * s];
   ln(fs[0], fs[1], fh[0], fh[1], 13 * s, "#80868b");
-  ln(sh[0], sh[1], el[0], el[1], 14 * s, "#9aa0a6");
-  ln(el[0], el[1], h[0], h[1], 13 * s, "#9aa0a6");
+  ln(sh[0], sh[1], el[0], el[1], 14 * s, "#a08f91");
+  ln(el[0], el[1], h[0], h[1], 13 * s, "#a08f91");
   c.fillStyle = "#d9b99b";
   c.beginPath();
   c.arc(h[0], h[1], 7 * s, 0, 7);
@@ -88,35 +89,35 @@ function box(x, y, w, h, col, l) {
   c.fillText(l, x + 7, y - 6);
 }
 var PAL = [
-  "#3b82a0",
-  "#e39b00",
+  "#b06a3b",
+  "#e0a13a",
   "#5aa57a",
-  "#8a6fc4",
+  "#a67a3f",
   "#c4545a",
-  "#4aa3b5",
+  "#a05555",
 ];
 function fr(ms) {
   var T = 13,
     t = (ms / 1000) % T;
   var g = c.createLinearGradient(0, 0, 0, 640);
-  g.addColorStop(0, "#0e1d38");
-  g.addColorStop(1, "#07142b");
+  g.addColorStop(0, "#1b1214");
+  g.addColorStop(1, "#0e090a");
   c.fillStyle = g;
   c.fillRect(0, 0, 560, 640);
-  c.fillStyle = "#0b1a33";
+  c.fillStyle = "#150e10";
   c.fillRect(0, 545, 560, 95);
-  c.strokeStyle = "#14264a";
+  c.strokeStyle = "#322225";
   c.lineWidth = 1;
   for (var i = 0; i < 6; i++) {
-    ln(280, 545, i * 112, 640, 1, "#14264a");
+    ln(280, 545, i * 112, 640, 1, "#322225");
   }
   [575, 615].forEach(function (y) {
-    ln(0, y, 560, y, 1, "#14264a");
+    ln(0, y, 560, y, 1, "#322225");
   });
-  c.fillStyle = "#18305a";
+  c.fillStyle = "#241819";
   c.fillRect(80, 250, 460, 300);
   [290, 400, 510].forEach(function (py, r) {
-    c.fillStyle = "#254271";
+    c.fillStyle = "#3a2a2c";
     c.fillRect(80, py, 460, 8);
     for (var k = 0; k < 9; k++) {
       if (r == 1 && k == 5 && t < 4.4) continue;
@@ -142,7 +143,7 @@ function fr(ms) {
   /* background shopper */
   var bx = lp(700, -80, t / T);
   human(bx, 590, 0.55, (ms / 1000) * 6, null);
-  box(bx - 34, 420, 68, 175, "#22d3ee", "Person 2");
+  box(bx - 34, 420, 68, 175, "#e0404a", "Person 2");
   var rest = [px + 36, 470],
     it = [px + 104, 376],
     pk = [px + 26, 492],
@@ -172,13 +173,13 @@ function fr(ms) {
   if (px > -20 && px < 700) {
     var alert1 = t >= 6.2 && t < 11,
       an = t >= 4.6 && t < 6.2;
-    var col = alert1 ? "#ff4d4f" : an ? "#ffb020" : "#22d3ee",
+    var col = alert1 ? "#ff4d4f" : an ? "#ffb020" : "#e0404a",
       lb = alert1
         ? "Concealment 96%"
         : an
           ? "Analyzing gesture"
           : "Person 1 tracking";
-    if (t > 3 && t < 11) skel(K, alert1 ? "#ff4d4f" : "#22d3ee");
+    if (t > 3 && t < 11) skel(K, alert1 ? "#ff4d4f" : "#e0404a");
     box(px - 56, 316, 130, 322, col, lb);
     if (t >= 6.2 && t < 8.4) {
       var r = lp(10, 70, sg(t, 6.2, 8.4));
@@ -214,7 +215,7 @@ function fr(ms) {
     c.lineTo(q[0] + q[2] * 22, q[1]);
     c.stroke();
   });
-  c.fillStyle = "#9ca3af";
+  c.fillStyle = "#a08f91";
   c.font = "12px IBM Plex Mono,monospace";
   c.fillText("VSAAS AI · gesture model · live", 44, 616);
   var show = t >= 6.4 && t < 11.2;
@@ -243,6 +244,7 @@ function bind() {
 bind();
 if (reduce) {
   fr(7500);
-  $("ac").classList.add("on");
-  $("chip").classList.add("on");
+  if ($("ac")) $("ac").classList.add("on");
+  if ($("chip")) $("chip").classList.add("on");
 } else requestAnimationFrame(fr);
+}

@@ -1,21 +1,21 @@
 /* Design tokens
-   Extracted from the original single-file build; visual output unchanged. */
+   White + #99000e brand palette. */
 
 :root {
-  --blue: #2f6bff;
-  --lens: #2f6bff;
-  --blue2: #1f4fd8;
-  --cy: #22d3ee;
-  --navy: #07142b;
-  --navy2: #0b1f44;
-  --ink: #0b1b33;
-  --mute: #5b6b85;
-  --line: #e3e9f3;
+  --blue: #99000e;
+  --lens: #99000e;
+  --blue2: #7a000b;
+  --cy: #c8102e;
+  --navy: #1a1012;
+  --navy2: #261719;
+  --ink: #1c1416;
+  --mute: #6f6264;
+  --line: #eae3e0;
   --sf: #fff;
-  --bg: #f6f9ff;
-  --amber: #ffb020;
-  --red: #ff4d4f;
-  --ok: #22d3ee;
-  --pk: #2f6bff;
+  --bg: #fff;
+  --amber: #e0a13a;
+  --red: #99000e;
+  --ok: #2e8b57;
+  --pk: #99000e;
   color-scheme: light;
 }

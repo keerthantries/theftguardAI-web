@@ -2,8 +2,8 @@
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgba(127, 168, 255, 0.3);
-  background: #050e1f;
+  border: 1px solid rgba(217, 122, 128, 0.3);
+  background: #0e090a;
   box-shadow: 0 40px 80px -34px rgba(0, 0, 0, 0.85);
 }
 .live video {
@@ -11,7 +11,7 @@
   aspect-ratio: 864/496;
   display: block;
   object-fit: cover;
-  background: #07142b;
+  background: #120b0d;
 }
 .live .hud {
   position: absolute;
@@ -25,7 +25,7 @@
   font:
     600 0.7rem "IBM Plex Mono",
     monospace;
-  color: #dce7fb;
+  color: #f2e1df;
   letter-spacing: 0.08em;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(5, 14, 31, 0.8), transparent);
@@ -56,4 +56,18 @@
   padding: 3px 10px;
   border-radius: 99px;
   letter-spacing: 0.04em;
+}
+
+@media (max-width: 639px) {
+  .live {
+    border-radius: 16px;
+  }
+  .live .hud {
+    padding: 8px 10px;
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+  .live .hud.b {
+    padding-bottom: 30px;
+  }
 }

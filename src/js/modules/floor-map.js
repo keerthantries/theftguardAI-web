@@ -31,9 +31,9 @@ for (var pi = 0; pi < 8; pi++)
     w: 0,
   });
 function hmF(ms) {
-  hc.fillStyle = "#07142b";
+  hc.fillStyle = "#120b0d";
   hc.fillRect(0, 0, 520, 440);
-  hc.strokeStyle = "#112347";
+  hc.strokeStyle = "#2e2124";
   hc.lineWidth = 1;
   for (var g = 0; g <= 520; g += 20) {
     hc.beginPath();
@@ -55,12 +55,12 @@ function hmF(ms) {
           ? "rgba(255,77,79," + Math.min(0.65, h * 0.35) + ")"
           : h > 0.6
             ? "rgba(227,155,0," + Math.min(0.55, h * 0.5) + ")"
-            : "rgba(34,211,238," + Math.min(0.5, h * 0.7) + ")";
+            : "rgba(200,16,46," + Math.min(0.5, h * 0.7) + ")";
       hc.fillRect((i % 26) * 20, Math.floor(i / 26) * 20, 20, 20);
     }
     HG[i] = h * 0.998;
   }
-  hc.fillStyle = "#1b3563";
+  hc.fillStyle = "#332528";
   if (!HM) {
     [
       [60, 70, 160, 22],
@@ -70,7 +70,7 @@ function hmF(ms) {
     ].forEach(function (r) {
       hc.fillRect(r[0], r[1], r[2], r[3]);
     });
-    hc.fillStyle = "#254271";
+    hc.fillStyle = "#3a2a2c";
     hc.fillRect(380, 350, 110, 44);
     hc.fillStyle = "#f1f1f1";
     hc.font = "11px IBM Plex Mono,monospace";
@@ -90,11 +90,11 @@ function hmF(ms) {
         hc.fillStyle = "#ff4d4f";
         hc.font = "11px IBM Plex Mono,monospace";
         hc.fillText("Unattended 9 min", t[0] - 48, t[1] + 44);
-        hc.fillStyle = "#1b3563";
+        hc.fillStyle = "#332528";
       }
     });
   }
-  hc.fillStyle = "#9ca3af";
+  hc.fillStyle = "#a08f91";
   hc.font = "11px IBM Plex Mono,monospace";
   hc.fillText("ENTRANCE", 230, 432);
   PP.forEach(function (p) {

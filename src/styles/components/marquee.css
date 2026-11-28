@@ -16,7 +16,7 @@
   font:
     700 1rem "Inter",
     sans-serif;
-  color: #41536f;
+  color: #5c4b4e;
 }
 .mq span:before {
   content: "";
@@ -30,5 +30,19 @@
 @keyframes mq {
   to {
     transform: translateX(-50%);
+  }
+}
+@media (max-width: 639px) {
+  .mq {
+    padding: 14px 0;
+  }
+  .mq div {
+    gap: 36px;
+    font-size: 0.82rem;
+  }
+  .mq span:before {
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
   }
 }

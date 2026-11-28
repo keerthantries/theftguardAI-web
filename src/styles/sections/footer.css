@@ -2,8 +2,8 @@
    Extracted from the original single-file build; visual output unchanged. */
 
 footer {
-  background: #050e1f;
-  color: #9fb3d6;
+  background: #0e090a;
+  color: #c9a9ad;
   padding: 64px 0 28px;
   font-size: 0.92rem;
 }
@@ -12,9 +12,16 @@ footer {
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 32px;
 }
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .fc4 {
     grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+@media (max-width: 479px) {
+  .fc4 {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 .fc4 h2 {
@@ -42,8 +49,40 @@ footer {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  border-top: 1px solid #14264a;
+  border-top: 1px solid #3a2a2c;
   margin-top: 44px;
   padding-top: 22px;
   font-size: 0.84rem;
+}
+
+@media (max-width: 639px) {
+  footer {
+    padding: 36px 0 20px;
+    font-size: 0.84rem;
+  }
+  .fc4 {
+    gap: 20px;
+  }
+  .fc4 h2 {
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+  }
+  .fc4 a {
+    margin: 8px 0;
+    font-size: 0.84rem;
+  }
+  .fc4 img {
+    height: 28px;
+    margin-bottom: 10px;
+  }
+  .fc4 p {
+    font-size: 0.84rem;
+  }
+  .fbot {
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 24px;
+    padding-top: 16px;
+    font-size: 0.74rem;
+  }
 }

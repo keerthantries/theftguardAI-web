@@ -47,18 +47,19 @@ var PL = [
   },
 ];
 var MODS = [
-  "Concealment Watch",
-  "Billing Guard",
-  "Staff Activity Map",
-  "Queue and Flow",
-  "Shelf and Shrink",
-  "Behaviour and Safety",
-  "Intrusion Zones",
-  "Crowd Count",
-  "Table Status",
-  "Service Time",
-  "Hygiene Check",
-  "Cash and Order Match",
+  "Item Concealment",
+  "Concealment",
+  "Pocketing",
+  "Sweethearting (Cashier Fraud)",
+  "Unbagged Item",
+  "Cart Pushout",
+  "Restricted Area Trespass",
+  "Fallen / Dropped Item",
+  "Blacklisted Person",
+  "Suspicious Bending / Tampering",
+  "Suspicious Loitering",
+  "Queue Limit Exceeded",
+  "General Theft Detection",
 ];
 var cur = 1,
   yr = false,
@@ -70,13 +71,43 @@ function price(p) {
         "<small> / store / month</small>"
     : "Custom<small> pricing</small>";
 }
+function updateFormPlan() {
+  var plan = PL[cur];
+  if (!plan) return;
+  var slug = plan.slug || plan.n.toLowerCase();
+  var planInput = $("selected-plan-input");
+  if (planInput) planInput.value = slug;
+  var planName = $("selected-plan-name");
+  if (planName) planName.textContent = plan.n;
+
+  var modulesInput = $("selected-modules-input");
+  if (modulesInput) modulesInput.value = JSON.stringify(pick);
+
+  var modulesCount = $("selected-plan-modules-count");
+  if (modulesCount) {
+    modulesCount.textContent =
+      "Modules selected (" + pick.length + "/" + plan.l + "): " + (pick.join(", ") || "None");
+  }
+}
+
 function rp() {
+  updateFormPlan();
+  var planCount = PL.length;
+  var cols = planCount === 4 ? 4 : planCount === 2 ? 2 : planCount === 1 ? 1 : 3;
+  if ($("plans")) {
+    $("plans").style.setProperty("--plan-cols", cols);
+  }
   $("plans").innerHTML = PL.map(function (x, i) {
+    var tagHtml = x.badgeText
+      ? '<span class="tag">' + x.badgeText + '</span>'
+      : x.pop
+        ? '<span class="tag">Most chosen</span>'
+        : "";
     return (
       '<div class="plan' +
       (i == cur ? " sel" : "") +
       '">' +
-      (x.pop ? '<span class="tag">Most chosen</span>' : "") +
+      tagHtml +
       "<h3>" +
       x.n +
       '</h3><div class="price">' +
@@ -138,5 +169,39 @@ $("by").onclick = function () {
   $("bm").setAttribute("aria-pressed", false);
   rp();
 };
-pick = ["Concealment Watch", "Billing Guard", "Queue and Flow"];
+pick = ["Item Concealment", "Pocketing", "Sweethearting (Cashier Fraud)"];
 rp();
+
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api"
+).replace(/\/+$/, "");
+
+fetch(API_BASE + "/plans")
+  .then((res) => (res.ok ? res.json() : null))
+  .then((data) => {
+    if (data?.ok && Array.isArray(data.plans) && data.plans.length > 0) {
+      PL = data.plans.map((p, idx) => {
+        let limit = 4;
+        const slug = p.slug?.toLowerCase() || "";
+        if (slug.includes("starter")) limit = 4;
+        else if (slug.includes("growth")) limit = 8;
+        else if (slug.includes("enterprise")) limit = MODS.length;
+        else if (idx === 0) limit = 4;
+        else if (idx === 1) limit = 8;
+        else limit = MODS.length;
+
+        return {
+          n: p.name,
+          slug: p.slug,
+          p: p.price ?? 0,
+          l: limit,
+          pop: p.badge ? 1 : idx === 1 ? 1 : 0,
+          badgeText: p.badge || (idx === 1 ? "Most chosen" : ""),
+          f: p.features || [],
+        };
+      });
+      if (cur >= PL.length) cur = 0;
+      rp();
+    }
+  })
+  .catch(() => {});

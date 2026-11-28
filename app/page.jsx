@@ -439,6 +439,279 @@ function IndIcon({ icon }) {
     </svg>
   );
 }
+const CAP_DATA = [
+  {
+    key: "theft",
+    n: "01",
+    title: "Theft & Pocketing",
+    short: "Spots concealment before it leaves the aisle",
+    cam: "LIVE CAM-02 · AISLE 04",
+    alert: "Concealment in pocket flagged",
+    badge: "Pocketing · 98%",
+    tone: "red",
+    catches: [
+      "Item concealing",
+      "Trolley walkouts",
+      "Suspicious rack tampering",
+    ],
+    tags: ["Retail", "Grocery", "Pharmacies"],
+  },
+  /* {
+    key: "pos",
+    n: "02",
+    title: "Sweethearting & POS Fraud",
+    short: "Matches camera frames with scanner registers",
+    cam: "POS CAM-01 · COUNTER 3",
+    alert: "Unscanned item in bag",
+    badge: "Scan bypassed",
+    tone: "amber",
+    catches: [
+      "Missed barcode scans",
+      "Unscanned items in the bag",
+      "Camera and register mismatch",
+    ],
+    tags: ["Checkouts", "Self-Pay", "Wholesale"],
+  }, */
+  {
+    key: "zone",
+    n: "03",
+    title: "Perimeter & Restricted Access",
+    short: "Zero-trust boundaries around sensitive areas",
+    cam: "PERIMETER-06 · VAULT ZONE",
+    alert: "Unauthorized intrusion",
+    badge: "Geofence breach",
+    tone: "red",
+    catches: ["Cash room boundaries", "Stockroom access", "Loading bay entry"],
+    tags: ["Warehouses", "Vaults", "Back-Offices"],
+  },
+  {
+    key: "flow",
+    n: "04",
+    title: "Safety & Queue Flow",
+    short: "Catches bottlenecks, loitering and fallen items",
+    cam: "FLOOR CAM-03 · MAIN LOBBY",
+    alert: "Staff dispatch triggered",
+    badge: "Queue > 8 persons",
+    tone: "amber",
+    catches: [
+      "Customer wait bottlenecks",
+      "Loitering anomalies",
+      "Fallen items",
+    ],
+    tags: ["Dining", "Malls", "Supermarkets"],
+  },
+];
+
+const CAP_SMART = [
+  {
+    ico: "i12",
+    title: "Video proof on every alert",
+    text: "A short clip with time, camera and location comes with each alert.",
+  },
+  {
+    ico: "i9",
+    title: "Works on your cameras",
+    text: "Connects over RTSP or ONVIF. Nothing to replace.",
+  },
+  {
+    ico: "i5",
+    title: "No facial recognition",
+    text: "Detection reads movement and behaviour, not faces.",
+  },
+  {
+    ico: "i13",
+    title: "Runs on site",
+    text: "Keeps working offline and syncs when the connection returns.",
+  },
+];
+
+function CapScene({ k }) {
+  if (k === "theft") {
+    return (
+      <svg className="cs" viewBox="0 0 400 280" aria-hidden="true">
+        <path className="cs-floor" d="M64 262L146 150M336 262L254 150" />
+        <g className="cs-shelf">
+          <rect x="0" y="24" width="64" height="238" rx="4" />
+          <path d="M0 84H64M0 144H64M0 204H64" />
+          <rect x="284" y="24" width="116" height="238" rx="4" />
+          <path d="M284 84H400M284 144H400M284 204H400" />
+        </g>
+        <g className="cs-prods">
+          <rect x="304" y="66" width="14" height="18" rx="3" />
+          <rect x="328" y="66" width="14" height="18" rx="3" />
+          <rect x="352" y="126" width="14" height="18" rx="3" />
+          <rect x="10" y="126" width="14" height="18" rx="3" />
+        </g>
+        <rect
+          className="cs-item"
+          x="281"
+          y="108"
+          width="14"
+          height="16"
+          rx="3"
+        />
+        <g className="cs-person">
+          <circle className="head" cx="200" cy="78" r="14" />
+          <path d="M200 92V170M200 170L180 246M200 170L220 246M200 108L176 150L180 174" />
+          <g className="cs-arm">
+            <path d="M200 108L228 148L216 172" />
+            <circle className="cs-j" cx="228" cy="148" r="3.5" />
+          </g>
+          <circle className="cs-j" cx="200" cy="108" r="3.5" />
+          <circle className="cs-j" cx="176" cy="150" r="3.5" />
+          <circle className="cs-j" cx="200" cy="170" r="3.5" />
+        </g>
+        <circle className="cs-hit" cx="216" cy="172" r="11" />
+        <g className="cs-box">
+          <rect x="148" y="54" width="104" height="204" rx="8" />
+          <rect
+            className="cs-tag"
+            x="148"
+            y="34"
+            width="104"
+            height="18"
+            rx="4"
+          />
+          <text x="200" y="46.5" textAnchor="middle">
+            POCKETING · 98%
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  if (k === "pos") {
+    return (
+      <svg className="cs" viewBox="0 0 400 280" aria-hidden="true">
+        <rect
+          className="cs-belt"
+          x="16"
+          y="196"
+          width="368"
+          height="30"
+          rx="8"
+        />
+        <path className="cs-ticks" d="M24 211H376" />
+        <path
+          className="cs-arch"
+          d="M174 196V92Q174 66 200 66Q226 66 226 92V196"
+        />
+        <rect className="cs-beam" x="198" y="90" width="4" height="106" />
+        <g className="cs-it a">
+          <rect x="-18" y="166" width="36" height="30" rx="6" />
+          <text className="ok" x="0" y="156" textAnchor="middle">
+            ✓ SCANNED
+          </text>
+        </g>
+        <g className="cs-it b">
+          <rect x="-18" y="166" width="36" height="30" rx="6" />
+          <text className="ok" x="0" y="156" textAnchor="middle">
+            ✓ SCANNED
+          </text>
+        </g>
+        <g className="cs-it c">
+          <rect x="-18" y="166" width="36" height="30" rx="6" />
+          <text className="bad" x="0" y="156" textAnchor="middle">
+            ✕ NO SCAN
+          </text>
+        </g>
+        <g className="cs-badge">
+          <rect x="136" y="26" width="128" height="22" rx="6" />
+          <text x="200" y="40.5" textAnchor="middle">
+            SCAN BYPASSED
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  if (k === "zone") {
+    return (
+      <svg className="cs" viewBox="0 0 400 280" aria-hidden="true">
+        <rect
+          className="cs-plan"
+          x="20"
+          y="20"
+          width="360"
+          height="240"
+          rx="10"
+        />
+        <path className="cs-plan" d="M20 180H210M210 180V260" />
+        <rect
+          className="cs-zone"
+          x="240"
+          y="44"
+          width="124"
+          height="112"
+          rx="8"
+        />
+        <rect
+          className="cs-zonefill"
+          x="240"
+          y="44"
+          width="124"
+          height="112"
+          rx="8"
+        />
+        <text className="cs-zl" x="302" y="70" textAnchor="middle">
+          RESTRICTED
+        </text>
+        <text className="cs-zl" x="302" y="82" textAnchor="middle">
+          GEOFENCE
+        </text>
+        <path className="cs-route" d="M50 222H200V110H272" />
+        <g className="cs-walker">
+          <circle className="cs-ring" cx="50" cy="222" r="9" />
+          <circle className="cs-dot" cx="50" cy="222" r="7" />
+        </g>
+        <g className="cs-alertchip">
+          <rect x="34" y="34" width="150" height="22" rx="6" />
+          <text x="109" y="48.5" textAnchor="middle">
+            ⚠ UNAUTHORIZED INTRUSION
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  return (
+    <svg className="cs" viewBox="0 0 400 280" aria-hidden="true">
+      <rect
+        className="cs-counter"
+        x="150"
+        y="26"
+        width="100"
+        height="30"
+        rx="8"
+      />
+      <text x="200" y="45" textAnchor="middle">
+        CHECKOUT
+      </text>
+      {Array.from({ length: 11 }).map((_, i) => (
+        <circle
+          key={i}
+          className={`cs-q${i >= 8 ? " over" : ""}`}
+          cx="200"
+          cy={80 + i * 14}
+          r="6"
+          style={{ animationDelay: `${i * 0.4}s` }}
+        />
+      ))}
+      <text className="cs-qtxt" x="200" y="242" textAnchor="middle">
+        QUEUE SPILLOVER &gt; 8 PERSONS
+      </text>
+      <rect className="cs-track" x="60" y="252" width="280" height="8" rx="4" />
+      <rect className="cs-meter" x="60" y="252" width="280" height="8" rx="4" />
+      <g className="cs-dispatch">
+        <circle className="cs-dring" cx="330" cy="120" r="8" />
+        <circle cx="330" cy="120" r="5" />
+        <text x="330" y="144" textAnchor="middle">
+          STAFF DISPATCHED
+        </text>
+      </g>
+    </svg>
+  );
+}
 export default function Page() {
   const [indActive, setIndActive] = useState(0);
   const indCur = IND_DATA[indActive] || IND_DATA[0];
@@ -516,6 +789,36 @@ export default function Page() {
     );
     return () => clearTimeout(t);
   }, [hiwStep, hiwPaused, hiwSeen, hiwStatic]);
+  // AI capabilities explorer
+  const capRef = useRef(null);
+  const [capActive, setCapActive] = useState(0);
+  const [capSeen, setCapSeen] = useState(false);
+  const [capPaused, setCapPaused] = useState(false);
+  const capCur = CAP_DATA[capActive] || CAP_DATA[0];
+
+  useEffect(() => {
+    const el = capRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setCapSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => setCapSeen(!!(e && e.isIntersecting)),
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (hiwStatic || capPaused || !capSeen) return;
+    const t = setTimeout(
+      () => setCapActive((s) => (s + 1) % CAP_DATA.length),
+      7000,
+    );
+    return () => clearTimeout(t);
+  }, [capActive, capPaused, capSeen, hiwStatic]);
   return (
     <>
       <Boot />
@@ -1035,7 +1338,7 @@ export default function Page() {
                 <p className="note" id="lkc">
                   Without VSAAS, money leaks out quietly, a little at a time.
                 </p>
-                <button className="btn" id="lkb">
+                <button className="btn lk-btn" id="lkb">
                   Turn on VSAAS
                 </button>
               </div>
@@ -1043,187 +1346,129 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="features" className="s-grid ai-capabilities">
+        <section id="features" className="cap" ref={capRef}>
           <div className="w">
-            <div className="rv text-center-wrap">
+            <div className="rv cap-head">
               <span className="pill">AI capabilities</span>
               <h2 className="big">
                 See What Others Miss.{" "}
                 <span className="hl">In Milliseconds.</span>
               </h2>
-              <p className="lead center-lead">
+              <p className="lead">
                 Four intelligent vision models working simultaneously across
                 your existing cameras to stop shrinkage, fraud, and operational
                 blind spots.
               </p>
             </div>
 
-            {/* Compact Vision Grid: High visual density, minimal text */}
-            <div className="ai-vision-grid rv">
-              {/* Card 1: Theft & Concealment */}
-              <div className="vision-card">
-                <div className="vision-screen">
-                  <div className="screen-header">
-                    <span className="live-pill">
-                      <i className="dot"></i> LIVE CAM-02
-                    </span>
-                    <span className="screen-tag">AISLE 04</span>
-                  </div>
-                  <div className="vision-viewport">
-                    <div className="bbox bbox-alert">
-                      <span className="bbox-tag">Pocketing · 98%</span>
-                      <div className="bbox-target"></div>
-                    </div>
-                  </div>
-                  <div className="screen-status status-alert">
-                    <span className="status-ico">!</span>
-                    <span>Concealment in pocket flagged</span>
-                  </div>
-                </div>
-                <div className="vision-body">
-                  <div className="v-num">01</div>
-                  <h3>Theft & Pocketing</h3>
-                  <p>
-                    Detects item concealing, trolley walkouts, and suspicious
-                    rack tampering.
-                  </p>
-                  <div className="v-tags">
-                    <span>Retail</span>
-                    <span>Grocery</span>
-                    <span>Pharmacies</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 2: Cashier Fraud */}
-              <div className="vision-card">
-                <div className="vision-screen">
-                  <div className="screen-header">
-                    <span className="live-pill">
-                      <i className="dot"></i> POS CAM-01
-                    </span>
-                    <span className="screen-tag">COUNTER 3</span>
-                  </div>
-                  <div className="vision-viewport">
-                    <div className="pos-sim">
-                      <div className="pos-scan-line"></div>
-                      <div className="pos-badge">SCAN BYPASSED</div>
-                    </div>
-                  </div>
-                  <div className="screen-status status-warn">
-                    <span className="status-ico">⚠</span>
-                    <span>Unscanned item in bag</span>
-                  </div>
-                </div>
-                <div className="vision-body">
-                  <div className="v-num">02</div>
-                  <h3>Sweethearting & POS Fraud</h3>
-                  <p>
-                    Matches camera frames with scanner registers to catch missed
-                    barcode scans.
-                  </p>
-                  <div className="v-tags">
-                    <span>Checkouts</span>
-                    <span>Self-Pay</span>
-                    <span>Wholesale</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3: Restricted Access */}
-              <div className="vision-card">
-                <div className="vision-screen">
-                  <div className="screen-header">
-                    <span className="live-pill">
-                      <i className="dot"></i> PERIMETER-06
-                    </span>
-                    <span className="screen-tag">VAULT ZONE</span>
-                  </div>
-                  <div className="vision-viewport">
-                    <div className="zone-grid-sim">
-                      <div className="zone-fence">
-                        <span>RESTRICTED GEOFENCE</span>
+            <div
+              className="cap-grid rv"
+              onMouseEnter={() => setCapPaused(true)}
+              onMouseLeave={() => setCapPaused(false)}
+              onFocus={() => setCapPaused(true)}
+              onBlur={() => setCapPaused(false)}
+            >
+              <ul className="cap-list">
+                {CAP_DATA.map((c, i) => {
+                  const on = i === capActive;
+                  return (
+                    <li
+                      key={c.key}
+                      className={`cap-item${on ? " is-on" : ""}${
+                        capPaused ? " hold" : ""
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setCapActive(i)}
+                        aria-current={on ? "true" : undefined}
+                      >
+                        <span className="cap-n">{c.n}</span>
+                        <span className="cap-t">
+                          <b>{c.title}</b>
+                          <small>{c.short}</small>
+                        </span>
+                        <span className="cap-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      </button>
+                      <div className="cap-more">
+                        <div>
+                          <ul className="cap-catch">
+                            {c.catches.map((x) => (
+                              <li key={x}>{x}</li>
+                            ))}
+                          </ul>
+                          <div className="cap-tags">
+                            {c.tags.map((x) => (
+                              <span key={x}>{x}</span>
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                  <div className="screen-status status-danger">
-                    <span className="status-ico">✕</span>
-                    <span>Unauthorized intrusion</span>
-                  </div>
-                </div>
-                <div className="vision-body">
-                  <div className="v-num">03</div>
-                  <h3>Perimeter & Restricted Access</h3>
-                  <p>
-                    Enforces zero-trust dynamic boundaries around cash rooms,
-                    stockrooms, and bays.
-                  </p>
-                  <div className="v-tags">
-                    <span>Warehouses</span>
-                    <span>Vaults</span>
-                    <span>Back-Offices</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 4: Operations & Flow */}
-              <div className="vision-card">
-                <div className="vision-screen">
-                  <div className="screen-header">
-                    <span className="live-pill">
-                      <i className="dot"></i> FLOOR CAM-03
-                    </span>
-                    <span className="screen-tag">MAIN LOBBY</span>
-                  </div>
-                  <div className="vision-viewport">
-                    <div className="flow-meter-sim">
-                      <div className="flow-bar">
-                        <span
-                          className="flow-fill"
-                          style={{ width: "88%" }}
-                        ></span>
-                      </div>
-                      <span className="flow-text">
-                        QUEUE SPILLOVER &gt; 8 PERSONS
+                      <span className="cap-prog" aria-hidden="true">
+                        {on && <i key={`${i}-${capPaused}`} />}
                       </span>
-                    </div>
-                  </div>
-                  <div className="screen-status status-info">
-                    <span className="status-ico">ℹ</span>
-                    <span>Staff dispatch triggered</span>
-                  </div>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div
+                className="cap-device"
+                role="group"
+                aria-label={`Live demo: ${capCur.title}`}
+              >
+                <div className="cap-view">
+                  <CapScene key={capCur.key} k={capCur.key} />
+                  <i className="cap-scan" aria-hidden="true"></i>
+                  <span className="cap-corner c1"></span>
+                  <span className="cap-corner c2"></span>
+                  <span className="cap-corner c3"></span>
+                  <span className="cap-corner c4"></span>
+                  <span className="cap-rec">
+                    <i></i>
+                    {capCur.cam}
+                  </span>
                 </div>
-                <div className="vision-body">
-                  <div className="v-num">04</div>
-                  <h3>Safety & Queue Flow</h3>
-                  <p>
-                    Identifies fallen items, loitering anomalies, and customer
-                    wait bottlenecks.
-                  </p>
-                  <div className="v-tags">
-                    <span>Dining</span>
-                    <span>Malls</span>
-                    <span>Supermarkets</span>
-                  </div>
+                <div className="cap-foot" key={capCur.key}>
+                  <span className={`cap-state ${capCur.tone}`}>
+                    <i></i>
+                    {capCur.alert}
+                  </span>
+                  <span className="cap-badge">{capCur.badge}</span>
                 </div>
               </div>
             </div>
 
-            {/* Compact Metric Bar */}
-            <div className="ai-strip rv">
-              <div className="strip-item">
+            <div className="cap-smart rv">
+              {CAP_SMART.map((s) => (
+                <div className="cap-sc" key={s.title}>
+                  <span className="cap-ico">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <use href={`#${s.ico}`} />
+                    </svg>
+                  </span>
+                  <b>{s.title}</b>
+                  <p>{s.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="cap-strip rv">
+              <div>
                 <b>&lt; 3s</b>
                 <span>Alert dispatch delay</span>
               </div>
-              <div className="strip-item">
+              <div>
                 <b>98.4%</b>
                 <span>Incident accuracy</span>
               </div>
-              <div className="strip-item">
+              <div>
                 <b>Zero</b>
                 <span>New camera hardware</span>
               </div>
-              <div className="strip-item">
+              <div>
                 <b>RTSP / ONVIF</b>
                 <span>Plug-and-play streams</span>
               </div>

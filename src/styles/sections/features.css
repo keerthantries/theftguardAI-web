@@ -1,338 +1,1017 @@
-/* AI Capabilities: Compact Video/HUD Screen Architecture */
+/* =========================================================
+   AI CAPABILITIES — Capability Explorer (white + red)
+   ========================================================= */
 
-.ai-capabilities {
-  background-color: #ffffff;
-  background-image: radial-gradient(#eee8e6 1px, transparent 1px);
-  background-size: 26px 26px;
-  position: relative;
-  padding: 80px 0 90px;
-}
-
+/* shared helpers (also used by Industries) */
 .text-center-wrap {
   text-align: center;
 }
-
 .center-lead {
   margin-left: auto;
   margin-right: auto;
   max-width: 58ch;
 }
 
-/* 4-Column Compact Vision Grid */
-.ai-vision-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-top: 40px;
-}
-
-.vision-card {
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px -18px rgba(40, 20, 22, 0.25);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.vision-card:hover {
-  transform: translateY(-6px);
-  border-color: #f0c4c8;
-  box-shadow: 0 20px 42px -16px rgba(20, 14, 16, 0.35);
-}
-
-/* Video / HUD Screen Header */
-.vision-screen {
-  background: #140b0e;
-  padding: 14px 14px 12px;
-  border-bottom: 1px solid #2e181c;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.cap {
+  --c-red: #d90f2b;
+  --c-bright: #f01a38;
+  --c-deep: #8f000d;
+  --c-ink: #14090c;
+  --c-mute: #6a5e62;
+  --c-line: rgba(20, 9, 12, 0.09);
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(72px, 9vw, 120px) 0;
+  background: #fff;
+  color: var(--c-ink);
+}
+.cap:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      50% 40% at 85% 38%,
+      rgba(217, 15, 43, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(rgba(20, 9, 12, 0.13) 1px, transparent 1.4px) 0 0 / 26px
+      26px;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
 }
 
-.screen-header {
+.cap-head {
+  text-align: center;
+}
+.cap-head .big {
+  margin-left: auto;
+  margin-right: auto;
+}
+.cap-head .lead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 58ch;
+}
+
+/* ---------- explorer layout ---------- */
+.cap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* ---------- left list ---------- */
+.cap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.cap-item {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.cap-item:hover {
+  background: rgba(217, 15, 43, 0.03);
+}
+.cap-item.is-on {
+  background: #fff;
+  border-color: rgba(217, 15, 43, 0.24);
+  box-shadow: 0 28px 54px -30px rgba(217, 15, 43, 0.45);
+}
+.cap-item > button {
+  display: grid;
+  grid-template-columns: 40px 1fr 24px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cap-n {
+  font:
+    700 0.78rem "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--c-mute);
+  transition: color 0.3s;
+}
+.cap-item.is-on .cap-n {
+  color: var(--c-red);
+}
+.cap-t b {
+  display: block;
+  font-size: 1.06rem;
+  letter-spacing: -0.015em;
+}
+.cap-t small {
+  display: block;
+  margin-top: 3px;
+  color: var(--c-mute);
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+.cap-arrow {
+  color: var(--c-red);
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.cap-item.is-on .cap-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* expanding detail */
+.cap-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cap-item.is-on .cap-more {
+  grid-template-rows: 1fr;
+}
+.cap-more > div {
+  overflow: hidden;
+  padding: 0 20px 0 74px;
+}
+.cap-catch {
+  list-style: none;
+  margin: 0;
+  padding: 2px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.cap-catch li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.cap-catch li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--c-bright), var(--c-deep));
+  color: #fff;
+  font-size: 0.5rem;
+}
+.cap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 20px;
+}
+.cap-tags span {
+  padding: 4px 10px;
+  border: 1px solid rgba(217, 15, 43, 0.18);
+  border-radius: 99px;
+  background: rgba(217, 15, 43, 0.06);
+  color: var(--c-deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* progress line */
+.cap-prog {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(217, 15, 43, 0.1);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cap-item.is-on .cap-prog {
+  opacity: 1;
+}
+.cap-prog i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-deep), var(--c-bright));
+  transform-origin: left;
+  animation: capFill 7s linear forwards;
+}
+.cap-item.hold .cap-prog i {
+  animation: none;
+}
+
+/* ---------- right: monitor ---------- */
+.cap-device {
+  position: relative;
+  padding: 10px 10px 14px;
+  border-radius: 32px;
+  background: linear-gradient(160deg, #fff, #fbeff0);
+  border: 1px solid rgba(217, 15, 43, 0.22);
+  box-shadow:
+    0 0 0 6px rgba(217, 15, 43, 0.05),
+    0 60px 90px -44px rgba(143, 0, 13, 0.55),
+    0 24px 40px -26px rgba(20, 9, 12, 0.3);
+}
+.cap-view {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 10 / 7;
+  border-radius: 24px;
+  background: radial-gradient(120% 90% at 50% 0%, #2a1b1e, #120a0b 72%);
+}
+.cap-view:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.cs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cs text {
+  font:
+    700 9px "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  fill: #fff;
+}
+.cap-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255, 59, 78, 0.2),
+    transparent
+  );
+  animation: capScan 5s linear infinite;
+  pointer-events: none;
+}
+.cap-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ff3b4e;
+  pointer-events: none;
+}
+.cap-corner.c1 {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 8px;
+}
+.cap-corner.c2 {
+  top: 12px;
+  right: 12px;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 8px;
+}
+.cap-corner.c3 {
+  bottom: 12px;
+  left: 12px;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 8px;
+}
+.cap-corner.c4 {
+  bottom: 12px;
+  right: 12px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 8px;
+}
+.cap-rec {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  background: rgba(20, 9, 12, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font:
+    600 0.6rem/1 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cap-rec i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3b4e;
+  animation: capPulse 1.8s infinite;
+}
+
+.cap-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font: 600 0.64rem "IBM Plex Mono", monospace;
-  letter-spacing: 0.08em;
+  gap: 12px;
+  margin: 14px 14px 0;
+  animation: capIn 0.5s both;
 }
-
-.live-pill {
+.cap-state {
+  --tone: var(--c-red);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  color: #ff5252;
-}
-
-.live-pill .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ff5252;
-  animation: pulse-cam 1.8s infinite;
-}
-
-@keyframes pulse-cam {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(0.85); }
-}
-
-.screen-tag {
-  color: #8c787b;
-}
-
-/* Simulated Viewport Stage */
-.vision-viewport {
-  height: 90px;
-  background: radial-gradient(circle at 50% 50%, #241418, #0e0709);
-  border: 1px dashed rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-/* Bounding box animation */
-.bbox {
-  position: relative;
-  padding: 5px 10px;
-  border: 1.5px solid #ff4d4f;
-  background: rgba(220, 38, 38, 0.18);
-  border-radius: 6px;
-  box-shadow: 0 0 12px rgba(255, 77, 79, 0.4);
-}
-
-.bbox-tag {
-  font: 700 0.62rem "IBM Plex Mono", monospace;
-  color: #fff;
-  display: block;
-}
-
-/* POS Sim */
-.pos-sim {
-  text-align: center;
-  position: relative;
-  width: 100%;
-}
-
-.pos-scan-line {
-  position: absolute;
-  top: 50%;
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #ffb020, transparent);
-  animation: scan 2s linear infinite;
-}
-
-@keyframes scan {
-  0% { transform: translateY(-24px); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translateY(24px); opacity: 0; }
-}
-
-.pos-badge {
-  font: 700 0.62rem "IBM Plex Mono", monospace;
-  color: #ffb020;
-  border: 1px solid rgba(255, 176, 32, 0.4);
-  background: rgba(255, 176, 32, 0.12);
-  padding: 3px 8px;
-  border-radius: 4px;
-  display: inline-block;
-}
-
-/* Zone Fence Sim */
-.zone-grid-sim {
-  width: 85%;
-  height: 60px;
-  border: 1.5px dashed rgba(59, 130, 246, 0.6);
-  background: rgba(59, 130, 246, 0.08);
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-}
-
-.zone-fence span {
-  font: 700 0.58rem "IBM Plex Mono", monospace;
-  color: #93c5fd;
-  letter-spacing: 0.05em;
-}
-
-/* Flow Meter Sim */
-.flow-meter-sim {
-  width: 85%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: center;
-}
-
-.flow-bar {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.flow-fill {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
-  border-radius: 99px;
-}
-
-.flow-text {
-  font: 600 0.58rem "IBM Plex Mono", monospace;
-  color: #fca5a5;
-}
-
-/* Live Alert Status Strip */
-.screen-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.68rem;
-  font-weight: 600;
-}
-
-.status-alert {
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fecaca;
-}
-
-.status-warn {
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fef08a;
-}
-
-.status-danger {
-  background: rgba(225, 29, 72, 0.16);
-  border: 1px solid rgba(225, 29, 72, 0.35);
-  color: #fecdd3;
-}
-
-.status-info {
-  background: rgba(14, 165, 233, 0.16);
-  border: 1px solid rgba(14, 165, 233, 0.35);
-  color: #bae6fd;
-}
-
-.status-ico {
-  font-weight: 800;
-  font-size: 0.72rem;
-}
-
-/* Card Body */
-.vision-body {
-  padding: 22px 20px 20px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  position: relative;
-}
-
-.v-num {
-  font: 800 0.8rem "IBM Plex Mono", monospace;
-  color: #99000e;
-  margin-bottom: 6px;
-  opacity: 0.85;
-}
-
-.vision-body h3 {
-  font-size: 1.05rem;
+  gap: 10px;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--ink);
-  line-height: 1.3;
 }
-
-.vision-body p {
-  font-size: 0.84rem;
-  color: var(--mute);
-  margin-top: 8px;
-  line-height: 1.45;
-  flex: 1;
+.cap-state.amber {
+  --tone: #d98a0c;
 }
-
-.v-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 16px;
+.cap-state i {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 18%, transparent);
+  animation: capBlink 1.4s ease-in-out infinite;
 }
-
-.v-tags span {
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #635053;
-  background: #fbf8f7;
-  border: 1px solid var(--line);
+.cap-badge {
+  flex: none;
+  padding: 6px 12px;
   border-radius: 99px;
-  padding: 3px 8px;
+  background: linear-gradient(135deg, var(--c-bright), var(--c-deep));
+  color: #fff;
+  font:
+    700 0.64rem/1 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 12px 26px -12px rgba(217, 15, 43, 0.8);
 }
 
-/* Metric Summary Strip */
-.ai-strip {
+/* =================== SCENES =================== */
+
+/* 01 theft */
+.cs-floor {
+  stroke: rgba(255, 255, 255, 0.12);
+  fill: none;
+  stroke-dasharray: 3 6;
+}
+.cs-shelf rect {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(255, 255, 255, 0.14);
+}
+.cs-shelf path {
+  stroke: rgba(255, 255, 255, 0.14);
+  fill: none;
+}
+.cs-prods rect {
+  fill: rgba(255, 255, 255, 0.16);
+}
+.cs-item {
+  fill: #ffd2d6;
+  animation: csItem 7s ease-in-out infinite;
+}
+.cs-person path,
+.cs-person .head {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cs-j {
+  fill: #ff3b4e;
+}
+.cs-arm {
+  transform-origin: 200px 108px;
+  animation: csArm 7s ease-in-out infinite;
+}
+.cs-hit {
+  fill: none;
+  stroke: #ff3b4e;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csHit 7s ease-out infinite;
+}
+.cs-box {
+  animation: csBox 7s ease-in-out infinite;
+}
+.cs-box > rect:first-child {
+  fill: rgba(255, 59, 78, 0.07);
+  stroke: #ff3b4e;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px rgba(255, 59, 78, 0.6));
+}
+.cs-tag {
+  fill: #ff3b4e;
+}
+
+/* 02 pos */
+.cs-belt {
+  fill: #2a1b1e;
+  stroke: rgba(255, 255, 255, 0.12);
+}
+.cs-ticks {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 2;
+  stroke-dasharray: 4 12;
+  animation: csTick 1s linear infinite;
+}
+.cs-arch {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 2;
+}
+.cs-beam {
+  fill: #ff3b4e;
+  filter: drop-shadow(0 0 8px rgba(255, 59, 78, 0.9));
+  animation: csBeam 1.2s ease-in-out infinite alternate;
+}
+.cs-it {
+  animation: csBelt 8s linear infinite;
+}
+.cs-it.a {
+  animation-delay: -2s;
+}
+.cs-it.b {
+  animation-delay: -7s;
+}
+.cs-it.c {
+  animation-delay: -4s;
+}
+.cs-it rect {
+  fill: #3a262a;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1.5;
+}
+.cs-it.c rect {
+  fill: rgba(255, 59, 78, 0.2);
+  stroke: #ff3b4e;
+}
+.cs-it .ok {
+  fill: #5ee6a8;
+}
+.cs-it .bad {
+  fill: #ff7b86;
+}
+.cs-badge {
+  animation: csBadge 8s linear infinite;
+}
+.cs-badge rect {
+  fill: #ff3b4e;
+}
+
+/* 03 zone */
+.cs-plan {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.5;
+}
+.cs-zone {
+  fill: rgba(255, 255, 255, 0.03);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.cs-zonefill {
+  fill: rgba(255, 59, 78, 0.28);
+  stroke: #ff3b4e;
+  stroke-width: 2;
+  opacity: 0;
+  animation: csZone 8s ease-in-out infinite;
+}
+.cs-zl {
+  fill: rgba(255, 255, 255, 0.7);
+  font-size: 8px;
+}
+.cs-route {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+}
+.cs-walker {
+  animation: csWalk 8s ease-in-out infinite;
+}
+.cs-dot {
+  fill: #fff;
+}
+.cs-ring {
+  fill: none;
+  stroke: #ff3b4e;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csRing 1.6s ease-out infinite;
+}
+.cs-alertchip {
+  opacity: 0;
+  animation: csZone 8s ease-in-out infinite;
+}
+.cs-alertchip rect {
+  fill: #ff3b4e;
+}
+
+/* 04 flow */
+.cs-counter {
+  fill: rgba(255, 255, 255, 0.08);
+  stroke: rgba(255, 255, 255, 0.3);
+}
+.cs-q {
+  fill: rgba(255, 255, 255, 0.85);
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: csQ 8s ease-in-out infinite;
+}
+.cs-q.over {
+  fill: #ff3b4e;
+}
+.cs-track {
+  fill: rgba(255, 255, 255, 0.12);
+}
+.cs-meter {
+  fill: url(#none);
+  fill: #ff3b4e;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: csMeter 8s ease-in-out infinite;
+}
+.cs-qtxt {
+  fill: #ffb3ba;
+  opacity: 0;
+  animation: csTxt 8s ease-in-out infinite;
+}
+.cs-dispatch {
+  opacity: 0;
+  animation: csTxt 8s ease-in-out infinite;
+}
+.cs-dispatch circle {
+  fill: #5ee6a8;
+}
+.cs-dispatch .cs-dring {
+  fill: none;
+  stroke: #5ee6a8;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: csRing 1.6s ease-out infinite;
+}
+.cs-dispatch text {
+  fill: #9ff0cd;
+}
+
+/* ---------- smart features ---------- */
+.cap-smart {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-top: 32px;
-  padding: 18px 24px;
-  background: #fffaf9;
-  border: 1px dashed #e4cfd1;
-  border-radius: 16px;
+  gap: 16px;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.cap-sc {
+  padding: 22px 22px 24px;
+  border: 1px solid var(--c-line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 28px 50px -34px rgba(60, 10, 20, 0.35);
+  transition:
+    transform 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.cap-sc:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 15, 43, 0.35);
+  box-shadow: 0 34px 60px -30px rgba(217, 15, 43, 0.4);
+}
+.cap-ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 26, 56, 0.12),
+    rgba(143, 0, 13, 0.08)
+  );
+  border: 1px solid rgba(217, 15, 43, 0.2);
+  color: var(--c-red);
+}
+.cap-ico svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cap-sc b {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+.cap-sc p {
+  margin: 6px 0 0;
+  color: var(--c-mute);
+  font-size: 0.85rem;
+  line-height: 1.55;
 }
 
-.strip-item {
+/* ---------- metric band ---------- */
+.cap-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 28px;
+  padding: 28px 12px;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #7a000b, #99000e 55%, #b3101f);
+  color: #fff;
+  box-shadow: 0 40px 70px -40px rgba(143, 0, 13, 0.8);
+}
+.cap-strip > div {
+  padding: 0 18px;
   text-align: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
-
-.strip-item b {
+.cap-strip > div:first-child {
+  border-left: 0;
+}
+.cap-strip b {
   display: block;
-  font: 800 1.25rem "Inter", sans-serif;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font:
+    800 clamp(1.3rem, 2.4vw, 1.85rem) "Inter",
+    sans-serif;
+  letter-spacing: -0.03em;
 }
-
-.strip-item span {
+.cap-strip span {
   display: block;
-  font-size: 0.76rem;
-  color: var(--mute);
-  margin-top: 2px;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8rem;
 }
 
-/* Responsive */
-@media (max-width: 1080px) {
-  .ai-vision-grid {
+/* ---------- keyframes ---------- */
+@keyframes capFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes capScan {
+  to {
+    top: 100%;
+  }
+}
+@keyframes capPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 78, 0.7);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(255, 59, 78, 0);
+  }
+}
+@keyframes capBlink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes capIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes csArm {
+  0% {
+    transform: rotate(0deg);
+  }
+  12%,
+  40% {
+    transform: rotate(-70deg);
+  }
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes csItem {
+  0%,
+  36% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-22px, -1px);
+    opacity: 1;
+  }
+  62% {
+    transform: translate(-72px, 56px);
+    opacity: 1;
+  }
+  66%,
+  99.9% {
+    transform: translate(-72px, 56px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+@keyframes csBox {
+  0%,
+  55% {
+    opacity: 0.4;
+  }
+  62%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+@keyframes csHit {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 0.6;
+    transform: scale(1.5);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes csTick {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes csBeam {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes csBelt {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(460px);
+  }
+}
+@keyframes csBadge {
+  0%,
+  10% {
+    opacity: 1;
+  }
+  14%,
+  88% {
+    opacity: 0;
+  }
+  92%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes csWalk {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  4%,
+  8% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  36% {
+    transform: translate(150px, 0);
+  }
+  52% {
+    transform: translate(150px, -112px);
+  }
+  68%,
+  94% {
+    transform: translate(222px, -112px);
+    opacity: 1;
+  }
+  98% {
+    transform: translate(222px, -112px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+}
+@keyframes csZone {
+  0%,
+  64% {
+    opacity: 0;
+  }
+  70%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes csRing {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes csQ {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  6%,
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes csMeter {
+  0% {
+    transform: scaleX(0.08);
+  }
+  55%,
+  92% {
+    transform: scaleX(0.88);
+  }
+  100% {
+    transform: scaleX(0.08);
+  }
+}
+@keyframes csTxt {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  60%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1040px) {
+  .cap-smart {
     grid-template-columns: repeat(2, 1fr);
   }
-  .ai-strip {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
 }
-
-@media (max-width: 639px) {
-  .ai-vision-grid {
+@media (max-width: 900px) {
+  .cap-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 24px;
   }
-  .vision-card {
-    border-radius: 16px;
+  .cap-device {
+    order: -1;
   }
-  .ai-strip {
+}
+@media (max-width: 639px) {
+  .cap-item > button {
+    grid-template-columns: 30px 1fr 18px;
+    padding: 16px 14px;
+    gap: 10px;
+  }
+  .cap-more > div {
+    padding: 0 14px 0 54px;
+  }
+  .cap-device {
+    padding: 8px 8px 12px;
+    border-radius: 26px;
+  }
+  .cap-view {
+    border-radius: 19px;
+  }
+  .cap-rec {
+    left: 12px;
+    top: 12px;
+    font-size: 0.5rem;
+    padding: 6px 10px;
+  }
+  .cap-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 12px 8px 0;
+  }
+  .cap-smart {
+    grid-template-columns: 1fr;
+  }
+  .cap-strip {
     grid-template-columns: 1fr 1fr;
-    padding: 16px;
+    row-gap: 22px;
+    padding: 22px 8px;
+  }
+  .cap-strip > div:nth-child(3) {
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap *,
+  .cap *:before,
+  .cap *:after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cs-q,
+  .cs-qtxt,
+  .cs-dispatch,
+  .cs-alertchip {
+    opacity: 1;
   }
 }

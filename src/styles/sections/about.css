@@ -113,3 +113,16 @@
   color: #c9a9ad;
   margin: 8px 0 16px;
 }
+.lk-btn {
+  align-self: center;
+  padding: 8px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 999px;
+  min-width: 140px;
+  margin: 0 auto;
+}
+
+#about .rv .pill {
+  align-self: flex-start;
+}

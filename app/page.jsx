@@ -1689,8 +1689,8 @@ export default function Page() {
                 <span>New camera hardware</span>
               </div>
               <div>
-                <b>RTSP / ONVIF</b>
-                <span>Plug-and-play streams</span>
+                <b>Existing CCTVs</b>
+                <span>Deploy without replacing cameras</span>
               </div>
             </div>
           </div>
@@ -2153,7 +2153,6 @@ export default function Page() {
             </div>
           </div>
         </section>
-
 
         <section id="faq" className="s-grid pt-5">
           <div className="w">

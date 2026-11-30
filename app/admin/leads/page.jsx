@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api, STATUSES } from "../_lib/api";
+import { Plus, Eye, Trash2, X } from "lucide-react";
 
 export default function LeadsPage() {
   const [leads, setLeads] = useState([]);
@@ -103,7 +104,7 @@ export default function LeadsPage() {
           onClick={() => { setError(""); setNewLeadOpen(true); }}
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-4 py-2.5 text-xs font-semibold shadow-sm transition-colors cursor-pointer"
         >
-          <span className="text-sm font-bold">+</span> Add Lead
+          <Plus size={14} /> Add Lead
         </button>
       </div>
 
@@ -158,7 +159,7 @@ export default function LeadsPage() {
                 </td>
                 <td className="px-5 py-3.5 text-[#6f6264]">{new Date(l.createdAt).toLocaleString()}</td>
                 <td className="px-5 py-3.5 text-right">
-                  <button className="text-[#99000e] hover:underline font-semibold" title={`${l.firstName} · ${l.email} · ${l.phone} · ${l.location} · ${l.status} · ${new Date(l.createdAt).toLocaleString()}`} onClick={() => setSel({ ...l })}>View / Edit</button>
+                  <button className="inline-flex items-center gap-1 text-[#99000e] hover:underline font-semibold" title={`${l.firstName} · ${l.email} · ${l.phone} · ${l.location} · ${l.status} · ${new Date(l.createdAt).toLocaleString()}`} onClick={() => setSel({ ...l })}><Eye size={13} /> View</button>
                 </td>
               </tr>
             ))}

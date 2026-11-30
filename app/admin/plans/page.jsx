@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api } from "../_lib/api";
+import { Plus, Pencil, Power } from "lucide-react";
 
 const EMPTY = { name: "", slug: "", tagline: "", price: "", priceLabel: "", unit: "/ store / month", features: "", badge: "", order: 0, active: true };
 
@@ -58,7 +59,7 @@ export default function PlansPage() {
           <p className="text-xs text-[#6f6264] mt-1">Configure plan features, pricing models, and public storefront availability.</p>
         </div>
         <button onClick={openNew} className="inline-flex items-center gap-2 rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-4 py-2.5 text-xs font-semibold shadow-sm transition-colors cursor-pointer">
-          <span className="text-sm font-bold">+</span> Add Plan
+          <Plus size={14} /> Add Plan
         </button>
       </div>
       {error && !form && <p className="text-xs text-[#99000e] bg-[#fdf2f2] p-3 rounded-lg border border-[#fbd5d5]">{error}</p>}
@@ -89,7 +90,7 @@ export default function PlansPage() {
                   </span>
                 </td>
                 <td className="px-5 py-3.5 whitespace-nowrap space-x-3 text-right">
-                  <button className="text-[#99000e] hover:underline font-semibold" onClick={() => openEdit(p)}>Edit</button>
+                  <button className="inline-flex items-center gap-1 text-[#99000e] hover:underline font-semibold" onClick={() => openEdit(p)}><Pencil size={13} /> Edit</button>
                 </td>
               </tr>
             ))}

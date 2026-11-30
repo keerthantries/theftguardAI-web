@@ -29,7 +29,7 @@ export const viewport = { themeColor: "#99000e" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" className="js" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -37,11 +37,9 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.add("js");`,
-          }}
-        />
+        <noscript>
+          <style>{`.rv{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -53,8 +51,8 @@ export default function RootLayout({ children }) {
               logo: "https://res.cloudinary.com/doqbjnliq/image/upload/v1794996001/logo-black_acmx2e.png",
               description:
                 "AI loss prevention for physical retail, built on existing CCTV.",
-              email: "Shivanid@vsaastechnologies.com",
-              telephone: "+91-8142446556",
+              email: "info@vsaastechnologies.com",
+              telephone: "+91-8125291166",
               address: {
                 "@type": "PostalAddress",
                 "streetAddress": "Capital Park, Capital Pk Rd, Ayyappa Society, VIP Hills, Silicon Valley, Madhapur",

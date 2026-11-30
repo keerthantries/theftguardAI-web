@@ -38,9 +38,8 @@ export default function PlansPage() {
     }
   }
 
-  async function deactivate(p) {
-    if (!confirm(`Deactivate "${p.name}"?`)) return;
-    try { await api(`/plans/${p.id}`, { method: "DELETE" }); load(); } catch (e) { setError(e.message); }
+  async function toggleActive(p) {
+    try { await api(`/plans/${p.id}`, { method: "PATCH", body: { active: !p.active } }); load(); } catch (e) { setError(e.message); }
   }
 
   const input = "w-full rounded-lg border border-[#f0ece9] px-3.5 py-2 text-xs bg-white text-[#1c1416] focus:outline-none focus:border-[#b30e1e]";
@@ -78,15 +77,19 @@ export default function PlansPage() {
                 <td className="px-5 py-3.5 font-medium text-[#1c1416]">{p.priceLabel} <span className="text-[#6f6264] font-normal">{p.unit}</span></td>
                 <td className="px-5 py-3.5"><span className="px-2 py-0.5 rounded bg-[#faf8f8] border border-[#eae3e0] text-[#1c1416] font-medium">{p.features?.length || 0} features</span></td>
                 <td className="px-5 py-3.5">
-                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                    p.active ? "bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0]" : "bg-[#faf8f8] text-[#6f6264] border border-[#eae3e0]"
-                  }`}>
+                  <button
+                    onClick={() => toggleActive(p)}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${p.active ? "bg-[#16a34a]" : "bg-[#d1d5db]"}`}
+                    title={p.active ? "Deactivate" : "Activate"}
+                  >
+                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${p.active ? "translate-x-6" : "translate-x-1"}`} />
+                  </button>
+                  <span className={`ml-2 text-[10px] font-bold uppercase tracking-wider ${p.active ? "text-[#16a34a]" : "text-[#6f6264]"}`}>
                     {p.active ? "Active" : "Inactive"}
                   </span>
                 </td>
                 <td className="px-5 py-3.5 whitespace-nowrap space-x-3 text-right">
                   <button className="text-[#99000e] hover:underline font-semibold" onClick={() => openEdit(p)}>Edit</button>
-                  {p.active && <button className="text-red-500 hover:underline font-semibold" onClick={() => deactivate(p)}>Deactivate</button>}
                 </td>
               </tr>
             ))}

@@ -18,6 +18,8 @@ export default function LeadsPage() {
     location: "",
     message: "",
     plan: "",
+    source: "Direct (Contact Form)",
+    sourceOther: "",
     consent: true,
   });
   const [error, setError] = useState("");
@@ -37,7 +39,8 @@ export default function LeadsPage() {
   async function save() {
     setSaving(true);
     try {
-      const d = await api(`/leads/${sel.id}`, { method: "PATCH", body: { status: sel.status, notes: sel.notes || "" } });
+      const source = sel.source === "Other" ? (sel.sourceOther || "Other") : sel.source;
+      const d = await api(`/leads/${sel.id}`, { method: "PATCH", body: { status: sel.status, notes: sel.notes || "", source } });
       setLeads((ls) => ls.map((l) => (l.id === d.lead.id ? d.lead : l)));
       setSel(null);
     } catch (e) { setError(e.message); } finally { setSaving(false); }
@@ -48,12 +51,13 @@ export default function LeadsPage() {
     setAdding(true);
     setError("");
     try {
+      const source = newLead.source === "Other" ? (newLead.sourceOther || "Other") : newLead.source;
       await api("/leads", {
         method: "POST",
         body: {
           ...newLead,
           consent: true,
-          source: "admin",
+          source,
         },
       });
       setNewLeadOpen(false);
@@ -65,6 +69,8 @@ export default function LeadsPage() {
         location: "",
         message: "",
         plan: "",
+        source: "Direct (Contact Form)",
+        sourceOther: "",
         consent: true,
       });
       load();
@@ -150,9 +156,9 @@ export default function LeadsPage() {
                     {l.status}
                   </span>
                 </td>
-                <td className="px-5 py-3.5 text-[#6f6264]">{new Date(l.createdAt).toLocaleDateString()}</td>
+                <td className="px-5 py-3.5 text-[#6f6264]">{new Date(l.createdAt).toLocaleString()}</td>
                 <td className="px-5 py-3.5 text-right">
-                  <button className="text-[#99000e] hover:underline font-semibold" onClick={() => setSel({ ...l })}>View / Edit</button>
+                  <button className="text-[#99000e] hover:underline font-semibold" title={`${l.firstName} · ${l.email} · ${l.phone} · ${l.location} · ${l.status} · ${new Date(l.createdAt).toLocaleString()}`} onClick={() => setSel({ ...l })}>View / Edit</button>
                 </td>
               </tr>
             ))}
@@ -214,7 +220,24 @@ export default function LeadsPage() {
                   {plans.map((p) => <option key={p.id} value={p.slug}>{p.name}</option>)}
                 </select>
               </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#594d50] mb-1">Lead Source</label>
+                <select className={`${input} w-full`} value={newLead.source} onChange={(e) => setNewLead({ ...newLead, source: e.target.value })}>
+                  <option value="Direct (Contact Form)">Direct (Contact Form)</option>
+                  <option value="Business Team">Business Team</option>
+                  <option value="Marketing Team">Marketing Team</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Social Media">Social Media</option>
+                  <option value="Other">Other (specify)</option>
+                </select>
+              </div>
             </div>
+            {newLead.source === "Other" && (
+              <div>
+                <label className="block text-xs font-semibold text-[#594d50] mb-1">Specify Source</label>
+                <input className={`${input} w-full`} value={newLead.sourceOther} onChange={(e) => setNewLead({ ...newLead, sourceOther: e.target.value })} placeholder="Enter source" />
+              </div>
+            )}
             <div>
               <label className="block text-xs font-semibold text-[#594d50] mb-1">Notes / Requirement</label>
               <textarea rows={3} className={`${input} w-full`} value={newLead.message} onChange={(e) => setNewLead({ ...newLead, message: e.target.value })} placeholder="Details..." />
@@ -240,7 +263,6 @@ export default function LeadsPage() {
               {[["Email", sel.email], ["Phone", sel.phone], ["Business", sel.businessType], ["Location", sel.location],
                 ["Plan", sel.plan?.name ? `${sel.plan.name} (${sel.plan.priceLabel || ""})` : "-"],
                 ["AI Modules", sel.aiModules && sel.aiModules.length > 0 ? sel.aiModules.join(", ") : "None selected"],
-                ["Source", sel.source],
                 ["Message", sel.message]].map(([k, v]) => (
                 <div key={k} className="contents"><dt className="text-[#6f6264] font-medium">{k}</dt><dd className="col-span-2 text-[#1c1416] font-semibold">{v || "-"}</dd></div>
               ))}
@@ -263,6 +285,23 @@ export default function LeadsPage() {
                 {STATUSES.map((s) => <option key={s}>{s}</option>)}
               </select>
             </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#594d50] mb-1">Lead Source</label>
+              <select className={`${input} w-full`} value={sel.source || ""} onChange={(e) => setSel({ ...sel, source: e.target.value })}>
+                <option value="Direct (Contact Form)">Direct (Contact Form)</option>
+                <option value="Business Team">Business Team</option>
+                <option value="Marketing Team">Marketing Team</option>
+                <option value="Referral">Referral</option>
+                <option value="Social Media">Social Media</option>
+                <option value="Other">Other (specify)</option>
+              </select>
+            </div>
+            {sel.source === "Other" && (
+              <div>
+                <label className="block text-xs font-semibold text-[#594d50] mb-1">Specify Source</label>
+                <input className={`${input} w-full`} value={sel.sourceOther || ""} onChange={(e) => setSel({ ...sel, sourceOther: e.target.value })} placeholder="Enter source" />
+              </div>
+            )}
             <div>
               <label className="block text-xs font-semibold text-[#594d50] mb-1">Internal Notes</label>
               <textarea rows={4} maxLength={2000} className={`${input} w-full`} value={sel.notes || ""} onChange={(e) => setSel({ ...sel, notes: e.target.value })} />

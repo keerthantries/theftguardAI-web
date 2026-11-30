@@ -48,7 +48,6 @@ var PL = [
 ];
 var MODS = [
   "Item Concealment",
-  "Concealment",
   "Pocketing",
   "Sweethearting (Cashier Fraud)",
   "Unbagged Item",
@@ -58,7 +57,7 @@ var MODS = [
   "Blacklisted Person",
   "Suspicious Bending / Tampering",
   "Suspicious Loitering",
-  "Queue Limit Exceeded",
+  "Queue line exceeded alert",
   "General Theft Detection",
 ];
 var cur = 1,
@@ -85,8 +84,12 @@ function updateFormPlan() {
 
   var modulesCount = $("selected-plan-modules-count");
   if (modulesCount) {
+    if (pick.length === 0) {
+    modulesCount.textContent = "Please select AI modules you would like for your business.";
+  } else {
     modulesCount.textContent =
-      "Modules selected (" + pick.length + "/" + plan.l + "): " + (pick.join(", ") || "None");
+      "Modules selected (" + pick.length + "/" + plan.l + "): " + pick.join(", ");
+  }
   }
 }
 
@@ -169,7 +172,7 @@ $("by").onclick = function () {
   $("bm").setAttribute("aria-pressed", false);
   rp();
 };
-pick = ["Item Concealment", "Pocketing", "Sweethearting (Cashier Fraud)"];
+pick = [];
 rp();
 
 const API_BASE = (

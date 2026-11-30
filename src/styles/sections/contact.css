@@ -215,12 +215,29 @@
   min-height: 1.4rem;
   margin-top: 4px;
   font-size: 0.9rem;
+  transition: opacity 0.3s ease;
 }
 .form-status[data-state="success"] {
   color: #8ff0d2;
+  animation: formStatusIn 0.4s ease;
 }
 .form-status[data-state="error"] {
   color: #ffc2c2;
+  animation: formStatusIn 0.4s ease;
+}
+@keyframes formStatusIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cform.is-sent .btn {
+  background: #22c58b;
+  transform: scale(1.02);
 }
 .cform [data-busy] {
   opacity: 0.65;

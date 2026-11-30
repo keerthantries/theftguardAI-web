@@ -89,6 +89,33 @@ section {
 .s-blue .lead {
   color: rgba(255, 255, 255, 0.88);
 }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font:
+    700 0.95rem "Inter",
+    sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(153, 0, 14, 0.6);
+}
+.btn.g {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
 .pill {
   display: inline-flex;
   align-items: center;

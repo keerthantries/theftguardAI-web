@@ -78,16 +78,18 @@ export default function PlansPage() {
                 <td className="px-5 py-3.5 font-medium text-[#1c1416]">{p.priceLabel} <span className="text-[#6f6264] font-normal">{p.unit}</span></td>
                 <td className="px-5 py-3.5"><span className="px-2 py-0.5 rounded bg-[#faf8f8] border border-[#eae3e0] text-[#1c1416] font-medium">{p.features?.length || 0} features</span></td>
                 <td className="px-5 py-3.5">
-                  <button
-                    onClick={() => toggleActive(p)}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${p.active ? "bg-[#16a34a]" : "bg-[#d1d5db]"}`}
-                    title={p.active ? "Deactivate" : "Activate"}
-                  >
-                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${p.active ? "translate-x-6" : "translate-x-1"}`} />
-                  </button>
-                  <span className={`ml-2 text-[10px] font-bold uppercase tracking-wider ${p.active ? "text-[#16a34a]" : "text-[#6f6264]"}`}>
-                    {p.active ? "Active" : "Inactive"}
-                  </span>
+                  <div className="inline-flex items-center gap-2">
+                    <button
+                      onClick={() => toggleActive(p)}
+                      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${p.active ? "bg-[#16a34a]" : "bg-[#d1d5db]"}`}
+                      title={p.active ? "Deactivate" : "Activate"}
+                    >
+                      <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${p.active ? "translate-x-[18px]" : "translate-x-0.5"}`} />
+                    </button>
+                    <span className={`text-[10px] font-bold uppercase tracking-wider ${p.active ? "text-[#16a34a]" : "text-[#6f6264]"}`}>
+                      {p.active ? "Active" : "Inactive"}
+                    </span>
+                  </div>
                 </td>
                 <td className="px-5 py-3.5 whitespace-nowrap space-x-3 text-right">
                   <button className="inline-flex items-center gap-1 text-[#99000e] hover:underline font-semibold" onClick={() => openEdit(p)}><Pencil size={13} /> Edit</button>

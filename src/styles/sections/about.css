@@ -1,0 +1,128 @@
+/* About / leak diagram
+   Extracted from the original single-file build; visual output unchanged. */
+
+/* window chrome */
+.hmw:before,
+.chat:before,
+.leak:before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow:
+    16px 0 #febc2e,
+    32px 0 #28c840;
+  margin: 0 0 18px;
+}
+#about .split {
+  align-items: stretch;
+}
+#about .split > .rv {
+  display: flex;
+  flex-direction: column;
+}
+#about .split > .rv .mcs {
+  margin-top: auto;
+}
+.leak {
+  background: var(--navy);
+  border: 1px solid #3a2a2c;
+  border-radius: 22px;
+  padding: 22px 24px 26px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 30px 60px -30px rgba(20, 10, 12, 0.7);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+.leak svg {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  margin: 0 auto;
+}
+.bk {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 4;
+}
+#wat {
+  fill: var(--blue);
+  opacity: 0.95;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: drain 6s ease-in-out infinite alternate;
+}
+.leak.on #wat {
+  animation: none;
+  transform: scaleY(0.96);
+  transition: transform 1.4s;
+}
+@keyframes drain {
+  from {
+    transform: scaleY(0.88);
+  }
+  to {
+    transform: scaleY(0.4);
+  }
+}
+.drop {
+  fill: #ff4d4f;
+  opacity: 0;
+  animation: dp 1.3s linear infinite;
+}
+@keyframes dp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(56px);
+    opacity: 0;
+  }
+}
+.leak.on .drop {
+  display: none;
+}
+.plug {
+  fill: #22c58b;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.leak.on .plug {
+  transform: scale(1);
+}
+.lbl {
+  font:
+    600 13px "Inter",
+    sans-serif;
+  fill: #e9d3d5;
+  text-anchor: middle;
+}
+.leak .note {
+  color: #c9a9ad;
+  margin: 8px 0 16px;
+}
+.lk-btn {
+  align-self: center;
+  padding: 8px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 999px;
+  min-width: 140px;
+  margin: 0 auto;
+}
+
+#about .rv .pill {
+  align-self: flex-start;
+}

@@ -1,0 +1,48 @@
+/* Sector marquee
+   Extracted from the original single-file build; visual output unchanged. */
+
+/* marquee */
+.mq {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+.mq div {
+  display: inline-flex;
+  gap: 52px;
+  animation: mq 36s linear infinite;
+  font:
+    700 1rem "Inter",
+    sans-serif;
+  color: #5c4b4e;
+}
+.mq span:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--cy));
+  margin-right: 14px;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 639px) {
+  .mq {
+    padding: 14px 0;
+  }
+  .mq div {
+    gap: 36px;
+    font-size: 0.82rem;
+  }
+  .mq span:before {
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
+  }
+}

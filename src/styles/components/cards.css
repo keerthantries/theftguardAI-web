@@ -1,0 +1,212 @@
+/* Cards, tabs, mission cards
+   Extracted from the original single-file build; visual output unchanged. */
+
+/* cards */
+.card,
+.plan,
+.calc,
+.picker,
+.bars,
+.kpi,
+.tr figure,
+.mc {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow:
+    0 1px 2px rgba(40, 20, 22, 0.04),
+    0 14px 34px -20px rgba(40, 20, 22, 0.22);
+  transition:
+    transform 0.4s,
+    box-shadow 0.4s,
+    border-color 0.4s;
+  color: var(--ink);
+}
+.card:hover,
+.mc:hover {
+  transform: translateY(-6px);
+  border-color: #f0c4c8;
+  box-shadow: 0 24px 46px -22px rgba(20, 14, 16, 0.4);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.card h3 {
+  font-size: 1.15rem;
+}
+.card p {
+  color: var(--mute);
+  font-size: 0.92rem;
+  margin-top: 8px;
+}
+.ic {
+  width: 50px;
+  height: 50px;
+  padding: 12px;
+  background: linear-gradient(135deg, #fdeceb, #e0f7ff);
+  border-radius: 14px;
+  stroke: var(--blue);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 16px;
+  display: block;
+}
+.ic * {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  animation: dr 1.4s 0.1s forwards;
+}
+@keyframes dr {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.c2 {
+  counter-reset: c;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 26px;
+}
+@media (max-width: 639px) {
+  .c2 {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+    gap: 14px;
+  }
+  .card,
+  .mc,
+  .plan,
+  .picker,
+  .calc,
+  .kpi {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .card h3 {
+    font-size: 1rem;
+  }
+  .card p {
+    font-size: 0.82rem;
+    margin-top: 6px;
+  }
+  .ic {
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .c2 .card:after {
+    top: 18px;
+    right: 16px;
+    font-size: 0.7rem;
+  }
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 16px -16px 6px;
+    padding: 0 16px 6px;
+    gap: 6px;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tabs button {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    min-height: 36px;
+    padding: 7px 14px;
+    font-size: 0.82rem;
+  }
+  .mcs {
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .mc {
+    padding: 16px;
+  }
+  .mc small {
+    font-size: 0.62rem;
+  }
+  .mc h3 {
+    font-size: 0.92rem;
+  }
+  .mc p {
+    font-size: 0.78rem;
+  }
+}
+.c2 .card {
+  counter-increment: c;
+}
+.c2 .card:after {
+  content: counter(c, decimal-leading-zero);
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  font:
+    500 0.78rem "IBM Plex Mono",
+    monospace;
+  color: #a89497;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 8px;
+}
+.tabs button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 99px;
+  padding: 8px 20px;
+  font:
+    600 0.9rem "Inter",
+    sans-serif;
+  color: #5c4b4e;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.tabs button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.tabs button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #99000e, #7a000b);
+  border-color: transparent;
+  color: #fff;
+}
+.mcs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+#about .mcs .mc:last-child {
+  grid-column: 1 / -1;
+}
+.mc {
+  padding: 20px;
+}
+.mc small {
+  font:
+    600 0.68rem "IBM Plex Mono",
+    monospace;
+  color: var(--blue);
+  letter-spacing: 0.14em;
+}
+.mc h3 {
+  font-size: 1rem;
+  margin: 6px 0;
+}
+.mc p {
+  font-size: 0.86rem;
+  color: var(--mute);
+}

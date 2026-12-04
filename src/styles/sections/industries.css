@@ -517,3 +517,159 @@
     display: none;
   }
 }
+
+/* ---- people inside detection boxes ---- */
+.ind-view:before,
+.ind-view:after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  width: 13%;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 22%,
+    rgba(255, 255, 255, 0.08) 22% 23.5%
+  );
+  pointer-events: none;
+}
+.ind-view:before {
+  left: 3%;
+}
+.ind-view:after {
+  right: 3%;
+}
+.ind-box {
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.03);
+}
+.ind-hud {
+  z-index: 3;
+}
+.ind-fig {
+  position: absolute;
+  inset: 8px 4px 0;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  overflow: visible;
+}
+.ind-fig .hd,
+.ind-fig .bd,
+.ind-fig .lg {
+  fill: rgba(255, 255, 255, 0.16);
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.ind-fig .arm {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ind-fig .j {
+  fill: #fff;
+}
+.ind-fig .it {
+  fill: #ffd5d8;
+  stroke: #ff3b3f;
+  stroke-width: 1;
+}
+.ind-fig.flag .hd,
+.ind-fig.flag .bd,
+.ind-fig.flag .lg {
+  fill: rgba(255, 59, 63, 0.26);
+  stroke: #ff6b70;
+}
+.ind-fig.flag .arm {
+  stroke: #ff6b70;
+}
+.ind-fig.flag .j {
+  fill: #ff3b3f;
+}
+
+/* motion */
+.ind-fig .lg.l {
+  transform-origin: 23px 66px;
+}
+.ind-fig .lg.r {
+  transform-origin: 37px 66px;
+}
+.ind-fig.walk .lg.l {
+  animation: indlegA 1s ease-in-out infinite alternate;
+}
+.ind-fig.walk .lg.r {
+  animation: indlegB 1s ease-in-out infinite alternate;
+}
+.ind-fig.walk {
+  animation: indstep 0.5s ease-in-out infinite alternate;
+}
+.ind-fig .arm-r {
+  transform-origin: 44px 32px;
+}
+.ind-fig.pocket .arm-r {
+  animation: indpocket 4s ease-in-out infinite;
+}
+.ind-fig.pocket .it {
+  animation: inditem 4s ease-in-out infinite;
+}
+.ind-fig.reach .arm-r {
+  animation: indreach 3s ease-in-out infinite;
+}
+@keyframes indlegA {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes indlegB {
+  from {
+    transform: rotate(14deg);
+  }
+  to {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes indstep {
+  to {
+    transform: translateY(-2px);
+  }
+}
+@keyframes indpocket {
+  0%,
+  10% {
+    transform: rotate(-100deg);
+  }
+  40%,
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes inditem {
+  0%,
+  38% {
+    opacity: 1;
+  }
+  44%,
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes indreach {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}

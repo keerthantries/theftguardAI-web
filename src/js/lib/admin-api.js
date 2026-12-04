@@ -2,8 +2,8 @@ const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"
 ).trim().replace(/\/+$/, "");
 
-const TOKEN_KEY = "vsaas_admin_token";
-const ADMIN_KEY = "vsaas_admin_info";
+const TOKEN_KEY = "darshaai_admin_token";
+const ADMIN_KEY = "darshaai_admin_info";
 
 export function getAdminToken() {
   if (typeof window === "undefined") return null;

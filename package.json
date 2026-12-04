@@ -1,8 +1,8 @@
 {
-  "name": "vsaas-surveillance",
+  "name": "darshaai",
   "private": true,
   "version": "1.0.0",
-  "description": "VSAAS Surveillance marketing site",
+  "description": "DarshaAI marketing site",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

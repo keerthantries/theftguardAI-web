@@ -29,9 +29,9 @@ import { $ } from "../lib/dom.js";
   $("lg2").innerHTML = g;
   $("lkb").onclick = function () {
     var on = $("lkw").classList.toggle("on");
-    this.textContent = on ? "Turn off VSAAS" : "Turn on VSAAS";
+    this.textContent = on ? "Turn off DarshaAI" : "Turn on DarshaAI";
     $("lkc").textContent = on
-      ? "With VSAAS, each leak is spotted and plugged as it opens."
-      : "Without VSAAS, money leaks out quietly, a little at a time.";
+      ? "With DarshaAI, each leak is spotted and plugged as it opens."
+      : "Without DarshaAI, money leaks out quietly, a little at a time.";
   };
 })();

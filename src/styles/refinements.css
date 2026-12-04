@@ -43,9 +43,13 @@ body {
   padding: 0 0.08em;
   border-radius: 3px;
 }
-.s-navy .hl,
-.s-blue .hl {
+.s-navy .hl {
   background: linear-gradient(transparent 62%, rgba(200, 16, 46, 0.32) 62%);
+}
+.s-blue .hl {
+  background: none;
+  padding: 0;
+  border-radius: 0;
 }
 .gtext {
   background: linear-gradient(90deg, #d98a8f, #c8102e);

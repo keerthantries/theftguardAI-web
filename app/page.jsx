@@ -465,7 +465,7 @@ const IND_DATA = [
     tag: "HIGH-FOOTFALL RETAIL",
     cam: "CAM-02 · AISLE 04 OVERHEAD",
     title: "Supermarkets & Grocery Hypermarkets",
-    desc: "Dense aisles and busy cashiers create peak shrinkage risks. VSAAS automates cart pushout detection, catches concealed pocketing, and audits skipped register scans in real time.",
+    desc: "Dense aisles and busy cashiers create peak shrinkage risks. DarshaAI automates cart pushout detection, catches concealed pocketing, and audits skipped register scans in real time.",
     loss: "Concealment & Cart Walkout",
     dispatch: "< 3 Seconds to Staff",
     accuracy: "98.7% Verified",
@@ -498,7 +498,7 @@ const IND_DATA = [
     tag: "PREMIUM APPAREL & LUXURY",
     cam: "CAM-05 · FITTING ROOM CORRIDOR",
     title: "Fashion, Lifestyle & Designer Apparel",
-    desc: "High-value apparel faces fitting-room concealment and magnetic tag removal. VSAAS spots bulk rack sweeps, abnormal fitting room dwell, and bag stashing before exit.",
+    desc: "High-value apparel faces fitting-room concealment and magnetic tag removal. DarshaAI spots bulk rack sweeps, abnormal fitting room dwell, and bag stashing before exit.",
     loss: "Fitting Room Stashing & De-Tagging",
     dispatch: "Instant Floor Alert",
     accuracy: "99.1% Verified",
@@ -527,7 +527,7 @@ const IND_DATA = [
     tag: "HEALTHCARE & DISPENSARIES",
     cam: "CAM-03 · HIGH-VALUE OTC RACK",
     title: "Pharmacies, Health & Cosmetics Stores",
-    desc: "Compact cosmetic units and OTC products are frequent targets of bulk sweeps. VSAAS guards cosmetics racks and enforces zero-trust boundaries around medicine vaults.",
+    desc: "Compact cosmetic units and OTC products are frequent targets of bulk sweeps. DarshaAI guards cosmetics racks and enforces zero-trust boundaries around medicine vaults.",
     loss: "Shelf Sweeping & Vault Trespass",
     dispatch: "< 2.5s Real-Time Trigger",
     accuracy: "99.4% Verified",
@@ -557,7 +557,7 @@ const IND_DATA = [
     tag: "HIGH-VALUE VITRINES",
     cam: "CAM-01 · SHOWCASE COUNTER 2",
     title: "Jewellery, Watches & High-Value Vitrines",
-    desc: "High unit prices require second-by-second vigilance. VSAAS tracks reach-overs, tray exchange deception tricks, and unusual distraction tactics near open vitrines.",
+    desc: "High unit prices require second-by-second vigilance. DarshaAI tracks reach-overs, tray exchange deception tricks, and unusual distraction tactics near open vitrines.",
     loss: "Tray Distraction & Reach-Over",
     dispatch: "Silent Control Desk Alert",
     accuracy: "99.8% Verified",
@@ -584,7 +584,7 @@ const IND_DATA = [
     tag: "SUPPLY CHAIN & LOGISTICS",
     cam: "CAM-08 · LOADING BAY DOCK 03",
     title: "Warehouses, Depots & Fulfillment Centers",
-    desc: "Large facility footprints make physical patrols ineffective. VSAAS automates loading dock access verification, tracks perimeter boundaries, and alerts on safety violations.",
+    desc: "Large facility footprints make physical patrols ineffective. DarshaAI automates loading dock access verification, tracks perimeter boundaries, and alerts on safety violations.",
     loss: "Dock Trespass & Cargo Diversion",
     dispatch: "Instant Security Dispatch",
     accuracy: "99.6% Verified",
@@ -615,7 +615,7 @@ const IND_DATA = [
     tag: "HOSPITALITY & DINING",
     cam: "CAM-04 · MAIN DINING HALL",
     title: "Restaurants, Cafés & Quick-Service Dining",
-    desc: "Bustling dining rooms risk unbilled walkouts and slow table turnover. VSAAS tracks guest exit trajectories, alerts on unbilled departures, and audits hygiene compliance.",
+    desc: "Bustling dining rooms risk unbilled walkouts and slow table turnover. DarshaAI tracks guest exit trajectories, alerts on unbilled departures, and audits hygiene compliance.",
     loss: "Unsettled Walkouts & Cash Gaps",
     dispatch: "Host Tablet & POS Alert",
     accuracy: "98.5% Verified",
@@ -936,6 +936,46 @@ function CapScene({ k }) {
     </svg>
   );
 }
+const IND_POSE = {
+  supermarket: ["pocket", "stand", "walk"],
+  fashion: ["pocket", "walk", "stand"],
+  pharmacy: ["reach", "stand", "walk"],
+  luxury: ["reach", "stand", "stand"],
+  warehouse: ["walk", "stand", "walk"],
+  dining: ["walk", "stand", "stand"],
+};
+
+function IndPerson({ pose = "stand", flag = false }) {
+  const armR =
+    pose === "pocket"
+      ? "M44 32L51 52L41 64"
+      : pose === "reach"
+        ? "M44 32L55 44L58 28"
+        : "M44 32L50 56L47 66";
+  return (
+    <svg
+      className={`ind-fig ${pose}${flag ? " flag" : ""}`}
+      viewBox="0 0 60 120"
+      preserveAspectRatio="xMidYMax meet"
+      aria-hidden="true"
+    >
+      <path className="lg l" d="M17 66H29L28 116H19Z" />
+      <path className="lg r" d="M31 66H43L41 116H32Z" />
+      <path className="bd" d="M16 32C16 26 22 23 30 23S44 26 44 32L46 68H14Z" />
+      <circle className="hd" cx="30" cy="13" r="9" />
+      <path className="arm" d="M16 32L10 56L13 66" />
+      <g className="arm-r">
+        <path className="arm" d={armR} />
+        {pose === "pocket" && (
+          <rect className="it" x="39" y="58" width="8" height="10" rx="2" />
+        )}
+      </g>
+      <circle className="j" cx="16" cy="32" r="2.2" />
+      <circle className="j" cx="44" cy="32" r="2.2" />
+      <circle className="j" cx="30" cy="68" r="2.2" />
+    </svg>
+  );
+}
 export default function Page() {
   const [indActive, setIndActive] = useState(0);
   const indCur = IND_DATA[indActive] || IND_DATA[0];
@@ -1015,8 +1055,8 @@ export default function Page() {
       setLeadStatus({
         state: "error",
         msg: /timed out/i.test(error?.message || "")
-          ? "The request timed out. Please try again, or email info@vsaastechnologies.com."
-          : "Something went wrong. Please try again, or email info@vsaastechnologies.com.",
+          ? "The request timed out. Please try again, or email info@darshaai.com."
+          : "Something went wrong. Please try again, or email info@darshaai.com.",
       });
     }
   }
@@ -1182,11 +1222,10 @@ export default function Page() {
       <header id="hd">
         <div className="w">
           <div className="navbar">
-            <a className="logo" href="#top">
-              <img
-                src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794996001/logo-black_acmx2e.png"
-                alt="VSAAS Surveillance"
-              />
+            <a className="logo" href="#top" aria-label="DarshaAI home">
+              <span className="logo-text">
+                Darsha<span>AI</span>
+              </span>
             </a>
             <nav className="navlinks" id="nl" aria-label="Main">
               <span className="nbg" id="nbg"></span>
@@ -1261,7 +1300,7 @@ export default function Page() {
             <div className="hero-copy">
               <span className="hero-kicker">
                 <b>AI-POWERED VIDEO INTELLIGENCE</b>
-                <span>BY VSAAS</span>
+                <span>BY DarshaAI</span>
               </span>
               <h1>
                 See the Risk. Stop the Loss. Protect Your Business.
@@ -1449,19 +1488,12 @@ export default function Page() {
                 Alerts your team can act on in seconds.
               </h2>
               <p className="hiw-lead">
-                Your CCTV already sees what leaves the store. VSAAS reads the
+                Your CCTV already sees what leaves the store. DarshaAI reads the
                 movement, saves a short clip, and sends it to the person who can
                 act.
               </p>
 
               <ol className="hiw-steps">
-                <span className="hiw-rail" aria-hidden="true">
-                  <i
-                    style={{
-                      height: `${(hiwStep / (HIW_STEPS.length - 1)) * 100}%`,
-                    }}
-                  />
-                </span>
                 {HIW_STEPS.map((s, i) => (
                   <li
                     key={s.title}
@@ -1527,7 +1559,7 @@ export default function Page() {
           <div className="w">
             <div className="split">
               <div className="rv">
-                <span className="pill">About VSAAS Surveillance</span>
+                <span className="pill">About DarshaAI</span>
                 <h2 className="big">
                   Profit rarely disappears in one big moment.{" "}
                   <span className="hl">It leaks.</span>
@@ -1535,7 +1567,7 @@ export default function Page() {
                 <p className="lead">
                   Theft at the shelf, skipped scans, idle zones, and slow
                   service. Cameras record all of it, but nobody can watch every
-                  feed. VSAAS watches continuously and acts in real time so
+                  feed. DarshaAI watches continuously and acts in real time so
                   every camera earns its place.
                 </p>
                 <div className="mcs">
@@ -1591,7 +1623,7 @@ export default function Page() {
                 <svg
                   viewBox="0 0 680 330"
                   role="img"
-                  aria-label="Animated diagram: revenue leaking through four gaps, which VSAAS plugs"
+                  aria-label="Animated diagram: revenue leaking through four gaps, which DarshaAI plugs"
                 >
                   <rect
                     id="wat"
@@ -1619,10 +1651,10 @@ export default function Page() {
                   <g id="lg2"></g>
                 </svg>
                 <p className="note" id="lkc">
-                  Without VSAAS, money leaks out quietly, a little at a time.
+                  Without DarshaAI, money leaks out quietly, a little at a time.
                 </p>
                 <button className="btn lk-btn" id="lkb">
-                  Turn on VSAAS
+                  Turn on DarshaAI
                 </button>
               </div>
             </div>
@@ -1638,7 +1670,7 @@ export default function Page() {
                 <span className="hl">In Milliseconds.</span>
               </h2>
               <p className="lead">
-                Four intelligent vision models working simultaneously across
+                Three intelligent vision models working simultaneously across
                 your existing cameras to stop shrinkage, fraud, and operational
                 blind spots.
               </p>
@@ -1768,9 +1800,9 @@ export default function Page() {
                 <span className="hl">Every Floor</span>.
               </h2>
               <p className="lead center-lead">
-                Loss prevention isn't one-size-fits-all. Explore how VSAAS tunes
-                real-time telemetry, spatial boundaries, and alert priorities
-                for each commercial environment.
+                Loss prevention isn't one-size-fits-all. Explore how DarshaAI
+                tunes real-time telemetry, spatial boundaries, and alert
+                priorities for each commercial environment.
               </p>
             </div>
 
@@ -1869,7 +1901,7 @@ export default function Page() {
 
                 {(indCur.boxes || []).map((b, i) => (
                   <div
-                    key={i}
+                    key={`${indCur.key}-${i}`}
                     className={`ind-box${i === 0 ? " is-primary" : ""}`}
                     style={{
                       "--x": `${b.x}%`,
@@ -1879,11 +1911,22 @@ export default function Page() {
                     }}
                   >
                     <b>{i === 0 ? indCur.flag : `Person 0${i + 1}`}</b>
+                    <IndPerson
+                      pose={(IND_POSE[indCur.key] || [])[i] || "stand"}
+                      flag={i === 0}
+                    />
                   </div>
                 ))}
 
                 <div className="ind-hud bottom">
-                  <span>VSAAS · LIVE ANALYSIS</span>
+                  <span>DarshaAI · LIVE ANALYSIS</span>
+                  <span>
+                    {(indCur.boxes || []).length} PERSONS TRACKED · 1 FLAGGED
+                  </span>
+                </div>
+
+                <div className="ind-hud bottom">
+                  <span>DarshaAI · LIVE ANALYSIS</span>
                   <span>ZONES ARMED</span>
                 </div>
               </div>
@@ -1913,7 +1956,7 @@ export default function Page() {
               <h2 className="big">
                 Built to cut <span className="hl">repeat losses</span>.
               </h2>
-              <p className="lead">Based on VSAAS pilot benchmarks.</p>
+              <p className="lead">Based on DarshaAI pilot benchmarks.</p>
             </div>
             <div className="proof">
               <div className="rings">
@@ -1921,7 +1964,13 @@ export default function Page() {
                   <div className="ring-dial">
                     <svg viewBox="0 0 120 120">
                       <circle className="rt" cx="60" cy="60" r="48" />
-                      <circle className="rf" cx="60" cy="60" r="48" data-p="90" />
+                      <circle
+                        className="rf"
+                        cx="60"
+                        cy="60"
+                        r="48"
+                        data-p="90"
+                      />
                     </svg>
                     <b>90%+</b>
                   </div>
@@ -1931,7 +1980,13 @@ export default function Page() {
                   <div className="ring-dial">
                     <svg viewBox="0 0 120 120">
                       <circle className="rt" cx="60" cy="60" r="48" />
-                      <circle className="rf" cx="60" cy="60" r="48" data-p="60" />
+                      <circle
+                        className="rf"
+                        cx="60"
+                        cy="60"
+                        r="48"
+                        data-p="60"
+                      />
                     </svg>
                     <b>60%</b>
                   </div>
@@ -2050,7 +2105,7 @@ export default function Page() {
                 />
               </label>
               <label>
-                Loss reduction with VSAAS: <span>{calcRed}%</span>
+                Loss reduction with DarshaAI: <span>{calcRed}%</span>
                 <input
                   id="r4"
                   type="range"
@@ -2075,7 +2130,7 @@ export default function Page() {
                 <p className="note">
                   Recoverable at the selected reduction:{" "}
                   <span>
-                    {formatInr(recoverable)} ·{" "}
+                    Approx. {formatInr(recoverable)} ·{" "}
                     {formatInr(recoverable / calcStores)} per store
                   </span>
                 </p>
@@ -2210,7 +2265,7 @@ export default function Page() {
                 <h2>Security or IT provider?</h2>
                 <p>
                   Offer your customers AI loss prevention on the cameras you
-                  already install. Join the VSAAS partner programme.
+                  already install. Join the DarshaAI partner programme.
                 </p>
               </div>
               <a className="btn" href="#contact">
@@ -2248,7 +2303,7 @@ export default function Page() {
                 <details>
                   <summary>Do I need new cameras?</summary>
                   <p>
-                    No. VSAAS connects to existing IP cameras and recorders.
+                    No. DarshaAI connects to existing IP cameras and recorders.
                     Image quality and angle affect accuracy, and we check them
                     during setup.
                   </p>
@@ -2339,6 +2394,12 @@ export default function Page() {
               <h3 id="pk"></h3>
               <p className="note" id="pn"></p>
               <div className="mods" id="mods"></div>
+              <button className="mods-next" id="modsNext" type="button" hidden>
+                <span>Book a demo with these modules</span>
+                <i className="mods-next-arrow" aria-hidden="true">
+                  ↓
+                </i>
+              </button>
               <div className="addons">
                 <span>+ On-site calibration</span>
                 <span>+ Camera health monitoring</span>
@@ -2356,13 +2417,13 @@ export default function Page() {
               <h2 className="big">Let’s talk about your stores.</h2>
               <p className="lead">
                 Whether it is a demo, a partnership or a press enquiry, the
-                VSAAS Surveillance team replies within 48 hours.
+                DarshaAI team replies within 48 hours.
               </p>
               <div className="cinfo">
                 <div>
                   <small>Email</small>
-                  <a href="mailto:info@vsaastechnologies.com?subject=VSAAS%20Surveillance%20enquiry">
-                    <b>info@vsaastechnologies.com</b>
+                  <a href="mailto:info@darshaai.com?subject=DarshaAI%20enquiry">
+                    <b>info@darshaai.com</b>
                   </a>
                 </div>
                 <div>
@@ -2525,9 +2586,7 @@ export default function Page() {
               </label>
               <label className="ck">
                 <input id="consent" name="consent" type="checkbox" required />
-                <span>
-                  I give permission to contact me about VSAAS Surveillance.
-                </span>
+                <span>I give permission to contact me about DarshaAI.</span>
               </label>
               <div className="hp-field" aria-hidden="true">
                 <label>
@@ -2567,10 +2626,9 @@ export default function Page() {
         <div className="w">
           <div className="fc4">
             <div>
-              <img
-                src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794996001/logo-black_acmx2e.png"
-                alt="VSAAS Surveillance"
-              />
+              <span className="logo-text">
+                Darsha<span>AI</span>
+              </span>
               <p>Intelligent Security. Proactive Protection.</p>
             </div>
             <div>
@@ -2589,20 +2647,20 @@ export default function Page() {
             <div>
               <h2 className="fcol-title">Contact</h2>
               <a href="#contact">Request a demo</a>
-              <a href="mailto:info@vsaastechnologies.com?subject=VSAAS%20Surveillance%20enquiry">
-                info@vsaastechnologies.com
+              <a href="mailto:info@darshaai.com?subject=DarshaAI%20enquiry">
+                info@darshaai.com
               </a>
             </div>
           </div>
           <div className="fbot">
-            <span>© 2026 VSAAS Surveillance. All rights reserved.</span>
+            <span>© 2026 DarshaAI. All rights reserved.</span>
             <span>Works on existing CCTV · No facial recognition</span>
           </div>
         </div>
       </footer>
 
       <a className="fab" id="fab" href="#assistant">
-        <i>✦</i>Ask VSAAS AI
+        <i>✦</i>Ask DarshaAI
       </a>
     </>
   );

@@ -46,6 +46,19 @@ footer {
   border-radius: 12px;
   margin-bottom: 14px;
 }
+.fc4 .logo-text {
+  display: inline-block;
+  font: 800 1.3rem/1 "Inter", sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  background: #fff;
+  padding: 9px 14px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.fc4 .logo-text span {
+  color: var(--blue);
+}
 .fbot {
   display: flex;
   justify-content: space-between;

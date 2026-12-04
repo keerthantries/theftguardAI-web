@@ -30,11 +30,9 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4 bg-[#faf8f8]">
       <form onSubmit={submit} className="w-full max-w-sm rounded-xl border border-[#eae3e0] bg-white p-7 shadow-sm space-y-4">
         <div className="flex items-center justify-center pb-2">
-          <img
-            src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794996001/logo-black_acmx2e.png"
-            alt="VSAAS Surveillance"
-            className="h-6 max-w-[140px] w-auto object-contain"
-          />
+          <span className="text-xl font-extrabold tracking-tight text-[#1c1416]">
+            Darsha<span className="text-[#99000e]">AI</span>
+          </span>
         </div>
         <h1 className="text-lg font-semibold text-center text-[#1c1416]">Admin Login</h1>
         {error && <p className="rounded bg-[#fdf2f2] border border-[#fbd5d5] px-3 py-2 text-xs text-[#99000e]">{error}</p>}

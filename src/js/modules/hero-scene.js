@@ -217,7 +217,7 @@ function fr(ms) {
   });
   c.fillStyle = "#a08f91";
   c.font = "12px IBM Plex Mono,monospace";
-  c.fillText("VSAAS AI · gesture model · live", 44, 616);
+  c.fillText("DarshaAI · gesture model · live", 44, 616);
   var show = t >= 6.4 && t < 11.2;
   if (show !== on) {
     on = show;

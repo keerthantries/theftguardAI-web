@@ -136,9 +136,59 @@
   border-color: transparent;
   color: #fff;
 }
+.mods button[aria-pressed="true"]:hover,
+.mods button[aria-pressed="true"]:focus {
+  color: #fff;
+  border-color: transparent;
+  opacity: 0.92;
+}
 .mods button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+}
+.mods-next {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #99000e, #7a000b);
+  color: #fff;
+  font:
+    700 0.92rem "Inter",
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -12px rgba(153, 0, 14, 0.7);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mods-next[hidden] {
+  display: none;
+}
+.mods-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgba(153, 0, 14, 0.8);
+}
+.mods-next-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-style: normal;
+  font-size: 1.05rem;
+  animation: modsBounce 1.2s ease-in-out infinite;
+}
+@keyframes modsBounce {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
 }
 .addons {
   display: flex;

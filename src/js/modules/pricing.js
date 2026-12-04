@@ -126,7 +126,7 @@ function rp() {
       '" data-i="' +
       i +
       '">' +
-      (i == cur ? "Selected" : "Choose " + x.n) +
+      (i == cur ? "Select AI modules" : "Choose " + x.n) +
       "</button></div>"
     );
   }).join("");
@@ -135,6 +135,9 @@ function rp() {
       cur = +b.dataset.i;
       pick = pick.slice(0, PL[cur].l);
       rp();
+      var picker = $("pk") || document.querySelector(".picker");
+      if (picker)
+        picker.scrollIntoView({ behavior: "smooth", block: "center" });
     };
   });
   var L = PL[cur].l;
@@ -159,6 +162,8 @@ function rp() {
     };
     $("mods").appendChild(b);
   });
+  var next = $("modsNext");
+  if (next) next.hidden = pick.length === 0;
 }
 $("bm").onclick = function () {
   yr = false;
@@ -174,6 +179,17 @@ $("by").onclick = function () {
 };
 pick = [];
 rp();
+
+if ($("modsNext")) {
+  $("modsNext").onclick = function () {
+    var contact = document.getElementById("contact");
+    if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () {
+      var first = document.getElementById("first-name");
+      if (first) first.focus({ preventScroll: true });
+    }, 700);
+  };
+}
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api"

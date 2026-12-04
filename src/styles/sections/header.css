@@ -77,6 +77,19 @@ header.solid .navbar {
 header.solid .logo img {
   height: 34px;
 }
+.logo-text {
+  font: 800 1.4rem/1 "Inter", sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: font-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.logo-text span {
+  color: var(--blue);
+}
+header.solid .logo-text {
+  font-size: 1.25rem;
+}
 
 /* ---------- links ---------- */
 .navlinks {

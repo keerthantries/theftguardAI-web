@@ -51,11 +51,9 @@ export default function AdminLayout({ children }) {
       >
         <div>
           <div className="px-5 py-4 border-b border-[#eae3e0] flex items-center">
-            <img
-              src="https://res.cloudinary.com/doqbjnliq/image/upload/v1794996001/logo-black_acmx2e.png"
-              alt="Logo"
-              className="h-5 max-w-[130px] w-auto object-contain"
-            />
+            <span className="text-base font-extrabold tracking-tight text-[#1c1416]">
+              Darsha<span className="text-[#99000e]">AI</span>
+            </span>
           </div>
 
           <div className="p-4">

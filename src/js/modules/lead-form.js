@@ -56,7 +56,9 @@ function init(form) {
     if (form.querySelector('[name="company_website"]')?.value) return; // honeypot
 
     const errors = fields
-      .filter((field) => field.type !== "hidden" && field.name !== "company_website")
+      .filter(
+        (field) => field.type !== "hidden" && field.name !== "company_website",
+      )
       .map((field) => [field, validate(field)])
       .filter(([, message]) => message);
 
@@ -77,14 +79,15 @@ function init(form) {
       form.reset();
       form.classList.add("is-sent");
       status.dataset.state = "success";
-      status.textContent = "Thanks — we've received your request and will reply within 48 hours.";
+      status.textContent =
+        "Thanks — we've received your request and will reply within 48 hours.";
       submit.textContent = "Request received";
     } catch (error) {
       console.error("[lead-form]", error);
       status.dataset.state = "error";
       status.textContent = /timed out/i.test(error?.message || "")
-        ? "The request timed out. Please try again, or email info@vsaastechnologies.com."
-        : "Something went wrong. Please try again, or email info@vsaastechnologies.com.";
+        ? "The request timed out. Please try again, or email info@darshaai.com."
+        : "Something went wrong. Please try again, or email info@darshaai.com.";
     } finally {
       setBusy(false);
       submit.disabled = form.classList.contains("is-sent");

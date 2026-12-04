@@ -52,29 +52,35 @@
   color: var(--hiw-mute);
 }
 .hiw-steps {
-  position: relative;
   list-style: none;
   margin: 26px 0 0;
   padding: 0;
 }
-.hiw-rail {
-  position: absolute;
-  left: 15px;
-  top: 16px;
-  bottom: 16px;
-  width: 2px;
-  background: var(--hiw-line);
-  border-radius: 2px;
-}
-.hiw-rail i {
-  display: block;
-  width: 100%;
-  background: var(--hiw-red);
-  border-radius: 2px;
-  transition: height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
 .hiw-steps li {
   position: relative;
+}
+/* per-step connector: grey track + red fill, none after the last step */
+.hiw-steps li:not(:last-child):before,
+.hiw-steps li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 45px;
+  bottom: -5px;
+  width: 2px;
+  border-radius: 2px;
+}
+.hiw-steps li:not(:last-child):before {
+  background: var(--hiw-line);
+}
+.hiw-steps li:not(:last-child):after {
+  background: var(--hiw-red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.hiw-steps li.is-done:not(:last-child):after {
+  transform: scaleY(1);
 }
 .hiw-steps button {
   display: flex;
@@ -108,7 +114,12 @@
   font-weight: 700;
   color: var(--hiw-mute);
   font-variant-numeric: tabular-nums;
-  transition: all 0.35s ease;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .hiw-steps .t b {
   display: block;
@@ -117,25 +128,27 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #8d8183;
-  transition: color 0.35s ease;
+  transition: color 0.4s ease;
 }
+/* fixed-height description so the list never changes size */
 .hiw-steps .t small {
   display: block;
-  max-height: 0;
+  height: 0;
   overflow: hidden;
   opacity: 0;
   font-size: 0.88rem;
   line-height: 1.5;
   color: var(--hiw-mute);
   transition:
-    max-height 0.45s ease,
-    opacity 0.35s ease,
-    margin 0.35s ease;
+    height 0.5s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.4s ease,
+    margin 0.5s ease;
 }
 .hiw-steps .is-on .n {
   background: var(--hiw-red);
   border-color: var(--hiw-red);
   color: #fff;
+  transform: scale(1.08);
   box-shadow: 0 0 0 6px rgba(153, 0, 14, 0.12);
 }
 .hiw-steps .is-done .n {
@@ -147,9 +160,17 @@
   color: var(--hiw-ink);
 }
 .hiw-steps .is-on .t small {
-  max-height: 60px;
+  height: 3em;
   opacity: 1;
   margin-top: 3px;
+}
+@media (max-width: 480px) {
+  .hiw-steps .is-on .t small {
+    height: 4.5em;
+  }
+}
+.hiw-cap {
+  min-height: 2.8em;
 }
 .hiw-btn {
   display: inline-flex;

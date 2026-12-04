@@ -83,6 +83,17 @@ section {
   max-width: 58ch;
   margin-top: 16px;
 }
+.brand {
+  white-space: nowrap;
+}
+.brand sup {
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.05em;
+}
 .s-navy .lead {
   color: #c9a9ad;
 }

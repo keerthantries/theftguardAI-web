@@ -51,8 +51,8 @@ export default function AdminLayout({ children }) {
       >
         <div>
           <div className="px-5 py-4 border-b border-[#eae3e0] flex items-center">
-            <span className="text-base font-extrabold tracking-tight text-[#1c1416]">
-              Darsha<span className="text-[#99000e]">AI</span>
+            <span className="brand text-base font-extrabold tracking-tight text-[#1c1416]">
+              Darsha<sup className="text-[#99000e]">AI</sup>
             </span>
           </div>
 

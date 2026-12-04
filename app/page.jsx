@@ -1224,7 +1224,7 @@ export default function Page() {
           <div className="navbar">
             <a className="logo" href="#top" aria-label="DarshaAI home">
               <span className="logo-text">
-                Darsha<span>AI</span>
+                Darsha<sup>AI</sup>
               </span>
             </a>
             <nav className="navlinks" id="nl" aria-label="Main">
@@ -1300,7 +1300,9 @@ export default function Page() {
             <div className="hero-copy">
               <span className="hero-kicker">
                 <b>AI-POWERED VIDEO INTELLIGENCE</b>
-                <span>BY DarshaAI</span>
+                <span>
+                  BY <span className="brand">Darsha<sup>AI</sup></span>
+                </span>
               </span>
               <h1>
                 See the Risk. Stop the Loss. Protect Your Business.
@@ -1559,7 +1561,9 @@ export default function Page() {
           <div className="w">
             <div className="split">
               <div className="rv">
-                <span className="pill">About DarshaAI</span>
+                <span className="pill">
+                  About <span className="brand">Darsha<sup>AI</sup></span>
+                </span>
                 <h2 className="big">
                   Profit rarely disappears in one big moment.{" "}
                   <span className="hl">It leaks.</span>
@@ -1919,14 +1923,20 @@ export default function Page() {
                 ))}
 
                 <div className="ind-hud bottom">
-                  <span>DarshaAI · LIVE ANALYSIS</span>
+                  <span>
+                    <span className="brand">Darsha<sup>AI</sup></span> · LIVE
+                    ANALYSIS
+                  </span>
                   <span>
                     {(indCur.boxes || []).length} PERSONS TRACKED · 1 FLAGGED
                   </span>
                 </div>
 
                 <div className="ind-hud bottom">
-                  <span>DarshaAI · LIVE ANALYSIS</span>
+                  <span>
+                    <span className="brand">Darsha<sup>AI</sup></span> · LIVE
+                    ANALYSIS
+                  </span>
                   <span>ZONES ARMED</span>
                 </div>
               </div>
@@ -2627,7 +2637,7 @@ export default function Page() {
           <div className="fc4">
             <div>
               <span className="logo-text">
-                Darsha<span>AI</span>
+                Darsha<sup>AI</sup>
               </span>
               <p>Intelligent Security. Proactive Protection.</p>
             </div>
@@ -2653,7 +2663,10 @@ export default function Page() {
             </div>
           </div>
           <div className="fbot">
-            <span>© 2026 DarshaAI. All rights reserved.</span>
+            <span>
+              © 2026 <span className="brand">Darsha<sup>AI</sup></span>. All
+              rights reserved.
+            </span>
             <span>Works on existing CCTV · No facial recognition</span>
           </div>
         </div>

@@ -30,8 +30,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4 bg-[#faf8f8]">
       <form onSubmit={submit} className="w-full max-w-sm rounded-xl border border-[#eae3e0] bg-white p-7 shadow-sm space-y-4">
         <div className="flex items-center justify-center pb-2">
-          <span className="text-xl font-extrabold tracking-tight text-[#1c1416]">
-            Darsha<span className="text-[#99000e]">AI</span>
+          <span className="brand text-xl font-extrabold tracking-tight text-[#1c1416]">
+            Darsha<sup className="text-[#99000e]">AI</sup>
           </span>
         </div>
         <h1 className="text-lg font-semibold text-center text-[#1c1416]">Admin Login</h1>

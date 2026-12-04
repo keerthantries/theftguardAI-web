@@ -122,6 +122,12 @@
   color: #fff;
   letter-spacing: 0.14em;
 }
+.hero-kicker span span.brand {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  letter-spacing: inherit;
+}
 .hero h1 {
   margin: 26px auto 0;
   max-width: 26ch;

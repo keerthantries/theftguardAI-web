@@ -87,6 +87,15 @@ header.solid .logo img {
 .logo-text span {
   color: var(--blue);
 }
+.logo-text sup {
+  font-size: 0.46em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.06em;
+  color: var(--blue);
+}
 header.solid .logo-text {
   font-size: 1.25rem;
 }

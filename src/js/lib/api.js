@@ -11,21 +11,36 @@
  * collection to spam and add no validation.
  */
 const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api"
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://theftguartai-web-backend.onrender.com/api"
 ).replace(/\/+$/, "");
 const ENDPOINT = `${API_BASE}/leads`;
 
 export async function submitLead(values) {
   const payload = buildPayload(values);
 
-  const response = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+
+  let response;
+  try {
+    response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("The request timed out. Please try again.");
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
 
   if (!response.ok) {
     const detail = await response.json().catch(() => null);

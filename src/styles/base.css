@@ -99,6 +99,7 @@ section {
   border-radius: 12px;
   background: var(--blue);
   color: #fff;
+  text-decoration: none;
   font:
     700 0.95rem "Inter",
     sans-serif;

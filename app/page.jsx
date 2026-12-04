@@ -1,6 +1,10 @@
 "use client";
 import Boot from "../components/Boot";
 import { useState, useEffect, useRef } from "react";
+import { submitLead } from "../src/js/lib/api.js";
+
+const PHONE_CODES = { IN: "91", US: "1", AE: "971", GB: "44" };
+const PHONE_LENS = { IN: 10, US: 10, AE: 9, GB: 10 };
 
 const HX_PATHS = {
   "l-dn": "M0 50 C55 50 45 90 100 90",
@@ -37,7 +41,7 @@ const HIW_STEPS = [
   },
   {
     title: "Alert",
-    text: "You get notification on your phone and the control room get the clip and the reason.",
+    text: "You get a notification on your phone and the control room gets the clip and the reason.",
     cap: "The alert reaches the lock screen with the clip attached.",
   },
   {
@@ -694,7 +698,7 @@ const CAP_DATA = [
   }, */
   {
     key: "zone",
-    n: "03",
+    n: "02",
     title: "Perimeter & Restricted Access",
     short: "Zero-trust boundaries around sensitive areas",
     cam: "PERIMETER-06 · VAULT ZONE",
@@ -706,7 +710,7 @@ const CAP_DATA = [
   },
   {
     key: "flow",
-    n: "04",
+    n: "03",
     title: "Safety & Queue Flow",
     short: "Catches bottlenecks, loitering and fallen items",
     cam: "FLOOR CAM-03 · MAIN LOBBY",
@@ -957,6 +961,65 @@ export default function Page() {
   const [calcStores, setCalcStores] = useState(5);
   const [calcShrink, setCalcShrink] = useState(1.5);
   const [calcRed, setCalcRed] = useState(30);
+
+  // Contact form state (React-owned so submission never depends on a DOM module)
+  const [phoneCountry, setPhoneCountry] = useState("IN");
+  const [phoneDigits, setPhoneDigits] = useState("");
+  const [leadStatus, setLeadStatus] = useState({ state: "idle", msg: "" });
+  const phoneLen = PHONE_LENS[phoneCountry] || 10;
+
+  function onCountryChange(event) {
+    const code = event.target.value;
+    setPhoneCountry(code);
+    setPhoneDigits((digits) => digits.slice(0, PHONE_LENS[code] || 10));
+  }
+
+  async function handleLeadSubmit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const digits = phoneDigits.replace(/\D/g, "");
+
+    if (!digits) {
+      setLeadStatus({ state: "error", msg: "Please enter your phone number." });
+      return;
+    }
+    if (digits.length !== phoneLen) {
+      setLeadStatus({
+        state: "error",
+        msg: `Enter a ${phoneLen}-digit phone number.`,
+      });
+      return;
+    }
+
+    setLeadStatus({ state: "pending", msg: "Sending…" });
+    try {
+      await submitLead({
+        firstName: data.get("firstName"),
+        email: data.get("email"),
+        phone: `+${PHONE_CODES[phoneCountry] || ""} ${digits}`.trim(),
+        businessType: data.get("businessType"),
+        location: data.get("location"),
+        message: data.get("message"),
+        consent: data.get("consent") === "on",
+        plan: data.get("plan"),
+        aiModules: data.get("aiModules"),
+        company_website: data.get("company_website"),
+      });
+      setPhoneDigits("");
+      setLeadStatus({
+        state: "success",
+        msg: "Thanks — we've received your request and will reply within 48 hours.",
+      });
+    } catch (error) {
+      console.error("[lead-form]", error);
+      setLeadStatus({
+        state: "error",
+        msg: /timed out/i.test(error?.message || "")
+          ? "The request timed out. Please try again, or email info@vsaastechnologies.com."
+          : "Something went wrong. Please try again, or email info@vsaastechnologies.com.",
+      });
+    }
+  }
 
   const formatInr = (val) => {
     if (val >= 1e7) return `₹${(val / 1e7).toFixed(2)} crore`;
@@ -1269,7 +1332,7 @@ export default function Page() {
                 aria-label="CCTV Video Intelligence: real-time AI security detection"
               >
                 <div className="hx-chip on" id="chip">
-                  <i></i>Alert Dispatched in 3.8s
+                  <i></i>Alert Dispatched in 2.8s
                 </div>
 
                 <div className="hx-view">
@@ -1855,33 +1918,39 @@ export default function Page() {
             <div className="proof">
               <div className="rings">
                 <div className="ring">
-                  <svg viewBox="0 0 120 120">
-                    <circle className="rt" cx="60" cy="60" r="48" />
-                    <circle className="rf" cx="60" cy="60" r="48" data-p="90" />
-                  </svg>
-                  <b>90%+</b>
+                  <div className="ring-dial">
+                    <svg viewBox="0 0 120 120">
+                      <circle className="rt" cx="60" cy="60" r="48" />
+                      <circle className="rf" cx="60" cy="60" r="48" data-p="90" />
+                    </svg>
+                    <b>90%+</b>
+                  </div>
                   <span>detection accuracy (target)</span>
                 </div>
                 <div className="ring">
-                  <svg viewBox="0 0 120 120">
-                    <circle className="rt" cx="60" cy="60" r="48" />
-                    <circle className="rf" cx="60" cy="60" r="48" data-p="60" />
-                  </svg>
-                  <b>60%</b>
+                  <div className="ring-dial">
+                    <svg viewBox="0 0 120 120">
+                      <circle className="rt" cx="60" cy="60" r="48" />
+                      <circle className="rf" cx="60" cy="60" r="48" data-p="60" />
+                    </svg>
+                    <b>60%</b>
+                  </div>
                   <span>fewer repeat incidents (target)</span>
                 </div>
                 <div className="ring">
-                  <svg viewBox="0 0 120 120">
-                    <circle className="rt" cx="60" cy="60" r="48" />
-                    <circle
-                      className="rf"
-                      cx="60"
-                      cy="60"
-                      r="48"
-                      data-p="100"
-                    />
-                  </svg>
-                  <b>24/7</b>
+                  <div className="ring-dial">
+                    <svg viewBox="0 0 120 120">
+                      <circle className="rt" cx="60" cy="60" r="48" />
+                      <circle
+                        className="rf"
+                        cx="60"
+                        cy="60"
+                        r="48"
+                        data-p="100"
+                      />
+                    </svg>
+                    <b>24/7</b>
+                  </div>
                   <span>cameras watched</span>
                 </div>
               </div>
@@ -1890,7 +1959,7 @@ export default function Page() {
                   viewBox="0 0 520 240"
                   id="ch"
                   role="img"
-                  aria-label="Chart of weekly incidents falling after go-live"
+                  aria-label="12-week chart: weekly incidents per store fall from about 100 at go-live in Week 1 to about 40 by Week 12"
                 >
                   <defs>
                     <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
@@ -1908,13 +1977,23 @@ export default function Page() {
                   <text className="ct" x="40" y="236">
                     Week 1
                   </text>
-                  <text className="ct" x="460" y="236">
+                  <text className="ct" x="165" y="236" textAnchor="middle">
+                    Week 4
+                  </text>
+                  <text className="ct" x="332" y="236" textAnchor="middle">
+                    Week 8
+                  </text>
+                  <text className="ct" x="460" y="236" textAnchor="end">
                     Week 12
                   </text>
                   <text className="ct" x="44" y="32">
-                    Weekly incidents (sample)
+                    Weekly incidents per store
                   </text>
                 </svg>
+                <p className="chart-note">
+                  12 weeks (3 months) after go-live. Week 1 is the launch week;
+                  by Week 12 incidents fall to about 40% of the starting level.
+                </p>
               </div>
             </div>
           </div>
@@ -1938,10 +2017,10 @@ export default function Page() {
                 <input
                   id="r1"
                   type="range"
-                  min="5"
+                  min="1"
                   max="200"
                   value={calcRev}
-                  style={sliderTrackStyle(calcRev, 5, 200)}
+                  style={sliderTrackStyle(calcRev, 1, 200)}
                   onChange={(e) => setCalcRev(+e.target.value)}
                 />
               </label>
@@ -2282,7 +2361,7 @@ export default function Page() {
               <div className="cinfo">
                 <div>
                   <small>Email</small>
-                  <a href="mailto:info@vsaastechnologies.com">
+                  <a href="mailto:info@vsaastechnologies.com?subject=VSAAS%20Surveillance%20enquiry">
                     <b>info@vsaastechnologies.com</b>
                   </a>
                 </div>
@@ -2311,13 +2390,7 @@ export default function Page() {
                 <i></i>
               </div>
             </div>
-            <form
-              className="cform rv"
-              method="post"
-              action="/api/leads"
-              data-lead-form
-              noValidate
-            >
+            <form className="cform rv" onSubmit={handleLeadSubmit}>
               <input
                 type="hidden"
                 name="plan"
@@ -2382,16 +2455,37 @@ export default function Page() {
                 </label>
                 <label>
                   Phone
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    maxLength="20"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    aria-describedby="phone-error"
-                  />
+                  <div className="phone-row">
+                    <select
+                      id="phone-country"
+                      name="phoneCountry"
+                      aria-label="Country code"
+                      value={phoneCountry}
+                      onChange={onCountryChange}
+                    >
+                      <option value="IN">IN +91</option>
+                      <option value="US">US +1</option>
+                      <option value="AE">AE +971</option>
+                      <option value="GB">GB +44</option>
+                    </select>
+                    <input
+                      id="phone"
+                      name="phoneNational"
+                      type="tel"
+                      required
+                      maxLength={phoneLen}
+                      pattern={`[0-9]{${phoneLen}}`}
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      aria-describedby="phone-error"
+                      value={phoneDigits}
+                      onChange={(e) =>
+                        setPhoneDigits(
+                          e.target.value.replace(/\D/g, "").slice(0, phoneLen),
+                        )
+                      }
+                    />
+                  </div>
                 </label>
                 <label>
                   Business type
@@ -2446,15 +2540,25 @@ export default function Page() {
                   />
                 </label>
               </div>
-              <button className="btn" type="submit">
-                Send message
+              <button
+                className={`btn${leadStatus.state === "success" ? " is-sent" : ""}`}
+                type="submit"
+                disabled={leadStatus.state === "pending"}
+              >
+                {leadStatus.state === "pending"
+                  ? "Sending…"
+                  : leadStatus.state === "success"
+                    ? "Request received"
+                    : "Send message"}
               </button>
               <p
                 className="form-status"
-                data-form-status
+                data-state={leadStatus.state}
                 role="status"
                 aria-live="polite"
-              ></p>
+              >
+                {leadStatus.msg}
+              </p>
             </form>
           </div>
         </section>
@@ -2485,13 +2589,13 @@ export default function Page() {
             <div>
               <h2 className="fcol-title">Contact</h2>
               <a href="#contact">Request a demo</a>
-              <a href="mailto:info@vsaastechnologies.com">
+              <a href="mailto:info@vsaastechnologies.com?subject=VSAAS%20Surveillance%20enquiry">
                 info@vsaastechnologies.com
               </a>
             </div>
           </div>
           <div className="fbot">
-            <span>© 2026 VSAAS Surveillance · Concept draft</span>
+            <span>© 2026 VSAAS Surveillance. All rights reserved.</span>
             <span>Works on existing CCTV · No facial recognition</span>
           </div>
         </div>

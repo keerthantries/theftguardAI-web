@@ -110,6 +110,15 @@
 .res2 .note {
   color: var(--mute);
 }
+.res2 .note span {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fdeceb;
+  color: var(--blue);
+  font-weight: 800;
+}
 
 /* the calculator is a white card on the red band */
 .s-blue .calc .sbarcap,

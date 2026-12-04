@@ -33,6 +33,13 @@
 .cinfo b {
   font-weight: 600;
 }
+.cinfo a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cinfo a:hover {
+  color: var(--cy);
+}
 .radar {
   position: relative;
   width: 200px;
@@ -191,6 +198,14 @@
   width: 16px;
   margin-top: 3px;
 }
+.phone-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+}
+.phone-row select {
+  padding: 12px 8px;
+}
 .cform .btn {
   width: 100%;
   padding: 15px;
@@ -217,12 +232,26 @@
   font-size: 0.9rem;
   transition: opacity 0.3s ease;
 }
+.form-status[data-state="pending"] {
+  color: var(--ink);
+}
 .form-status[data-state="success"] {
-  color: #8ff0d2;
+  color: #0f7a4d;
+  background: #e9f9f1;
+  border: 1px solid #b8ecd4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-weight: 600;
   animation: formStatusIn 0.4s ease;
 }
+.form-status[data-state="success"]::before {
+  content: "✓";
+  margin-right: 8px;
+  font-weight: 800;
+}
 .form-status[data-state="error"] {
-  color: #ffc2c2;
+  color: #b3122a;
   animation: formStatusIn 0.4s ease;
 }
 @keyframes formStatusIn {
@@ -235,7 +264,7 @@
     transform: none;
   }
 }
-.cform.is-sent .btn {
+.cform .btn.is-sent {
   background: #22c58b;
   transform: scale(1.02);
 }

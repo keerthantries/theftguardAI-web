@@ -41,7 +41,9 @@ footer {
 }
 .fc4 img {
   height: 32px;
-  filter: invert(1) brightness(2);
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 12px;
   margin-bottom: 14px;
 }
 .fbot {

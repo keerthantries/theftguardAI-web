@@ -1030,13 +1030,19 @@ export default function Page() {
     if (!firstName) return fail("first-name", "Please enter your first name.");
     if (!email) return fail("email", "Please enter your work email.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
-      return fail("email", "Enter a valid email address, e.g. name@company.com.");
+      return fail(
+        "email",
+        "Enter a valid email address, e.g. name@company.com.",
+      );
     if (!digits) return fail("phone", "Please enter your phone number.");
     if (digits.length !== phoneLen)
       return fail("phone", `Enter a ${phoneLen}-digit phone number.`);
     if (!location) return fail("location", "Please enter your store location.");
     if (data.get("consent") !== "on")
-      return fail("consent", "Please confirm we can contact you about DarshaAI.");
+      return fail(
+        "consent",
+        "Please confirm we can contact you about DarshaAI.",
+      );
 
     setLeadStatus({ state: "pending", msg: "Sending…" });
     try {
@@ -1062,8 +1068,8 @@ export default function Page() {
       setLeadStatus({
         state: "error",
         msg: /timed out/i.test(error?.message || "")
-          ? "The request timed out. Please try again, or email info@darshaai.com."
-          : "Something went wrong. Please try again, or email info@darshaai.com.",
+          ? "The request timed out. Please try again, or email info@vsaastechnologies.com."
+          : "Something went wrong. Please try again, or email info@vsaastechnologies.com.",
       });
     }
   }
@@ -1237,7 +1243,12 @@ export default function Page() {
         <div className="w">
           <div className="navbar">
             <a className="logo" href="#top" aria-label="DarshaAI home">
-              <img src="/darsha-logo.png" alt="DarshaAI" width="146" height="34" />
+              <img
+                src="/darsha-logo.png"
+                alt="DarshaAI"
+                width="146"
+                height="34"
+              />
             </a>
             <nav className="navlinks" id="nl" aria-label="Main">
               <span className="nbg" id="nbg"></span>
@@ -2515,7 +2526,12 @@ export default function Page() {
               </div>
               <div className="fg2">
                 <label>
-                  <span>First name <span className="req" aria-hidden="true">*</span></span>
+                  <span>
+                    First name{" "}
+                    <span className="req" aria-hidden="true">
+                      *
+                    </span>
+                  </span>
                   <input
                     id="first-name"
                     name="firstName"
@@ -2527,7 +2543,12 @@ export default function Page() {
                   />
                 </label>
                 <label>
-                  <span>Work email <span className="req" aria-hidden="true">*</span></span>
+                  <span>
+                    Work email{" "}
+                    <span className="req" aria-hidden="true">
+                      *
+                    </span>
+                  </span>
                   <input
                     id="email"
                     name="email"
@@ -2540,7 +2561,12 @@ export default function Page() {
                   />
                 </label>
                 <label>
-                  <span>Phone <span className="req" aria-hidden="true">*</span></span>
+                  <span>
+                    Phone{" "}
+                    <span className="req" aria-hidden="true">
+                      *
+                    </span>
+                  </span>
                   <div className="phone-row">
                     <select
                       id="phone-country"
@@ -2588,7 +2614,12 @@ export default function Page() {
                 </label>
               </div>
               <label>
-                <span>Location <span className="req" aria-hidden="true">*</span></span>
+                <span>
+                  Location{" "}
+                  <span className="req" aria-hidden="true">
+                    *
+                  </span>
+                </span>
                 <input
                   id="location"
                   name="location"
@@ -2611,7 +2642,12 @@ export default function Page() {
               </label>
               <label className="ck">
                 <input id="consent" name="consent" type="checkbox" required />
-                <span>I give permission to contact me about DarshaAI. <span className="req" aria-hidden="true">*</span></span>
+                <span>
+                  I give permission to contact me about DarshaAI.{" "}
+                  <span className="req" aria-hidden="true">
+                    *
+                  </span>
+                </span>
               </label>
               <div className="hp-field" aria-hidden="true">
                 <label>
@@ -2652,7 +2688,13 @@ export default function Page() {
           <div className="fc4">
             <div>
               <a href="#top" aria-label="DarshaAI home">
-                <img className="flogo" src="/darsha-logo-dark.png" alt="DarshaAI" width="131" height="46" />
+                <img
+                  className="flogo"
+                  src="/darsha-logo-dark.png"
+                  alt="DarshaAI"
+                  width="131"
+                  height="46"
+                />
               </a>
               <p>Intelligence in Every Frame.</p>
             </div>

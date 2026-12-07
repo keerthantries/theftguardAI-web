@@ -1,0 +1,21 @@
+/* Design tokens
+   White + #99000e brand palette. */
+
+:root {
+  --blue: #99000e;
+  --lens: #99000e;
+  --blue2: #7a000b;
+  --cy: #c8102e;
+  --navy: #1a1012;
+  --navy2: #261719;
+  --ink: #1c1416;
+  --mute: #6f6264;
+  --line: #eae3e0;
+  --sf: #fff;
+  --bg: #fff;
+  --amber: #e0a13a;
+  --red: #99000e;
+  --ok: #2e8b57;
+  --pk: #99000e;
+  color-scheme: light;
+}

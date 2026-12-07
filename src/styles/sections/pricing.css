@@ -1,0 +1,369 @@
+/* Pricing
+   Extracted from the original single-file build; visual output unchanged. */
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  background: #fff;
+  margin-top: 26px;
+}
+.seg button {
+  font:
+    600 0.9rem "Inter",
+    sans-serif;
+  border: 0;
+  background: transparent;
+  color: #5c4b4e;
+  padding: 8px 22px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+}
+#pricing .w {
+  max-width: 1320px;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(var(--plan-cols, 3), minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+@media (max-width: 1024px) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+}
+.plan h3 {
+  font-size: 1.3rem;
+}
+.plan.sel {
+  border: 2px solid var(--blue);
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -26px rgba(20, 14, 16, 0.55);
+}
+.plan .tag {
+  position: absolute;
+  top: -13px;
+  right: 24px;
+  background: linear-gradient(135deg, #99000e, #c8102e);
+  color: #fff;
+  font:
+    700 0.75rem "Inter",
+    sans-serif;
+  padding: 4px 14px;
+  border-radius: 99px;
+}
+.price {
+  font:
+    800 2.6rem/1 "Inter",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.price small {
+  font:
+    500 0.9rem "Inter",
+    sans-serif;
+  color: var(--mute);
+  letter-spacing: 0;
+}
+.plan ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 0.94rem;
+  flex: 1;
+}
+.plan li {
+  padding-left: 26px;
+  position: relative;
+}
+.plan li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 800;
+}
+.picker {
+  margin-top: 44px;
+}
+.picker h3 {
+  font-size: 1.25rem;
+}
+.mods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.mods button {
+  font:
+    600 0.88rem "Inter",
+    sans-serif;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #5c4b4e;
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.mods button:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.mods button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #99000e, #7a000b);
+  border-color: transparent;
+  color: #fff;
+}
+.mods button[aria-pressed="true"]:hover,
+.mods button[aria-pressed="true"]:focus {
+  color: #fff;
+  border-color: transparent;
+  opacity: 0.92;
+}
+.mods button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mods-next {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #99000e, #7a000b);
+  color: #fff;
+  font:
+    700 0.92rem "Inter",
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -12px rgba(153, 0, 14, 0.7);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mods-next[hidden] {
+  display: none;
+}
+.mods-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgba(153, 0, 14, 0.8);
+}
+.mods-next-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-style: normal;
+  font-size: 1.05rem;
+  animation: modsBounce 1.2s ease-in-out infinite;
+}
+@keyframes modsBounce {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+.addons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 22px;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+/* ===== PRICING ===== */
+#pricing .seg {
+  background: rgba(40, 20, 22, 0.06);
+  border: 0;
+  border-radius: 99px;
+  padding: 5px;
+}
+#pricing .seg button {
+  border-radius: 99px;
+  padding: 9px 24px;
+  transition: 0.3s;
+}
+#pricing .seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 16px -8px rgba(40, 20, 22, 0.45);
+}
+
+#pricing .plans {
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 48px;
+  grid-template-columns: repeat(var(--plan-cols, 3), minmax(0, 1fr));
+}
+@media (max-width: 1024px) {
+  #pricing .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  #pricing .plans {
+    grid-template-columns: 1fr;
+  }
+}
+#pricing .plan {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 30px 22px;
+  transition:
+    transform 0.4s,
+    box-shadow 0.4s;
+}
+#pricing .plan:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -34px rgba(40, 20, 22, 0.4);
+}
+#pricing .plan .price {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+}
+#pricing .plan ul {
+  border-top: 1px dashed #d9d2c3;
+  padding-top: 20px;
+  margin-top: 6px;
+}
+#pricing .plan li:before {
+  content: "✓";
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(200, 16, 46, 0.18);
+  color: var(--blue2);
+  font-size: 0.65rem;
+  display: grid;
+  place-items: center;
+}
+
+#pricing .plan.sel {
+  background: linear-gradient(160deg, #241518, #120b0d);
+  color: #fff;
+  border: 1px solid rgba(217, 122, 128, 0.35);
+  transform: translateY(-12px);
+  box-shadow: 0 40px 80px -30px rgba(20, 14, 16, 0.6);
+}
+#pricing .plan.sel:hover {
+  transform: translateY(-16px);
+}
+#pricing .plan.sel h3,
+#pricing .plan.sel .price {
+  color: #fff;
+}
+#pricing .plan.sel .price small,
+#pricing .plan.sel p {
+  color: #c9a9ad;
+}
+#pricing .plan.sel ul {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+#pricing .plan.sel li:before {
+  background: rgba(200, 16, 46, 0.2);
+  color: var(--cy);
+}
+@media (max-width: 900px) {
+  #pricing .plan.sel {
+    transform: none;
+  }
+}
+
+#pricing .picker {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px 30px;
+}
+
+@media (max-width: 639px) {
+  #pricing .seg {
+    display: flex;
+    width: 100%;
+    padding: 4px;
+  }
+  #pricing .seg button {
+    flex: 1;
+    padding: 8px 8px;
+    font-size: 0.78rem;
+  }
+  #pricing .plans {
+    gap: 14px;
+    margin-top: 28px;
+  }
+  #pricing .plan {
+    padding: 20px 16px;
+    gap: 10px;
+  }
+  #pricing .plan h3 {
+    font-size: 1.1rem;
+  }
+  #pricing .plan .price {
+    font-size: 2.2rem;
+  }
+  #pricing .plan .price small {
+    font-size: 0.8rem;
+  }
+  #pricing .plan ul {
+    gap: 7px;
+    font-size: 0.84rem;
+    padding-top: 16px;
+    margin-top: 4px;
+  }
+  #pricing .plan li {
+    padding-left: 22px;
+  }
+  #pricing .plan li:before {
+    width: 16px;
+    height: 16px;
+    font-size: 0.6rem;
+  }
+  #pricing .picker {
+    padding: 18px 16px;
+    margin-top: 22px;
+    border-radius: 18px;
+  }
+  .picker h3 {
+    font-size: 1.05rem;
+  }
+  .mods {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .mods button {
+    font-size: 0.76rem;
+    padding: 6px 11px;
+  }
+  .addons {
+    gap: 5px 12px;
+    font-size: 0.76rem;
+  }
+}

@@ -1,0 +1,26 @@
+/* Style entry. Import order mirrors the original cascade and is significant:
+   later files override earlier ones. */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./sections/header.css";
+@import "./sections/hero.css";
+@import "./components/marquee.css";
+@import "./components/cards.css";
+@import "./sections/about.css";
+@import "./sections/features.css";
+@import "./sections/how-it-works.css";
+@import "./sections/industries.css";
+@import "./sections/proof.css";
+@import "./sections/calculator.css";
+@import "./sections/assistant.css";
+@import "./sections/dashboard.css";
+@import "./sections/pricing.css";
+@import "./sections/testimonials.css";
+@import "./sections/resources.css";
+@import "./components/accordion.css";
+@import "./sections/contact.css";
+@import "./sections/footer.css";
+@import "./components/live-video.css";
+@import "./a11y.css";
+@import "./refinements.css";

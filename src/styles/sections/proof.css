@@ -1,0 +1,156 @@
+/* Proof
+   Extracted from the original single-file build; visual output unchanged. */
+
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  margin-top: 48px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .proof {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+.rings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.ring {
+  position: relative;
+  text-align: center;
+}
+.ring-dial {
+  position: relative;
+  width: 100%;
+  max-width: 136px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+.ring-dial svg {
+  width: 100%;
+  display: block;
+  transform: rotate(-90deg);
+}
+.ring b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    800 1.5rem "Inter",
+    sans-serif;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+.ring span {
+  display: block;
+  color: #c9a9ad;
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+.rt {
+  fill: none;
+  stroke: #3a2a2c;
+  stroke-width: 9;
+}
+.rf {
+  fill: none;
+  stroke: var(--cy);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 301.6;
+  stroke-dashoffset: 301.6;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ring:nth-child(2) .rf {
+  stroke: #d98a8f;
+}
+.ring:nth-child(3) .rf {
+  stroke: #fff;
+}
+.chartbox {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #3a2a2c;
+  border-radius: 20px;
+  padding: 16px;
+}
+.chartbox svg {
+  width: 100%;
+}
+.gl {
+  stroke: #3a2a2c;
+  stroke-width: 1;
+}
+#lc {
+  fill: none;
+  stroke: var(--cy);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#la {
+  fill: url(#lg);
+  opacity: 0;
+  transition: opacity 1s 1.4s;
+}
+.ct {
+  fill: #c9a9ad;
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+}
+.chart-note {
+  margin: 6px 4px 2px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #c9a9ad;
+}
+
+@media (max-width: 639px) {
+  .rings {
+    gap: 4px;
+    margin-top: 24px;
+  }
+  .ring-dial {
+    max-width: 88px;
+  }
+  .ring b {
+    font-size: 1rem;
+  }
+  .ring span {
+    font-size: 0.68rem;
+    margin-top: 1px;
+  }
+  .chartbox {
+    padding: 8px;
+    border-radius: 14px;
+  }
+  .ct {
+    font-size: 10px;
+  }
+}
+@media (max-width: 479px) {
+  .rings {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  /* Tailwind's `ring` utility collides with this class name; drop it here. */
+  #proof .ring {
+    box-shadow: none;
+  }
+  .ring-dial {
+    max-width: 130px;
+  }
+  .ring b {
+    font-size: 1.4rem;
+  }
+  .ring span {
+    font-size: 0.82rem;
+    margin-top: 4px;
+  }
+}

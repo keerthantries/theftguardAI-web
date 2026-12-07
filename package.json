@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "npx serve out"
+    "preview": "npx serve out",
+    "cf:dev": "npm run build && npx wrangler pages dev out",
+    "cf:deploy": "npm run build && npx wrangler pages deploy out --project-name darsha-ai-web"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",

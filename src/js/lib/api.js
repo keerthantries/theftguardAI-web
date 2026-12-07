@@ -1,19 +1,8 @@
 /**
  * Lead submission API — the single seam between the website and the backend.
- *
- * Today the site runs in demo mode: nothing leaves the browser.
- *
- * Phase 2 (Firebase): point NEXT_PUBLIC_LEADS_ENDPOINT at a Cloud Function that
- *   - validates + rate-limits the payload (App Check),
- *   - writes the lead to Firestore,
- *   - sends the notification email over SMTP (Nodemailer / SendGrid).
- * Never write to Firestore directly from the browser: it would expose the
- * collection to spam and add no validation.
+ * Defaults to same-origin `/api` (Cloudflare Pages Functions).
  */
-const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://theftguartai-web-backend.onrender.com/api"
-).replace(/\/+$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 const ENDPOINT = `${API_BASE}/leads`;
 
 export async function submitLead(values) {

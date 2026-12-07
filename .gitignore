@@ -11,11 +11,10 @@ dist/
 
 # Environment and sensitive keys
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.*.local
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
 
 # Logs and runtime diagnostics
 npm-debug.log*

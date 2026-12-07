@@ -191,9 +191,7 @@ if ($("modsNext")) {
   };
 }
 
-const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api"
-).replace(/\/+$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 
 fetch(API_BASE + "/plans")
   .then((res) => (res.ok ? res.json() : null))

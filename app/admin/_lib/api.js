@@ -1,4 +1,4 @@
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
+const API = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
 const TK = "admin_token", AD = "admin_user";
 
 export const getToken = () => (typeof window === "undefined" ? null : localStorage.getItem(TK));

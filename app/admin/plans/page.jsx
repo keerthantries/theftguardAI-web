@@ -2,129 +2,342 @@
 
 import { useEffect, useState } from "react";
 import { api } from "../_lib/api";
-import { Plus, Pencil, Power } from "lucide-react";
-
-const EMPTY = { name: "", slug: "", tagline: "", price: "", priceLabel: "", unit: "/ store / month", features: "", badge: "", order: 0, active: true };
+import { Plus, Pencil, Trash2, X, Check, Inbox, AlertCircle, TriangleAlert } from "lucide-react";
+const EMPTY = {
+  name: "",
+  slug: "",
+  tagline: "",
+  price: "",
+  priceLabel: "",
+  unit: "/ store / month",
+  features: "",
+  badge: "",
+  order: 0,
+  active: true,
+};
 
 export default function PlansPage() {
   const [plans, setPlans] = useState([]);
   const [form, setForm] = useState(null); // null = closed
   const [editId, setEditId] = useState(null);
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [confirm, setConfirm] = useState(null);
+  const load = () =>
+    api("/plans/all")
+      .then((d) => setPlans(d.plans))
+      .catch((e) => setError(e.message));
+  useEffect(() => {
+    load();
+  }, []);
 
-  const load = () => api("/plans/all").then((d) => setPlans(d.plans)).catch((e) => setError(e.message));
-  useEffect(() => { load(); }, []);
-
-  const openNew = () => { setEditId(null); setForm(EMPTY); setError(""); };
+  const openNew = () => {
+    setEditId(null);
+    setForm(EMPTY);
+    setError("");
+  };
   const openEdit = (p) => {
-    setEditId(p.id); setError("");
-    setForm({ ...p, price: p.price ?? "", features: (p.features || []).join("\n") });
+    setEditId(p.id);
+    setError("");
+    setForm({
+      ...p,
+      price: p.price ?? "",
+      features: (p.features || []).join("\n"),
+    });
   };
 
   async function save(e) {
     e.preventDefault();
+    const original = plans.find((p) => p.id === editId);
+    const priceChanged =
+      original && String(original.price ?? "") !== String(form.price);
     const body = {
-      name: form.name, tagline: form.tagline, unit: form.unit, badge: form.badge, priceLabel: form.priceLabel,
+      name: form.name,
+      tagline: form.tagline,
+      unit: form.unit,
+      badge: form.badge,
+      priceLabel:
+        priceChanged && form.priceLabel === original.priceLabel
+          ? ""
+          : form.priceLabel,
       price: form.price === "" ? null : Number(form.price),
-      order: Number(form.order) || 0, active: !!form.active,
-      features: form.features.split("\n").map((s) => s.trim()).filter(Boolean),
+      order: Number(form.order) || 0,
+      active: !!form.active,
+      features: form.features
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean),
     };
-    if (form.slug) body.slug = form.slug;
+    setSaving(true);
     try {
       if (editId) await api(`/plans/${editId}`, { method: "PATCH", body });
       else await api("/plans", { method: "POST", body });
-      setForm(null); load();
+      setForm(null);
+      setError("");
+      load();
     } catch (err) {
-      setError([err.message, ...(err.details || []).map((d) => d.message)].join(" – "));
+      setError(
+        [err.message, ...(err.details || []).map((d) => d.message)].join(" – "),
+      );
+    } finally {
+      setSaving(false);
     }
   }
 
   async function toggleActive(p) {
-    try { await api(`/plans/${p.id}`, { method: "PATCH", body: { active: !p.active } }); load(); } catch (e) { setError(e.message); }
+    try {
+      await api(`/plans/${p.id}`, {
+        method: "PATCH",
+        body: { active: !p.active },
+      });
+      load();
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  async function removePlan(p) {
+    try {
+      await api(`/plans/${p.id}`, { method: "DELETE" });
+      setError("");
+      load();
+    } catch (e) {
+      setError(e.message);
+    }
   }
 
-  const input = "w-full rounded-lg border border-[#f0ece9] px-3.5 py-2 text-xs bg-white text-[#1c1416] focus:outline-none focus:border-[#b30e1e]";
+  async function confirmAction() {
+    if (!confirm) return;
+    const { type, plan } = confirm;
+    setConfirm(null);
+    if (type === "delete") await removePlan(plan);
+    else await toggleActive(plan);
+  }
+
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="adm-page">
+      <div className="adm-head">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-[#1c1416]">Plans</h1>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5]">
-              {plans.length} Tiers
-            </span>
+          <div className="adm-title-row">
+            <h1>Plans</h1>
+            <span className="badge" data-s="new">{plans.length} tiers</span>
           </div>
-          <p className="text-xs text-[#6f6264] mt-1">Configure plan features, pricing models, and public storefront availability.</p>
+          <p>Configure plan features, pricing models, and public storefront availability.</p>
         </div>
-        <button onClick={openNew} className="inline-flex items-center gap-2 rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-4 py-2.5 text-xs font-semibold shadow-sm transition-colors cursor-pointer">
-          <Plus size={14} /> Add Plan
-        </button>
+        <div className="adm-head-actions">
+          <button onClick={openNew} className="abtn abtn-primary abtn-lg">
+            <Plus size={14} />
+            <span>Add Plan</span>
+          </button>
+        </div>
       </div>
-      {error && !form && <p className="text-xs text-[#99000e] bg-[#fdf2f2] p-3 rounded-lg border border-[#fbd5d5]">{error}</p>}
-      <div className="overflow-x-auto rounded-xl border border-[#eae3e0] bg-white shadow-sm">
-        <table className="w-full text-xs text-left">
-          <thead className="bg-[#faf8f8] text-[#6f6264] border-b border-[#eae3e0] uppercase tracking-wider text-[10px] font-semibold">
-            <tr>{["Order", "Name", "Slug", "Price", "Features", "Status", ""].map((h) => <th key={h} className="px-5 py-3.5">{h}</th>)}</tr>
-          </thead>
-          <tbody className="divide-y divide-[#eae3e0]">
-            {plans.length === 0 && <tr><td colSpan={7} className="px-5 py-8 text-center text-[#6f6264]">No plans configured.</td></tr>}
-            {plans.map((p) => (
-              <tr key={p.id} className="hover:bg-[#faf8f8] transition-colors">
-                <td className="px-5 py-3.5 font-bold text-[#6f6264]">{p.order}</td>
-                <td className="px-5 py-3.5 font-semibold text-[#1c1416]">{p.name}{p.badge && <span className="ml-2 text-[10px] font-bold bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5] rounded px-1.5 py-0.5">{p.badge}</span>}</td>
-                <td className="px-5 py-3.5 font-mono text-[#6f6264]">{p.slug}</td>
-                <td className="px-5 py-3.5 font-medium text-[#1c1416]">{p.priceLabel} <span className="text-[#6f6264] font-normal">{p.unit}</span></td>
-                <td className="px-5 py-3.5"><span className="px-2 py-0.5 rounded bg-[#faf8f8] border border-[#eae3e0] text-[#1c1416] font-medium">{p.features?.length || 0} features</span></td>
-                <td className="px-5 py-3.5">
-                  <div className="inline-flex items-center gap-2">
-                    <button
-                      onClick={() => toggleActive(p)}
-                      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${p.active ? "bg-[#16a34a]" : "bg-[#d1d5db]"}`}
-                      title={p.active ? "Deactivate" : "Activate"}
-                    >
-                      <span className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform ${p.active ? "translate-x-[18px]" : "translate-x-0.5"}`} />
-                    </button>
-                    <span className={`text-[10px] font-bold uppercase tracking-wider ${p.active ? "text-[#16a34a]" : "text-[#6f6264]"}`}>
-                      {p.active ? "Active" : "Inactive"}
-                    </span>
-                  </div>
-                </td>
-                <td className="px-5 py-3.5 whitespace-nowrap space-x-3 text-right">
-                  <button className="inline-flex items-center gap-1 text-[#99000e] hover:underline font-semibold" onClick={() => openEdit(p)}><Pencil size={13} /> Edit</button>
-                </td>
+
+      {error && !form && (
+        <div className="alert"><AlertCircle size={14} />{error}</div>
+      )}
+
+      <div className="acard">
+        <div className="table-wrap">
+          <table className="adm-table">
+            <thead>
+              <tr>
+                {["Order", "Name", "Slug", "Price", "Features", "Status", ""].map((h) => (
+                  <th key={h} className={h === "" ? "cell-right" : undefined}>{h}</th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {plans.length === 0 && (
+                <tr>
+                  <td colSpan={7}>
+                    <div className="adm-empty">
+                      <Inbox size={26} />
+                      <span>No plans configured.</span>
+                    </div>
+                  </td>
+                </tr>
+              )}
+              {plans.map((p) => (
+                <tr key={p.id}>
+                  <td className="cell-muted" style={{ fontWeight: 700 }}>{p.order}</td>
+                  <td className="cell-strong">
+                    {p.name}
+                    {p.badge && (
+                      <span className="badge" data-s="new" style={{ marginLeft: 7, padding: "1px 6px", fontSize: 9 }}>
+                        {p.badge}
+                      </span>
+                    )}
+                  </td>
+                  <td className="cell-muted" style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 11 }}>{p.slug}</td>
+                  <td style={{ fontWeight: 550 }}>
+                    {p.priceLabel}{" "}
+                    <span style={{ color: "var(--adm-muted)", fontWeight: 400 }}>{p.unit}</span>
+                  </td>
+                  <td><span className="badge badge-soft">{p.features?.length || 0} features</span></td>
+                  <td>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                      <button
+                        role="switch"
+                        aria-checked={!!p.active}
+                        onClick={() => setConfirm({ type: "toggle", plan: p })}
+                        className="switch"
+                        title={p.active ? "Deactivate" : "Activate"}
+                      />
+                      <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: p.active ? "var(--adm-green)" : "var(--adm-muted)" }}>
+                        {p.active ? "Active" : "Inactive"}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="cell-right">
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
+                      <button
+                        className="icon-abtn is-brand"
+                        title="Edit plan"
+                        aria-label={`Edit ${p.name}`}
+                        onClick={() => openEdit(p)}
+                      >
+                        <Pencil size={14} />
+                      </button>
+                      <button
+                        className="icon-abtn is-danger"
+                        title="Delete plan"
+                        aria-label={`Delete ${p.name}`}
+                        onClick={() => setConfirm({ type: "delete", plan: p })}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {form && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={() => setForm(null)}>
-          <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="w-full max-w-lg rounded-2xl bg-white p-6 space-y-4 shadow-xl border border-[#eae3e0] max-h-[90vh] overflow-auto">
-            <div className="flex items-center justify-between border-b border-[#eae3e0] pb-3">
-              <h2 className="text-base font-bold text-[#1c1416]">{editId ? "Edit Plan" : "New Plan"}</h2>
-              <button type="button" onClick={() => setForm(null)} className="text-[#6f6264] hover:text-[#1c1416] text-lg font-bold">×</button>
+        <div className="modal-overlay" onClick={() => setForm(null)}>
+          <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="modal">
+            <div className="modal-head">
+              <div>
+                <h2>{editId ? "Edit Plan" : "New Plan"}</h2>
+                <p>{editId ? "Update pricing and storefront details" : "Create a new pricing tier"}</p>
+              </div>
+              <button type="button" className="icon-abtn" onClick={() => setForm(null)} aria-label="Close">
+                <X size={16} />
+              </button>
             </div>
-            {error && <p className="text-xs text-[#99000e] bg-[#fdf2f2] p-2.5 rounded-lg border border-[#fbd5d5]">{error}</p>}
-            <div className="grid grid-cols-2 gap-3">
-              <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Name *</label><input required minLength={2} className={input} value={form.name} onChange={set("name")} /></div>
-              <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Slug (auto if empty)</label><input className={input} value={form.slug} onChange={set("slug")} placeholder="starter" /></div>
-              <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Price (empty = Custom)</label><input type="number" min="0" className={input} value={form.price} onChange={set("price")} /></div>
-              <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Price label</label><input className={input} value={form.priceLabel} onChange={set("priceLabel")} placeholder="auto" /></div>
-              <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Unit</label><input className={input} value={form.unit} onChange={set("unit")} /></div>
-              <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Badge</label><input className={input} value={form.badge} onChange={set("badge")} /></div>
-              <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Order</label><input type="number" min="0" className={input} value={form.order} onChange={set("order")} /></div>
-              <label className="flex items-center gap-2 text-xs font-semibold text-[#594d50] mt-6 cursor-pointer"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} /> Active</label>
+
+            <div className="modal-body">
+              {error && <div className="alert"><AlertCircle size={14} />{error}</div>}
+              <div className="modal-grid">
+                <div className="field">
+                  <label className="label">Name *</label>
+                  <input required minLength={2} className="input" value={form.name} onChange={set("name")} />
+                </div>
+                <div className="field">
+                  <label className="label">Slug *</label>
+                  <input required className="input" value={form.slug} onChange={set("slug")} placeholder="starter" />
+                </div>
+                <div className="field">
+                  <label className="label">Price *</label>
+                  <input type="number" required min="0" className="input" value={form.price} onChange={set("price")} />
+                </div>
+                <div className="field">
+                  <label className="label">Price label *</label>
+                  <input required className="input" value={form.priceLabel} onChange={set("priceLabel")} placeholder="auto" />
+                </div>
+                <div className="field">
+                  <label className="label">Unit *</label>
+                  <input required className="input" value={form.unit} onChange={set("unit")} />
+                </div>
+                <div className="field">
+                  <label className="label">Badge *</label>
+                  <input required className="input" value={form.badge} onChange={set("badge")} />
+                </div>
+                <div className="field">
+                  <label className="label">Order *</label>
+                  <input type="number" required min="0" className="input" value={form.order} onChange={set("order")} />
+                </div>
+                <div className="field">
+                  <label className="label">Visibility</label>
+                  <label style={{ display: "flex", alignItems: "center", gap: 8, height: 36, fontSize: 12, cursor: "pointer" }}>
+                    <input
+                      type="checkbox"
+                      checked={form.active}
+                      onChange={(e) => setForm({ ...form, active: e.target.checked })}
+                    />
+                    Active on storefront
+                  </label>
+                </div>
+              </div>
+
+              <div className="field">
+                <label className="label">Tagline *</label>
+                <input required maxLength={160} className="input" value={form.tagline} onChange={set("tagline")} />
+              </div>
+
+              <div className="field">
+                <label className="label">Features (one per line) *</label>
+                <textarea required rows={5} className="input" value={form.features} onChange={set("features")} />
+              </div>
             </div>
-            <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Tagline</label><input maxLength={160} className={input} value={form.tagline} onChange={set("tagline")} /></div>
-            <div><label className="block text-xs font-semibold text-[#594d50] mb-1">Features (one per line)</label><textarea rows={5} className={input} value={form.features} onChange={set("features")} /></div>
-            <div className="flex justify-end gap-2.5 pt-2 border-t border-[#eae3e0]">
-              <button type="button" className="border border-[#eae3e0] rounded-lg px-4 py-2 text-xs font-semibold text-[#594d50] hover:bg-[#faf8f8]" onClick={() => setForm(null)}>Cancel</button>
-              <button className="rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-5 py-2 text-xs font-semibold transition-colors">Save Plan</button>
+
+            <div className="modal-foot">
+              <button type="button" className="abtn abtn-ghost" onClick={() => setForm(null)}>Cancel</button>
+              <button disabled={saving} className="abtn abtn-primary">
+                <Check size={14} />
+                {saving ? "Saving..." : "Save Plan"}
+              </button>
             </div>
           </form>
+        </div>
+      )}
+      {confirm && (
+        <div className="modal-overlay" onClick={() => setConfirm(null)}>
+          <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <div style={{ display: "flex", gap: 11 }}>
+                <span className={`stat-icon ${confirm.type === "delete" ? "is-red" : "is-brand"}`}>
+                  <TriangleAlert size={17} />
+                </span>
+                <div>
+                  <h2>
+                    {confirm.type === "delete"
+                      ? "Delete plan?"
+                      : confirm.plan.active
+                        ? "Deactivate plan?"
+                        : "Activate plan?"}
+                  </h2>
+                  <p>
+                    {confirm.type === "delete"
+                      ? `"${confirm.plan.name}" will be permanently removed. Existing leads keep their plan name. This cannot be undone.`
+                      : confirm.plan.active
+                        ? `"${confirm.plan.name}" will be hidden from the public storefront. Existing leads are not affected.`
+                        : `"${confirm.plan.name}" will be published on the public storefront.`}
+                  </p>
+                </div>
+              </div>
+              <button className="icon-btn" onClick={() => setConfirm(null)} aria-label="Close">
+                <X size={16} />
+              </button>
+            </div>
+            <div className="modal-foot">
+              <button className="abtn abtn-ghost" onClick={() => setConfirm(null)}>Cancel</button>
+              <button
+                className={`abtn ${confirm.type === "delete" ? "abtn-danger" : "abtn-primary"}`}
+                onClick={confirmAction}
+              >
+                {confirm.type === "delete" ? <Trash2 size={14} /> : <Check size={14} />}
+                {confirm.type === "delete"
+                  ? "Delete plan"
+                  : confirm.plan.active
+                    ? "Deactivate"
+                    : "Activate"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

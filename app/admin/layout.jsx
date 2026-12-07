@@ -3,13 +3,32 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import {
+  LayoutDashboard,
+  Users,
+  CreditCard,
+  LogOut,
+  Menu,
+  ExternalLink,
+} from "lucide-react";
 import { getAdmin, getToken, clearSession, api } from "./_lib/api";
+import "./admin.css";
 
 const NAV = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/leads", label: "Leads" },
-  { href: "/admin/plans", label: "Plans" },
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/leads", label: "Leads", icon: Users },
+  { href: "/admin/plans", label: "Plans", icon: CreditCard },
 ];
+
+function initials(a) {
+  const name = a?.name || a?.email || "Admin";
+  return name
+    .split(/[\s@.]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((s) => s[0].toUpperCase())
+    .join("");
+}
 
 export default function AdminLayout({ children }) {
   const path = usePathname() || "";
@@ -32,10 +51,12 @@ export default function AdminLayout({ children }) {
     }
   }, [path, isLogin, router]);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [path]);
+
   if (isLogin)
-    return (
-      <div className="min-h-screen bg-gray-50 text-gray-900">{children}</div>
-    );
+    return <div className="adm">{children}</div>;
   if (!admin) return null;
 
   const logout = () => {
@@ -43,72 +64,79 @@ export default function AdminLayout({ children }) {
     router.replace("/admin/login");
   };
   const active = (h) => (h === "/admin" ? path === h : path.startsWith(h));
+  const who = admin.name || admin.email || "Admin";
 
   return (
-    <div className="min-h-screen bg-[#faf8f8] text-[#1c1416] md:flex">
-      <aside
-        className={`${open ? "block" : "hidden"} md:flex w-full md:w-60 shrink-0 border-r border-[#eae3e0] bg-white md:sticky md:top-0 h-screen flex-col justify-between z-20`}
-      >
-        <div>
-          <div className="px-5 py-4 border-b border-[#eae3e0] flex items-center">
-            <span className="brand text-base font-extrabold tracking-tight text-[#1c1416]">
-              Darsha<sup className="text-[#99000e]">AI</sup>
-            </span>
-          </div>
+    <div className="adm">
+      <div className="adm-shell">
+        {open && <div className="adm-scrim" onClick={() => setOpen(false)} />}
 
-          <div className="p-4">
-            <nav className="space-y-1">
+        <aside className={`adm-side${open ? " is-open" : ""}`}>
+          <div>
+            <div className="adm-brand">
+              <img className="adm-brand-img" src="/darsha-logo.png" alt="DarshaAI" width="112" height="26" />
+              <span className="adm-brand-sub">Admin Console</span>
+            </div>
+
+            <nav className="adm-nav">
+              <span className="adm-navsect">Workspace</span>
               {NAV.map((n) => {
-                const isAct = active(n.href);
+                const Icon = n.icon;
                 return (
                   <Link
                     key={n.href}
                     href={n.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center rounded-md px-3.5 py-2 text-xs font-semibold transition-all ${
-                      isAct
-                        ? "bg-[#faf0f1] text-[#99000e] border-l-4 border-[#99000e]"
-                        : "text-[#6f6264] hover:bg-[#faf8f8] hover:text-[#1c1416]"
-                    }`}
+                    className={`adm-navlink${active(n.href) ? " is-active" : ""}`}
                   >
-                    {n.label}
+                    <Icon size={16} />
+                    <span>{n.label}</span>
                   </Link>
                 );
               })}
             </nav>
           </div>
-        </div>
 
-        <div className="p-4 border-t border-[#eae3e0]">
-          <button
-            onClick={logout}
-            className="w-full flex items-center justify-center gap-2 rounded-md border border-[#eae3e0] px-3 py-2 text-xs font-semibold text-[#6f6264] hover:bg-[#faf0f1] hover:text-[#99000e] transition-colors"
-          >
-            Logout
-          </button>
-        </div>
-      </aside>
-
-      <div className="flex-1 min-w-0 flex flex-col">
-        <header className="flex items-center justify-between h-14 px-6 bg-white border-b border-[#eae3e0] shrink-0">
-          <div className="flex items-center gap-3">
-            <button
-              className="md:hidden text-xs border border-[#eae3e0] rounded px-2.5 py-1 text-[#6f6264]"
-              onClick={() => setOpen(!open)}
-            >
-              Menu
-            </button>
-            <div className="text-sm font-semibold text-[#1c1416]">
-              Admin Panel
+          <div className="adm-sidefoot">
+            <div className="adm-userbox">
+              <span className="avatar">{initials(admin)}</span>
+              <div className="adm-userbox-txt">
+                <div className="adm-userbox-name">{who}</div>
+                <div className="adm-userbox-mail">{admin.email || "Signed in"}</div>
+              </div>
+              <button className="icon-abtn is-danger" onClick={logout} title="Sign out" aria-label="Sign out">
+                <LogOut size={15} />
+              </button>
             </div>
           </div>
+        </aside>
 
-          <div className="flex items-center gap-3 text-xs">
-            <span className="text-[#6f6264] font-medium">{admin.name || admin.email}</span>
-          </div>
-        </header>
+        <div className="adm-main">
+          <header className="adm-topbar">
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <button
+                className="icon-abtn adm-menu-abtn"
+                onClick={() => setOpen(true)}
+                aria-label="Open menu"
+              >
+                <Menu size={17} />
+              </button>
+              <div>
+                <div className="adm-topbar-crumb">Admin Console</div>
+              </div>
+            </div>
 
-        <main className="p-6 md:p-8 flex-1 overflow-auto">{children}</main>
+            <div className="adm-topbar-right">
+              <Link href="/" target="_blank" className="abtn abtn-ghost" style={{ height: 32 }}>
+                <ExternalLink size={13} />
+                <span>View site</span>
+              </Link>
+              <span className="avatar" title={who}>{initials(admin)}</span>
+            </div>
+          </header>
+
+          <main className="adm-content">{children}</main>
+        </div>
       </div>
     </div>
   );

@@ -2,7 +2,16 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api, STATUSES } from "../_lib/api";
-import { Plus, Eye, Trash2, X } from "lucide-react";
+import {
+  Eye,
+  X,
+  Search,
+  ChevronLeft,
+  ChevronRight,
+  Inbox,
+  Check,
+  AlertCircle,
+} from "lucide-react";
 
 export default function LeadsPage() {
   const [leads, setLeads] = useState([]);
@@ -82,170 +91,213 @@ export default function LeadsPage() {
     }
   }
 
-  const input = "rounded-lg border border-[#f0ece9] px-3.5 py-2 text-xs bg-white text-[#1c1416] focus:outline-none focus:border-[#b30e1e]";
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value, page: 1 });
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="adm-page">
+      <div className="adm-head">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-[#1c1416]">Leads</h1>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5]">
-              {meta.total} Total
-            </span>
+          <div className="adm-title-row">
+            <h1>Leads</h1>
+            <span className="badge" data-s="new">{meta.total} total</span>
           </div>
-          <p className="text-xs text-[#6f6264] mt-1">
-            Inquiries and contact details received from website visitors.
-          </p>
+          <p>Inquiries and contact details received from website visitors.</p>
         </div>
-
-        <button
-          onClick={() => { setError(""); setNewLeadOpen(true); }}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-4 py-2.5 text-xs font-semibold shadow-sm transition-colors cursor-pointer"
-        >
-          <Plus size={14} /> Add Lead
-        </button>
       </div>
 
-      <div className="flex flex-wrap gap-2.5 bg-white p-3.5 rounded-xl border border-[#eae3e0] shadow-sm">
-        <input placeholder="Search name, email, phone, location..." className={`${input} w-72`} value={f.q} onChange={set("q")} />
-        <select className={input} value={f.status} onChange={set("status")}>
+      <div className="toolbar">
+        <div className="searchbox">
+          <Search size={14} />
+          <input
+            placeholder="Search name, email, phone, location..."
+            className="input"
+            value={f.q}
+            onChange={set("q")}
+          />
+        </div>
+        <select className="input" value={f.status} onChange={set("status")}>
           <option value="">All statuses</option>
           {STATUSES.map((s) => <option key={s}>{s}</option>)}
         </select>
-        <select className={input} value={f.plan} onChange={set("plan")}>
+        <select className="input" value={f.plan} onChange={set("plan")}>
           <option value="">All plans</option>
           {plans.map((p) => <option key={p.id} value={p.slug}>{p.name}</option>)}
         </select>
       </div>
 
-      {error && !newLeadOpen && <p className="text-xs text-[#99000e] bg-[#fdf2f2] p-3 rounded-lg border border-[#fbd5d5]">{error}</p>}
+      {error && !newLeadOpen && (
+        <div className="alert"><AlertCircle size={14} />{error}</div>
+      )}
 
-      <div className="overflow-x-auto rounded-xl border border-[#eae3e0] bg-white shadow-sm">
-        <table className="w-full text-xs text-left">
-          <thead className="bg-[#faf8f8] text-[#6f6264] border-b border-[#eae3e0] uppercase tracking-wider text-[10px] font-semibold">
-            <tr>{["Name", "Contact", "Location", "Plan", "AI Modules", "Status", "Date", ""].map((h) => <th key={h} className="px-5 py-3.5">{h}</th>)}</tr>
-          </thead>
-          <tbody className="divide-y divide-[#eae3e0]">
-            {leads.length === 0 && <tr><td colSpan={8} className="px-5 py-8 text-center text-[#6f6264]">No leads found.</td></tr>}
-            {leads.map((l) => (
-              <tr key={l.id} className="hover:bg-[#faf8f8] transition-colors">
-                <td className="px-5 py-3.5 font-semibold text-[#1c1416]">{l.firstName}</td>
-                <td className="px-5 py-3.5 text-[#594d50]">{l.email}<br /><span className="text-[#6f6264] text-[11px]">{l.phone}</span></td>
-                <td className="px-5 py-3.5 text-[#594d50]">{l.location}</td>
-                <td className="px-5 py-3.5">
-                  <span className="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-[#faf8f8] border border-[#eae3e0] text-[#1c1416]">
-                    {l.plan?.name || "General"}
-                  </span>
-                </td>
-                <td className="px-5 py-3.5">
-                  {l.aiModules && l.aiModules.length > 0 ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5]" title={l.aiModules.join(", ")}>
-                      {l.aiModules.length} selected
-                    </span>
-                  ) : (
-                    <span className="text-[11px] text-[#8c787b]">None</span>
-                  )}
-                </td>
-                <td className="px-5 py-3.5">
-                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                    l.status === "new" ? "bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5]" :
-                    l.status === "qualified" ? "bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0]" :
-                    "bg-[#faf8f8] text-[#6f6264] border border-[#eae3e0]"
-                  }`}>
-                    {l.status}
-                  </span>
-                </td>
-                <td className="px-5 py-3.5 text-[#6f6264]">{new Date(l.createdAt).toLocaleString()}</td>
-                <td className="px-5 py-3.5 text-right">
-                  <button className="inline-flex items-center gap-1 text-[#99000e] hover:underline font-semibold" title={`${l.firstName} · ${l.email} · ${l.phone} · ${l.location} · ${l.status} · ${new Date(l.createdAt).toLocaleString()}`} onClick={() => setSel({ ...l })}><Eye size={13} /> View</button>
-                </td>
+      <div className="acard">
+        <div className="table-wrap">
+          <table className="adm-table">
+            <thead>
+              <tr>
+                {["Name", "Contact", "Location", "Plan", "AI Modules", "Status", "Date", ""].map((h) => (
+                  <th key={h} className={h === "" ? "cell-right" : undefined}>{h}</th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {leads.length === 0 && (
+                <tr>
+                  <td colSpan={8}>
+                    <div className="adm-empty">
+                      <Inbox size={26} />
+                      <span>No leads found.</span>
+                    </div>
+                  </td>
+                </tr>
+              )}
+              {leads.map((l) => (
+                <tr key={l.id}>
+                  <td className="cell-strong">{l.firstName}</td>
+                  <td>
+                    {l.email}
+                    <span className="cell-sub">{l.phone}</span>
+                  </td>
+                  <td className="cell-muted">{l.location || "-"}</td>
+                  <td><span className="badge badge-soft">{l.plan?.name || "General"}</span></td>
+                  <td>
+                    {l.aiModules && l.aiModules.length > 0 ? (
+                      <span className="badge" data-s="new" title={l.aiModules.join(", ")}>
+                        {l.aiModules.length} selected
+                      </span>
+                    ) : (
+                      <span style={{ fontSize: 11, color: "var(--adm-faint)" }}>None</span>
+                    )}
+                  </td>
+                  <td>
+                    <span className="badge" data-s={l.status || "closed"}>
+                      <span className="dot" />
+                      {l.status}
+                    </span>
+                  </td>
+                  <td className="cell-muted" style={{ whiteSpace: "nowrap" }}>
+                    {new Date(l.createdAt).toLocaleString()}
+                  </td>
+                  <td className="cell-right">
+                    <button
+                      className="icon-abtn is-brand"
+                      title="View lead"
+                      aria-label={`View ${l.firstName}`}
+                      onClick={() => setSel({ ...l })}
+                    >
+                      <Eye size={15} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-[#6f6264]">
+      <div className="adm-pager">
         <span>Page {meta.page} of {meta.pages}</span>
-        <div className="flex gap-2">
-          <button disabled={meta.page <= 1} onClick={() => setF({ ...f, page: f.page - 1 })} className="border border-[#eae3e0] bg-white rounded-lg px-3 py-1.5 disabled:opacity-40 hover:bg-[#faf8f8]">Prev</button>
-          <button disabled={meta.page >= meta.pages} onClick={() => setF({ ...f, page: f.page + 1 })} className="border border-[#eae3e0] bg-white rounded-lg px-3 py-1.5 disabled:opacity-40 hover:bg-[#faf8f8]">Next</button>
+        <div className="pager-abtns">
+          <button
+            className="icon-abtn"
+            disabled={meta.page <= 1}
+            title="Previous page"
+            aria-label="Previous page"
+            onClick={() => setF({ ...f, page: f.page - 1 })}
+            style={meta.page <= 1 ? { opacity: 0.4, cursor: "not-allowed" } : undefined}
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            className="icon-abtn"
+            disabled={meta.page >= meta.pages}
+            title="Next page"
+            aria-label="Next page"
+            onClick={() => setF({ ...f, page: f.page + 1 })}
+            style={meta.page >= meta.pages ? { opacity: 0.4, cursor: "not-allowed" } : undefined}
+          >
+            <ChevronRight size={16} />
+          </button>
         </div>
       </div>
 
       {newLeadOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={() => setNewLeadOpen(false)}>
-          <form onSubmit={handleAddLead} onClick={(e) => e.stopPropagation()} className="w-full max-w-lg rounded-2xl bg-white p-6 space-y-4 shadow-xl border border-[#eae3e0] max-h-[90vh] overflow-auto">
-            <div className="flex items-center justify-between border-b border-[#eae3e0] pb-3">
+        <div className="modal-overlay" onClick={() => setNewLeadOpen(false)}>
+          <form onSubmit={handleAddLead} onClick={(e) => e.stopPropagation()} className="modal">
+            <div className="modal-head">
               <div>
-                <h2 className="text-base font-bold text-[#1c1416]">Add New Lead</h2>
-                <p className="text-xs text-[#6f6264]">Record a manual client or inquiry</p>
+                <h2>Add New Lead</h2>
+                <p>Record a manual client or inquiry</p>
               </div>
-              <button type="button" onClick={() => setNewLeadOpen(false)} className="text-[#6f6264] hover:text-[#1c1416] text-lg font-bold">×</button>
+              <button type="button" className="icon-abtn" onClick={() => setNewLeadOpen(false)} aria-label="Close">
+                <X size={16} />
+              </button>
             </div>
-            {error && <p className="text-xs text-[#99000e] bg-[#fdf2f2] p-2.5 rounded-lg border border-[#fbd5d5]">{error}</p>}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">First Name *</label>
-                <input required className={`${input} w-full`} value={newLead.firstName} onChange={(e) => setNewLead({ ...newLead, firstName: e.target.value })} placeholder="Contact Name" />
+
+            <div className="modal-body">
+              {error && <div className="alert"><AlertCircle size={14} />{error}</div>}
+              <div className="modal-grid">
+                <div className="field">
+                  <label className="label">First Name *</label>
+                  <input required className="input" value={newLead.firstName} onChange={(e) => setNewLead({ ...newLead, firstName: e.target.value })} placeholder="Contact name" />
+                </div>
+                <div className="field">
+                  <label className="label">Email *</label>
+                  <input type="email" required className="input" value={newLead.email} onChange={(e) => setNewLead({ ...newLead, email: e.target.value })} placeholder="name@company.com" />
+                </div>
+                <div className="field">
+                  <label className="label">Phone *</label>
+                  <input required className="input" value={newLead.phone} onChange={(e) => setNewLead({ ...newLead, phone: e.target.value })} placeholder="+91 9876543210" />
+                </div>
+                <div className="field">
+                  <label className="label">Business Type</label>
+                  <select className="input" value={newLead.businessType} onChange={(e) => setNewLead({ ...newLead, businessType: e.target.value })}>
+                    <option value="Retail">Retail</option>
+                    <option value="Supermarket">Supermarket</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="Restaurant or café">Restaurant or café</option>
+                    <option value="Warehouse">Warehouse</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label className="label">Location *</label>
+                  <input required className="input" value={newLead.location} onChange={(e) => setNewLead({ ...newLead, location: e.target.value })} placeholder="City, location" />
+                </div>
+                <div className="field">
+                  <label className="label">Interested Plan</label>
+                  <select className="input" value={newLead.plan} onChange={(e) => setNewLead({ ...newLead, plan: e.target.value })}>
+                    <option value="">None / Custom</option>
+                    {plans.map((p) => <option key={p.id} value={p.slug}>{p.name}</option>)}
+                  </select>
+                </div>
+                <div className="field">
+                  <label className="label">Lead Source</label>
+                  <select className="input" value={newLead.source} onChange={(e) => setNewLead({ ...newLead, source: e.target.value })}>
+                    <option value="Direct (Contact Form)">Direct (Contact Form)</option>
+                    <option value="Business Team">Business Team</option>
+                    <option value="Marketing Team">Marketing Team</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="Other">Other (specify)</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Email *</label>
-                <input type="email" required className={`${input} w-full`} value={newLead.email} onChange={(e) => setNewLead({ ...newLead, email: e.target.value })} placeholder="name@company.com" />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Phone *</label>
-                <input required className={`${input} w-full`} value={newLead.phone} onChange={(e) => setNewLead({ ...newLead, phone: e.target.value })} placeholder="+91 9876543210" />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Business Type</label>
-                <select className={`${input} w-full`} value={newLead.businessType} onChange={(e) => setNewLead({ ...newLead, businessType: e.target.value })}>
-                  <option value="Retail">Retail</option>
-                  <option value="Supermarket">Supermarket</option>
-                  <option value="Pharmacy">Pharmacy</option>
-                  <option value="Restaurant or café">Restaurant or café</option>
-                  <option value="Warehouse">Warehouse</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Location *</label>
-                <input required className={`${input} w-full`} value={newLead.location} onChange={(e) => setNewLead({ ...newLead, location: e.target.value })} placeholder="City, Location" />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Interested Plan</label>
-                <select className={`${input} w-full`} value={newLead.plan} onChange={(e) => setNewLead({ ...newLead, plan: e.target.value })}>
-                  <option value="">None / Custom</option>
-                  {plans.map((p) => <option key={p.id} value={p.slug}>{p.name}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Lead Source</label>
-                <select className={`${input} w-full`} value={newLead.source} onChange={(e) => setNewLead({ ...newLead, source: e.target.value })}>
-                  <option value="Direct (Contact Form)">Direct (Contact Form)</option>
-                  <option value="Business Team">Business Team</option>
-                  <option value="Marketing Team">Marketing Team</option>
-                  <option value="Referral">Referral</option>
-                  <option value="Social Media">Social Media</option>
-                  <option value="Other">Other (specify)</option>
-                </select>
+              {newLead.source === "Other" && (
+                <div className="field">
+                  <label className="label">Specify Source</label>
+                  <input className="input" value={newLead.sourceOther} onChange={(e) => setNewLead({ ...newLead, sourceOther: e.target.value })} placeholder="Enter source" />
+                </div>
+              )}
+              <div className="field">
+                <label className="label">Notes / Requirement</label>
+                <textarea rows={3} className="input" value={newLead.message} onChange={(e) => setNewLead({ ...newLead, message: e.target.value })} placeholder="Details..." />
               </div>
             </div>
-            {newLead.source === "Other" && (
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Specify Source</label>
-                <input className={`${input} w-full`} value={newLead.sourceOther} onChange={(e) => setNewLead({ ...newLead, sourceOther: e.target.value })} placeholder="Enter source" />
-              </div>
-            )}
-            <div>
-              <label className="block text-xs font-semibold text-[#594d50] mb-1">Notes / Requirement</label>
-              <textarea rows={3} className={`${input} w-full`} value={newLead.message} onChange={(e) => setNewLead({ ...newLead, message: e.target.value })} placeholder="Details..." />
-            </div>
-            <div className="flex justify-end gap-2.5 pt-2 border-t border-[#eae3e0]">
-              <button type="button" className="border border-[#eae3e0] rounded-lg px-4 py-2 text-xs font-semibold text-[#594d50] hover:bg-[#faf8f8]" onClick={() => setNewLeadOpen(false)}>Cancel</button>
-              <button disabled={adding} className="rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-5 py-2 text-xs font-semibold disabled:opacity-50 transition-colors">
+
+            <div className="modal-foot">
+              <button type="button" className="abtn abtn-ghost" onClick={() => setNewLeadOpen(false)}>Cancel</button>
+              <button disabled={adding} className="abtn abtn-primary">
+                <Check size={14} />
                 {adding ? "Adding..." : "Create Lead"}
               </button>
             </div>
@@ -254,62 +306,84 @@ export default function LeadsPage() {
       )}
 
       {sel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4" onClick={() => setSel(null)}>
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 space-y-4 max-h-[90vh] overflow-auto border border-[#eae3e0] shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between border-b border-[#eae3e0] pb-3">
-              <h2 className="text-base font-bold text-[#1c1416]">{sel.firstName}</h2>
-              <button onClick={() => setSel(null)} className="text-[#6f6264] hover:text-[#1c1416] text-lg font-bold">×</button>
-            </div>
-            <dl className="grid grid-cols-3 gap-y-2 text-xs">
-              {[["Email", sel.email], ["Phone", sel.phone], ["Business", sel.businessType], ["Location", sel.location],
-                ["Plan", sel.plan?.name ? `${sel.plan.name} (${sel.plan.priceLabel || ""})` : "-"],
-                ["AI Modules", sel.aiModules && sel.aiModules.length > 0 ? sel.aiModules.join(", ") : "None selected"],
-                ["Message", sel.message]].map(([k, v]) => (
-                <div key={k} className="contents"><dt className="text-[#6f6264] font-medium">{k}</dt><dd className="col-span-2 text-[#1c1416] font-semibold">{v || "-"}</dd></div>
-              ))}
-            </dl>
-            {sel.aiModules && sel.aiModules.length > 0 && (
-              <div className="pt-2">
-                <span className="block text-xs font-semibold text-[#594d50] mb-1.5">Selected AI Modules ({sel.aiModules.length}):</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {sel.aiModules.map((m) => (
-                    <span key={m} className="px-2 py-0.5 rounded text-[11px] font-medium bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5]">
-                      {m}
-                    </span>
-                  ))}
+        <div className="modal-overlay" onClick={() => setSel(null)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <span className="avatar avatar-lg">{(sel.firstName || "U")[0].toUpperCase()}</span>
+                <div>
+                  <h2>{sel.firstName}</h2>
+                  <p>{sel.email}</p>
                 </div>
               </div>
-            )}
-            <div>
-              <label className="block text-xs font-semibold text-[#594d50] mb-1">Status</label>
-              <select className={`${input} w-full`} value={sel.status} onChange={(e) => setSel({ ...sel, status: e.target.value })}>
-                {STATUSES.map((s) => <option key={s}>{s}</option>)}
-              </select>
+              <button className="icon-abtn" onClick={() => setSel(null)} aria-label="Close">
+                <X size={16} />
+              </button>
             </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#594d50] mb-1">Lead Source</label>
-              <select className={`${input} w-full`} value={sel.source || ""} onChange={(e) => setSel({ ...sel, source: e.target.value })}>
-                <option value="Direct (Contact Form)">Direct (Contact Form)</option>
-                <option value="Business Team">Business Team</option>
-                <option value="Marketing Team">Marketing Team</option>
-                <option value="Referral">Referral</option>
-                <option value="Social Media">Social Media</option>
-                <option value="Other">Other (specify)</option>
-              </select>
-            </div>
-            {sel.source === "Other" && (
-              <div>
-                <label className="block text-xs font-semibold text-[#594d50] mb-1">Specify Source</label>
-                <input className={`${input} w-full`} value={sel.sourceOther || ""} onChange={(e) => setSel({ ...sel, sourceOther: e.target.value })} placeholder="Enter source" />
+
+            <div className="modal-body">
+              <dl style={{ display: "grid", gridTemplateColumns: "96px 1fr", gap: "9px 14px", margin: 0, fontSize: 11.5 }}>
+                {[["Phone", sel.phone], ["Business", sel.businessType], ["Location", sel.location],
+                  ["Plan", sel.plan?.name ? `${sel.plan.name} (${sel.plan.priceLabel || ""})` : "-"],
+                  ["AI Modules", sel.aiModules && sel.aiModules.length > 0 ? sel.aiModules.join(", ") : "None selected"],
+                  ["Message", sel.message]].map(([k, v]) => (
+                  <div key={k} style={{ display: "contents" }}>
+                    <dt style={{ color: "var(--adm-muted)", fontWeight: 500 }}>{k}</dt>
+                    <dd style={{ margin: 0, fontWeight: 600, wordBreak: "break-word" }}>{v || "-"}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              {sel.aiModules && sel.aiModules.length > 0 && (
+                <div>
+                  <span className="label" style={{ display: "block", marginBottom: 6 }}>Selected AI Modules ({sel.aiModules.length})</span>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+                    {sel.aiModules.map((m) => (
+                      <span key={m} className="badge" data-s="new">{m}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="modal-grid">
+                <div className="field">
+                  <label className="label">Status</label>
+                  <select className="input" value={sel.status} onChange={(e) => setSel({ ...sel, status: e.target.value })}>
+                    {STATUSES.map((s) => <option key={s}>{s}</option>)}
+                  </select>
+                </div>
+                <div className="field">
+                  <label className="label">Lead Source</label>
+                  <select className="input" value={sel.source || ""} onChange={(e) => setSel({ ...sel, source: e.target.value })}>
+                    <option value="Direct (Contact Form)">Direct (Contact Form)</option>
+                    <option value="Business Team">Business Team</option>
+                    <option value="Marketing Team">Marketing Team</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="Other">Other (specify)</option>
+                  </select>
+                </div>
               </div>
-            )}
-            <div>
-              <label className="block text-xs font-semibold text-[#594d50] mb-1">Internal Notes</label>
-              <textarea rows={4} maxLength={2000} className={`${input} w-full`} value={sel.notes || ""} onChange={(e) => setSel({ ...sel, notes: e.target.value })} />
+
+              {sel.source === "Other" && (
+                <div className="field">
+                  <label className="label">Specify Source</label>
+                  <input className="input" value={sel.sourceOther || ""} onChange={(e) => setSel({ ...sel, sourceOther: e.target.value })} placeholder="Enter source" />
+                </div>
+              )}
+
+              <div className="field">
+                <label className="label">Internal Notes</label>
+                <textarea rows={4} maxLength={2000} className="input" value={sel.notes || ""} onChange={(e) => setSel({ ...sel, notes: e.target.value })} />
+              </div>
             </div>
-            <div className="flex justify-end gap-2.5 pt-2 border-t border-[#eae3e0]">
-              <button className="border border-[#eae3e0] rounded-lg px-4 py-2 text-xs font-semibold text-[#594d50] hover:bg-[#faf8f8]" onClick={() => setSel(null)}>Cancel</button>
-              <button disabled={saving} className="rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-5 py-2 text-xs font-semibold disabled:opacity-50 transition-colors" onClick={save}>{saving ? "Saving..." : "Save Changes"}</button>
+
+            <div className="modal-foot">
+              <button className="abtn abtn-ghost" onClick={() => setSel(null)}>Cancel</button>
+              <button disabled={saving} className="abtn abtn-primary" onClick={save}>
+                <Check size={14} />
+                {saving ? "Saving..." : "Save Changes"}
+              </button>
             </div>
           </div>
         </div>

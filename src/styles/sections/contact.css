@@ -105,6 +105,10 @@
   font-weight: 600;
   font-size: 0.88rem;
 }
+.cform .req {
+  color: var(--blue);
+  margin-left: 2px;
+}
 .fg2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

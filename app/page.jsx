@@ -739,8 +739,8 @@ const CAP_SMART = [
   },
   {
     ico: "i5",
-    title: "No facial recognition",
-    text: "Detection reads movement and behaviour, not faces.",
+    title: "Momentary recognition",
+    text: "Detection reads movement and behaviour",
   },
   {
     ico: "i13",
@@ -1017,19 +1017,26 @@ export default function Page() {
   async function handleLeadSubmit(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const firstName = String(data.get("firstName") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const location = String(data.get("location") || "").trim();
     const digits = phoneDigits.replace(/\D/g, "");
 
-    if (!digits) {
-      setLeadStatus({ state: "error", msg: "Please enter your phone number." });
-      return;
-    }
-    if (digits.length !== phoneLen) {
-      setLeadStatus({
-        state: "error",
-        msg: `Enter a ${phoneLen}-digit phone number.`,
-      });
-      return;
-    }
+    const fail = (id, msg) => {
+      setLeadStatus({ state: "error", msg });
+      document.getElementById(id)?.focus();
+    };
+
+    if (!firstName) return fail("first-name", "Please enter your first name.");
+    if (!email) return fail("email", "Please enter your work email.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+      return fail("email", "Enter a valid email address, e.g. name@company.com.");
+    if (!digits) return fail("phone", "Please enter your phone number.");
+    if (digits.length !== phoneLen)
+      return fail("phone", `Enter a ${phoneLen}-digit phone number.`);
+    if (!location) return fail("location", "Please enter your store location.");
+    if (data.get("consent") !== "on")
+      return fail("consent", "Please confirm we can contact you about DarshaAI.");
 
     setLeadStatus({ state: "pending", msg: "Sending…" });
     try {
@@ -1142,6 +1149,13 @@ export default function Page() {
     );
     return () => clearTimeout(t);
   }, [capActive, capPaused, capSeen, hiwStatic]);
+  const STATUS_STYLE = {
+    new: "bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5]",
+    contacted: "bg-[#eff6ff] text-[#2563eb] border border-[#bfdbfe]",
+    qualified: "bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0]",
+    closed: "bg-[#faf8f8] text-[#6f6264] border border-[#eae3e0]",
+    spam: "bg-[#fffbeb] text-[#b45309] border border-[#fde68a]",
+  };
   return (
     <>
       <Boot />
@@ -1223,9 +1237,7 @@ export default function Page() {
         <div className="w">
           <div className="navbar">
             <a className="logo" href="#top" aria-label="DarshaAI home">
-              <span className="logo-text">
-                Darsha<sup>AI</sup>
-              </span>
+              <img src="/darsha-logo.png" alt="DarshaAI" width="146" height="34" />
             </a>
             <nav className="navlinks" id="nl" aria-label="Main">
               <span className="nbg" id="nbg"></span>
@@ -1301,7 +1313,10 @@ export default function Page() {
               <span className="hero-kicker">
                 <b>AI-POWERED VIDEO INTELLIGENCE</b>
                 <span>
-                  BY <span className="brand">Darsha<sup>AI</sup></span>
+                  BY{" "}
+                  <span className="brand">
+                    Darsha<sup>AI</sup>
+                  </span>
                 </span>
               </span>
               <h1>
@@ -1562,7 +1577,10 @@ export default function Page() {
             <div className="split">
               <div className="rv">
                 <span className="pill">
-                  About <span className="brand">Darsha<sup>AI</sup></span>
+                  About{" "}
+                  <span className="brand">
+                    Darsha<sup>AI</sup>
+                  </span>
                 </span>
                 <h2 className="big">
                   Profit rarely disappears in one big moment.{" "}
@@ -1924,8 +1942,10 @@ export default function Page() {
 
                 <div className="ind-hud bottom">
                   <span>
-                    <span className="brand">Darsha<sup>AI</sup></span> · LIVE
-                    ANALYSIS
+                    <span className="brand">
+                      Darsha<sup>AI</sup>
+                    </span>{" "}
+                    · LIVE ANALYSIS
                   </span>
                   <span>
                     {(indCur.boxes || []).length} PERSONS TRACKED · 1 FLAGGED
@@ -1934,8 +1954,10 @@ export default function Page() {
 
                 <div className="ind-hud bottom">
                   <span>
-                    <span className="brand">Darsha<sup>AI</sup></span> · LIVE
-                    ANALYSIS
+                    <span className="brand">
+                      Darsha<sup>AI</sup>
+                    </span>{" "}
+                    · LIVE ANALYSIS
                   </span>
                   <span>ZONES ARMED</span>
                 </div>
@@ -2343,13 +2365,6 @@ export default function Page() {
               </div>
               <div className="faq-col">
                 <details>
-                  <summary>Does it use facial recognition?</summary>
-                  <p>
-                    No. Detection is based on movement and behaviour, so it
-                    works without face recognition.
-                  </p>
-                </details>
-                <details>
                   <summary>Can I manage all stores from one place?</summary>
                   <p>
                     Yes. One dashboard with role-based access across branches.
@@ -2461,7 +2476,7 @@ export default function Page() {
                 <i></i>
               </div>
             </div>
-            <form className="cform rv" onSubmit={handleLeadSubmit}>
+            <form className="cform rv" onSubmit={handleLeadSubmit} noValidate>
               <input
                 type="hidden"
                 name="plan"
@@ -2500,7 +2515,7 @@ export default function Page() {
               </div>
               <div className="fg2">
                 <label>
-                  First name
+                  <span>First name <span className="req" aria-hidden="true">*</span></span>
                   <input
                     id="first-name"
                     name="firstName"
@@ -2512,7 +2527,7 @@ export default function Page() {
                   />
                 </label>
                 <label>
-                  Work email
+                  <span>Work email <span className="req" aria-hidden="true">*</span></span>
                   <input
                     id="email"
                     name="email"
@@ -2525,7 +2540,7 @@ export default function Page() {
                   />
                 </label>
                 <label>
-                  Phone
+                  <span>Phone <span className="req" aria-hidden="true">*</span></span>
                   <div className="phone-row">
                     <select
                       id="phone-country"
@@ -2573,7 +2588,7 @@ export default function Page() {
                 </label>
               </div>
               <label>
-                Location
+                <span>Location <span className="req" aria-hidden="true">*</span></span>
                 <input
                   id="location"
                   name="location"
@@ -2596,7 +2611,7 @@ export default function Page() {
               </label>
               <label className="ck">
                 <input id="consent" name="consent" type="checkbox" required />
-                <span>I give permission to contact me about DarshaAI.</span>
+                <span>I give permission to contact me about DarshaAI. <span className="req" aria-hidden="true">*</span></span>
               </label>
               <div className="hp-field" aria-hidden="true">
                 <label>
@@ -2636,9 +2651,9 @@ export default function Page() {
         <div className="w">
           <div className="fc4">
             <div>
-              <span className="logo-text">
-                Darsha<sup>AI</sup>
-              </span>
+              <a href="#top" aria-label="DarshaAI home">
+                <img className="flogo" src="/darsha-logo.png" alt="DarshaAI" width="150" height="35" />
+              </a>
               <p>Intelligent Security. Proactive Protection.</p>
             </div>
             <div>
@@ -2664,10 +2679,13 @@ export default function Page() {
           </div>
           <div className="fbot">
             <span>
-              © 2026 <span className="brand">Darsha<sup>AI</sup></span>. All
-              rights reserved.
+              © 2026{" "}
+              <span className="brand">
+                Darsha<sup>AI</sup>
+              </span>
+              . All rights reserved.
             </span>
-            <span>Works on existing CCTV · No facial recognition</span>
+            <span>Works on existing CCTV</span>
           </div>
         </div>
       </footer>

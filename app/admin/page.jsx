@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  Users,
+  UserPlus,
+  UserCheck,
+  CreditCard,
+  ArrowRight,
+  Inbox,
+} from "lucide-react";
 import { api, STATUSES } from "./_lib/api";
 
 export default function Dashboard() {
@@ -18,110 +26,169 @@ export default function Dashboard() {
           api("/leads", { params: { limit: 1 } }),
           api("/leads", { params: { limit: 5 } }),
           api("/plans/all"),
-          ...STATUSES.map((s) => api("/leads", { params: { limit: 1, status: s } })),
+          ...STATUSES.map((s) =>
+            api("/leads", { params: { limit: 1, status: s } }),
+          ),
         ]);
         setTotal(all.meta.total);
         setRecent(recentRes.leads);
         setPlans(pl.plans);
-        setCounts(Object.fromEntries(STATUSES.map((s, i) => [s, byStatus[i].meta.total])));
-      } catch (e) { setError(e.message); }
+        setCounts(
+          Object.fromEntries(
+            STATUSES.map((s, i) => [s, byStatus[i].meta.total]),
+          ),
+        );
+      } catch (e) {
+        setError(e.message);
+      }
     })();
   }, []);
 
-  const Card = ({ title, value, sub, borderLeftColor }) => (
-    <div className="rounded-xl border border-[#eae3e0] bg-white p-5 shadow-xs flex flex-col justify-between" style={{ borderLeft: `4px solid ${borderLeftColor}` }}>
-      <div className="text-[11px] font-bold uppercase tracking-wider text-[#6f6264]">{title}</div>
-      <div className="mt-3">
-        <div className="text-2xl font-bold tracking-tight text-[#1c1416]">
-          {value ?? 0}
-        </div>
-        {sub && <div className="text-xs text-[#6f6264] mt-1">{sub}</div>}
+  const Card = ({ title, value, sub, icon: Icon, tone }) => (
+    <div className="stat">
+      <span className={`stat-icon ${tone}`}>
+        <Icon size={18} />
+      </span>
+      <div>
+        <div className="stat-label">{title}</div>
+        <div className="stat-value">{value ?? 0}</div>
+        {sub && <div className="stat-sub">{sub}</div>}
       </div>
     </div>
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="adm-page">
+      <div className="adm-head">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#1c1416]">Dashboard</h1>
-          <p className="text-xs text-[#6f6264] mt-1">
-            Overview of website leads, inquiries, and active pricing plans.
-          </p>
+          <h1>Dashboard</h1>
+          <p>Overview of website leads, inquiries, and active pricing plans.</p>
         </div>
-        <Link
-          href="/admin/leads"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#99000e] hover:bg-[#7a000b] text-white px-4 py-2 text-xs font-semibold shadow-sm transition-colors"
-        >
-          View Leads ({total})
-        </Link>
+        {/* <div className="adm-head-actions">
+          <Link href="/admin/leads" className="abtn abtn-primary abtn-lg">
+            <Users size={14} />
+            <span>View Leads ({total})</span>
+          </Link>
+        </div> */}
       </div>
 
-      {error && <p className="text-xs text-[#99000e] bg-[#fdf2f2] p-3 rounded-lg border border-[#fbd5d5]">{error}</p>}
+      {error && <div className="alert">{error}</div>}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="adm-stats">
         <Card
           title="Total Leads"
           value={total}
           sub="All time submissions"
-          borderLeftColor="#99000e"
+          icon={Users}
+          tone="is-brand"
         />
         <Card
           title="New Leads"
           value={counts.new || 0}
           sub="Awaiting first contact"
-          borderLeftColor="#c8102e"
+          icon={UserPlus}
+          tone="is-red"
         />
         <Card
           title="Qualified Leads"
           value={counts.qualified || 0}
           sub="Verified opportunities"
-          borderLeftColor="#16a34a"
+          icon={UserCheck}
+          tone="is-green"
         />
         <Card
           title="Active Plans"
           value={`${plans.filter((p) => p.active).length} / ${plans.length}`}
           sub="Public pricing options"
-          borderLeftColor="#2563eb"
+          icon={CreditCard}
+          tone="is-blue"
         />
       </div>
 
-      <div className="rounded-xl border border-[#eae3e0] bg-white shadow-sm overflow-hidden">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#eae3e0]">
+      <div className="acard">
+        <div className="acard-head">
           <div>
-            <h2 className="font-bold text-sm text-[#1c1416]">Recent Leads</h2>
-            <p className="text-xs text-[#6f6264]">Latest inquiries from website visitors</p>
+            <h2>Recent Leads</h2>
+            <p>Latest inquiries from website visitors</p>
           </div>
-          <Link href="/admin/leads" className="text-xs font-semibold text-[#99000e] hover:underline">
-            View all ({total}) →
+          <Link href="/admin/leads" className="link-arrow">
+            View all <ArrowRight size={12} />
           </Link>
         </div>
-        <ul className="divide-y divide-[#eae3e0]">
-          {recent.length === 0 && <li className="px-6 py-8 text-center text-xs text-[#6f6264]">No leads recorded yet.</li>}
-          {recent.map((l) => (
-            <li key={l.id} className="flex items-center justify-between px-6 py-4 text-xs hover:bg-[#faf8f8] transition-colors">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#faf0f1] text-[#99000e] flex items-center justify-center font-bold text-xs">
-                  {(l.firstName || "U")[0].toUpperCase()}
+
+        {recent.length === 0 ? (
+          <div className="adm-empty">
+            <Inbox size={26} />
+            <span>No leads recorded yet.</span>
+          </div>
+        ) : (
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {recent.map((l, i) => (
+              <li
+                key={l.id}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 12,
+                  padding: "13px 20px",
+                  borderTop: i === 0 ? "none" : "1px solid #f2ecea",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 11,
+                    minWidth: 0,
+                  }}
+                >
+                  <span className="avatar">
+                    {(l.firstName || "U")[0].toUpperCase()}
+                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 12.5, fontWeight: 650 }}>
+                      {l.firstName}
+                      <span
+                        style={{ color: "var(--adm-muted)", fontWeight: 400 }}
+                      >
+                        {" "}
+                        · {l.location}
+                      </span>
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: "var(--adm-muted)",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {l.email} · {l.phone}
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <div className="font-semibold text-[#1c1416]">{l.firstName} <span className="text-[#6f6264] font-normal">· {l.location}</span></div>
-                  <div className="text-[#6f6264]">{l.email} · {l.phone}</div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    flexShrink: 0,
+                  }}
+                >
+                  <span className="badge badge-soft">
+                    {l.plan?.name || "General"}
+                  </span>
+                  <span className="badge" data-s={l.status || "closed"}>
+                    <span className="dot" />
+                    {l.status}
+                  </span>
                 </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs px-2 py-0.5 rounded bg-[#faf8f8] border border-[#eae3e0] text-[#1c1416] font-medium">{l.plan?.name || "General"}</span>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                  l.status === "new" ? "bg-[#faf0f1] text-[#99000e] border border-[#fbd5d5]" :
-                  l.status === "qualified" ? "bg-[#f0fdf4] text-[#16a34a] border border-[#bbf7d0]" :
-                  "bg-[#faf8f8] text-[#6f6264] border border-[#eae3e0]"
-                }`}>
-                  {l.status}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

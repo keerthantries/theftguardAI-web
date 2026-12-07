@@ -46,6 +46,15 @@ footer {
   border-radius: 12px;
   margin-bottom: 14px;
 }
+.fc4 .flogo {
+  display: block;
+  height: 42px;
+  width: auto;
+  background: #fff;
+  padding: 7px 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
 .fc4 .logo-text {
   display: inline-block;
   font: 800 1.3rem/1 "Inter", sans-serif;

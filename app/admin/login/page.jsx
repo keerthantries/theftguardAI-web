@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Mail, Lock, Eye, EyeOff, LogIn, AlertCircle } from "lucide-react";
 import { api, getToken, setSession } from "../_lib/api";
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -25,26 +27,56 @@ export default function LoginPage() {
     } finally { setBusy(false); }
   }
 
-  const input = "w-full rounded-md border border-[#eae3e0] px-3 py-2 text-sm focus:outline-none focus:border-[#99000e] bg-white";
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 bg-[#faf8f8]">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-xl border border-[#eae3e0] bg-white p-7 shadow-sm space-y-4">
-        <div className="flex items-center justify-center pb-2">
-          <span className="brand text-xl font-extrabold tracking-tight text-[#1c1416]">
-            Darsha<sup className="text-[#99000e]">AI</sup>
-          </span>
+    <div className="adm-login">
+      <form onSubmit={submit} className="adm-login-acard">
+        <img className="adm-login-logo" src="/darsha-logo.png" alt="DarshaAI" width="150" height="35" />
+        <div style={{ textAlign: "center" }}>
+          <h1 style={{ margin: 0, fontSize: 16, fontWeight: 700, letterSpacing: "-0.015em" }}>
+            Admin Console
+          </h1>
+          <p style={{ margin: "4px 0 0", fontSize: 11.5, color: "var(--adm-muted)" }}>
+            Sign in to manage leads and plans
+          </p>
         </div>
-        <h1 className="text-lg font-semibold text-center text-[#1c1416]">Admin Login</h1>
-        {error && <p className="rounded bg-[#fdf2f2] border border-[#fbd5d5] px-3 py-2 text-xs text-[#99000e]">{error}</p>}
-        <div>
-          <label className="block text-xs font-medium text-[#6f6264] mb-1">Email</label>
-          <input type="email" required className={input} value={email} onChange={(e) => setEmail(e.target.value)} />
+
+        {error && <div className="alert"><AlertCircle size={14} />{error}</div>}
+
+        <div className="field">
+          <label className="label">Email</label>
+          <div className="input-icon">
+            <Mail size={15} />
+            <input type="email" required className="input" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@darshaai.com" />
+          </div>
         </div>
-        <div>
-          <label className="block text-xs font-medium text-[#6f6264] mb-1">Password</label>
-          <input type="password" required minLength={8} className={input} value={password} onChange={(e) => setPassword(e.target.value)} />
+
+        <div className="field">
+          <label className="label">Password</label>
+          <div className="input-icon">
+            <Lock size={15} />
+            <input
+              type={show ? "text" : "password"}
+              required
+              minLength={8}
+              className="input has-right"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              className="input-right"
+              onClick={() => setShow(!show)}
+              aria-label={show ? "Hide password" : "Show password"}
+              tabIndex={-1}
+            >
+              {show ? <EyeOff size={15} /> : <Eye size={15} />}
+            </button>
+          </div>
         </div>
-        <button disabled={busy} className="w-full rounded-md bg-[#99000e] hover:bg-[#7a000b] py-2.5 text-sm font-medium text-white transition-colors disabled:opacity-50">
+
+        <button disabled={busy} className="abtn abtn-primary abtn-lg" style={{ width: "100%" }}>
+          <LogIn size={15} />
           {busy ? "Signing in..." : "Sign in"}
         </button>
       </form>

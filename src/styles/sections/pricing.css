@@ -232,6 +232,24 @@
     grid-template-columns: 1fr;
   }
 }
+.plans-hint {
+  display: none;
+}
+@media (max-width: 639px) {
+  .plans-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 16px 0 -8px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--mute);
+  }
+  .plans-hint span {
+    color: var(--blue);
+  }
+}
 #pricing .plan {
   background: #fff;
   border: 1px solid var(--line);
@@ -315,13 +333,28 @@
     padding: 8px 8px;
     font-size: 0.78rem;
   }
+  /* plans become a swipeable deck */
   #pricing .plans {
-    gap: 14px;
-    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    margin: 14px -16px 0;
+    padding: 18px 16px 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #pricing .plans::-webkit-scrollbar {
+    display: none;
   }
   #pricing .plan {
+    flex: 0 0 84%;
     padding: 20px 16px;
     gap: 10px;
+    scroll-snap-align: center;
+  }
+  #pricing .plan:hover {
+    transform: none;
   }
   #pricing .plan h3 {
     font-size: 1.1rem;

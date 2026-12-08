@@ -93,6 +93,10 @@ footer {
   .fc4 {
     gap: 20px;
   }
+  .fc4 .flogo {
+    height: 30px;
+    margin-bottom: 10px;
+  }
   .fc4 h2 {
     font-size: 0.75rem;
     margin-bottom: 10px;

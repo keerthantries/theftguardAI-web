@@ -126,3 +126,36 @@
 #about .rv .pill {
   align-self: flex-start;
 }
+
+@media (max-width: 639px) {
+  #about .mcs {
+    display: flex;
+    gap: 10px;
+    margin: 24px -16px 0;
+    padding: 0 16px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #about .mcs::-webkit-scrollbar {
+    display: none;
+  }
+  #about .mcs .mc {
+    flex: 0 0 74%;
+    grid-column: auto;
+    padding: 16px;
+    scroll-snap-align: center;
+  }
+  .leak {
+    padding: 18px 14px 20px;
+    border-radius: 18px;
+  }
+  .leak .note {
+    font-size: 0.8rem;
+  }
+  .lk-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}

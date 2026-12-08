@@ -1040,7 +1040,7 @@
 @media (max-width: 639px) {
   .hero {
     min-height: auto;
-    padding: 104px 0 56px;
+    padding: 100px 0 48px;
   }
   .hero-kicker {
     gap: 6px 8px;
@@ -1072,23 +1072,74 @@
   .hero-link {
     padding: 8px 0;
   }
+  /* 2x2 signal grid: feed on top, four compact equal cards below */
   .hx-stage {
-    grid-template-columns: 1fr;
-    margin-top: 44px;
-  }
-  .hx-col-l,
-  .hx-col-r {
-    grid-column: 1;
-  }
-  .hx-col-l {
-    grid-row: 2;
-  }
-  .hx-col-r {
-    grid-row: 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr 1fr;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 28px;
   }
   .hx-device {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 4px;
     padding: 8px 8px 12px;
     border-radius: 26px;
+    box-shadow:
+      0 0 0 5px rgba(217, 15, 43, 0.05),
+      0 18px 30px -24px rgba(143, 0, 13, 0.5);
+  }
+  .hx-col {
+    display: contents;
+  }
+  .hx-stage .hx-card {
+    margin: 0 !important;
+    padding: 12px;
+    border-radius: 15px;
+    height: 100%;
+  }
+  .hx-title {
+    font-size: 0.77rem;
+    line-height: 1.3;
+  }
+  .hx-tag {
+    font-size: 0.5rem;
+    letter-spacing: 0.07em;
+    margin-bottom: 6px;
+  }
+  .hx-stage .hx-card:before {
+    animation: none;
+    opacity: 1;
+  }
+  .hx-desc,
+  .hx-row,
+  .hx-pills,
+  .hx-meter {
+    display: none;
+  }
+  .hx-kv {
+    gap: 2px;
+    margin-top: 8px;
+  }
+  .hx-kv div {
+    gap: 6px;
+    padding: 2px 0;
+    font-size: 0.52rem;
+    line-height: 1.3;
+  }
+  .hx-kv div:last-child {
+    padding-bottom: 0;
+  }
+  .hx-kv dd {
+    text-align: right;
+  }
+  .hx-rings {
+    display: none;
   }
   .hx-view {
     border-radius: 19px;
@@ -1110,12 +1161,26 @@
     top: -24px;
   }
   .hx-feats {
-    flex-direction: column;
-    align-items: stretch;
-    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 22px;
   }
   .hx-feats li {
-    border-radius: 14px;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 62px;
+    padding: 8px 5px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 0.62rem;
+    line-height: 1.3;
+  }
+  .hx-feats i {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    font-size: 0.58rem;
   }
 }
 

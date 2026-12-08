@@ -1618,6 +1618,46 @@
   }
 }
 
+@media (max-width: 639px) {
+  .hiw {
+    padding-top: 56px;
+  }
+  .hiw-steps {
+    margin-top: 20px;
+  }
+  .hiw-steps button {
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 0;
+  }
+  .hiw-steps li:not(:last-child):before,
+  .hiw-steps li:not(:last-child):after {
+    top: 48px;
+  }
+  .hiw-btn {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .hiw-visual {
+    margin-top: 8px;
+  }
+  .ph {
+    width: min(248px, 66vw);
+    padding: 7px;
+    border-radius: 38px;
+  }
+  .ph-screen {
+    border-radius: 31px;
+  }
+  .hiw-visual:before {
+    width: min(320px, 100%);
+  }
+  .hiw-cap {
+    margin-top: 14px;
+    font-size: 0.8rem;
+  }
+}
+
 /* reduced motion: static end states */
 @media (prefers-reduced-motion: reduce) {
   .hiw *,

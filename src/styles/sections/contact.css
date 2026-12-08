@@ -110,66 +110,138 @@
   margin-left: 2px;
 }
 .cform .modules-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #f1d3d6;
+  border-radius: 12px;
+  background: #fff5f5;
   font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--blue);
   cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
 }
-.cform .modules-hint:hover { color: var(--blue2); }
+.cform .modules-hint:after {
+  content: "→";
+  margin-left: auto;
+  font-weight: 700;
+}
+.cform .modules-hint:hover {
+  border-color: #e7bfc3;
+  background: #ffecec;
+  color: var(--blue2);
+}
 .fg2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
+.fg2 .fg-phone {
+  grid-column: 1 / -1;
+}
 @media (max-width: 639px) {
   .fg2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
   .cgrid {
-    gap: 24px;
+    gap: 22px;
+  }
+  .cgrid > * {
+    min-width: 0;
   }
   .cinfo {
-    margin-top: 20px;
+    display: flex;
+    align-items: flex-start;
     gap: 10px;
+    margin-top: 18px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cinfo::-webkit-scrollbar {
+    display: none;
   }
   .cinfo div {
-    padding-left: 12px;
+    flex: 0 0 auto;
+    max-width: 250px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 3px solid var(--cy);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
   }
   .cinfo small {
-    font-size: 0.65rem;
+    margin-bottom: 2px;
+    font-size: 0.6rem;
   }
   .cinfo b {
-    font-size: 0.9rem;
+    font-size: 0.84rem;
+    white-space: normal;
   }
   .cform {
-    padding: 18px 16px;
+    padding: 16px 14px;
     border-radius: 18px;
-    gap: 14px;
+    gap: 10px;
+  }
+  .cform .modules-hint {
+    margin-bottom: 2px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.4;
   }
   .cform label {
+    gap: 4px;
     font-size: 0.8rem;
   }
   .cform input,
   .cform select,
   .cform textarea {
+    min-height: 42px;
+    padding: 9px 12px;
     font-size: 16px;
-    padding: 10px 12px;
+    background: #fbf8f8;
+  }
+  .cform input:focus,
+  .cform select:focus,
+  .cform textarea:focus {
+    background: #fff;
   }
   .cform textarea {
-    min-height: 90px;
+    min-height: 64px;
+  }
+  .phone-row {
+    grid-template-columns: 82px 1fr;
+    gap: 8px;
   }
   .cform .ck {
-    font-size: 0.8rem;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.78rem;
+    line-height: 1.4;
   }
   .cform .ck input {
-    width: 14px;
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 1px 0 0;
+    padding: 0;
+    accent-color: var(--blue);
   }
   .cform .btn {
     padding: 13px;
     font-size: 0.9rem;
+  }
+  .form-status {
+    min-height: 0;
+    font-size: 0.8rem;
   }
   .radar {
     display: none;

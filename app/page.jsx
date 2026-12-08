@@ -2434,6 +2434,9 @@ export default function Page() {
                 Yearly · save 20%
               </button>
             </div>
+            <p className="plans-hint" aria-hidden="true">
+              Swipe to see all plans <span>→</span>
+            </p>
             <div className="plans" id="plans"></div>
             <div className="picker rv">
               <h3 id="pk"></h3>
@@ -2510,40 +2513,25 @@ export default function Page() {
                 defaultValue=""
               />
               <div
-                className="selected-plan-badge"
-                id="selected-plan-badge"
-                style={{
-                  marginBottom: "12px",
-                  fontSize: "13px",
-                  color: "rgba(255,255,255,0.85)",
-                }}
-              >
-                Selected plan:{" "}
-                <b id="selected-plan-name" style={{ color: "#fff" }}>
-                  Please select a plan
-                </b>
-                <div
-                  id="selected-plan-modules-count"
-                  className="modules-hint"
-                  role="link"
-                  tabIndex={0}
-                  onClick={() =>
+                id="selected-plan-modules-count"
+                className="modules-hint"
+                role="link"
+                tabIndex={0}
+                onClick={() =>
+                  document
+                    .getElementById("plans")
+                    ?.scrollIntoView({ behavior: "smooth", block: "center" })
+                }
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
                     document
                       .getElementById("plans")
-                      ?.scrollIntoView({ behavior: "smooth", block: "center" })
+                      ?.scrollIntoView({ behavior: "smooth", block: "center" });
                   }
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      document
-                        .getElementById("plans")
-                        ?.scrollIntoView({ behavior: "smooth", block: "center" });
-                    }
-                  }}
-                  style={{ marginTop: "6px" }}
-                >
-                  Please select a plan and AI modules
-                </div>
+                }}
+              >
+                Please select a plan and AI modules
               </div>
               <div className="fg2">
                 <label>
@@ -2581,7 +2569,7 @@ export default function Page() {
                     aria-describedby="email-error"
                   />
                 </label>
-                <label>
+                <label className="fg-phone">
                   <span>
                     Phone{" "}
                     <span className="req" aria-hidden="true">
@@ -2620,6 +2608,8 @@ export default function Page() {
                     />
                   </div>
                 </label>
+              </div>
+              <div className="fg2">
                 <label>
                   Business type
                   <select id="business-type" name="businessType">
@@ -2633,24 +2623,24 @@ export default function Page() {
                     <option value="Other">Other</option>
                   </select>
                 </label>
-              </div>
-              <label>
-                <span>
-                  Location{" "}
-                  <span className="req" aria-hidden="true">
-                    *
+                <label>
+                  <span>
+                    Location{" "}
+                    <span className="req" aria-hidden="true">
+                      *
+                    </span>
                   </span>
-                </span>
-                <input
-                  id="location"
-                  name="location"
-                  type="text"
-                  required
-                  maxLength="80"
-                  autoComplete="address-level2"
-                  aria-describedby="location-error"
-                />
-              </label>
+                  <input
+                    id="location"
+                    name="location"
+                    type="text"
+                    required
+                    maxLength="80"
+                    autoComplete="address-level2"
+                    aria-describedby="location-error"
+                  />
+                </label>
+              </div>
               <label>
                 Message
                 <textarea

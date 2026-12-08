@@ -135,12 +135,21 @@
 
 @media (max-width: 639px) {
   .calc {
-    --thumb: 18px;
-    gap: 14px;
+    --thumb: 22px;
+    gap: 16px;
   }
   .calc label {
-    font-size: 0.82rem;
-    gap: 4px;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 0.85rem;
+  }
+  .calc label > span {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .calc label input {
+    grid-column: 1 / -1;
   }
   .calc input[type="range"] {
     height: 6px;
@@ -152,18 +161,19 @@
     margin-top: calc((6px - var(--thumb)) / 2);
   }
   .sbarcap {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
   .sbar {
     height: 8px;
   }
   .res2 {
-    padding-top: 12px;
+    padding-top: 14px;
+    margin-top: 6px;
   }
   .res2 #loss {
-    font-size: 1.9rem;
+    font-size: 2.1rem;
   }
   .res2 .note {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
   }
 }

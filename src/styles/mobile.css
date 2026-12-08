@@ -1,0 +1,115 @@
+/* Mobile foundation (Stage 1)
+   Loaded last so these rules intentionally win over desktop styles.
+   Only global layout/typography here — per-section mobile layouts live in
+   their own section files. */
+
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+  body {
+    font-size: 15.5px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  .w {
+    padding: 0 18px;
+  }
+  section {
+    padding: 64px 0;
+  }
+  .big {
+    font-size: clamp(1.7rem, 6.5vw, 2.15rem);
+  }
+  .lead {
+    font-size: 0.98rem;
+    margin-top: 12px;
+  }
+  .pill {
+    margin-bottom: 16px;
+  }
+  img,
+  video {
+    max-width: 100%;
+  }
+  .split,
+  .fg2,
+  .fc4,
+  .faq-grid,
+  .plans,
+  .mods {
+    min-width: 0;
+  }
+
+  /* Header: compact bar, full-width sheet, comfortable taps */
+  .navbar {
+    padding: 7px 7px 7px 15px;
+  }
+  .mmenu {
+    padding: 10px;
+    border-radius: 20px;
+  }
+  .mmenu a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  .nbtn {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+  .w {
+    padding: 0 16px;
+  }
+  section {
+    padding: 52px 0;
+  }
+  .big {
+    font-size: clamp(1.6rem, 7.6vw, 1.95rem);
+  }
+  .lead {
+    font-size: 0.95rem;
+  }
+  .navbar {
+    padding: 6px 6px 6px 13px;
+    gap: 8px;
+  }
+  .logo img {
+    height: 24px;
+  }
+
+  footer {
+    padding: 44px 0 22px;
+  }
+  .fc4 {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .fc4 a {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .fbot {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .w {
+    padding: 0 14px;
+  }
+  .nbtn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}

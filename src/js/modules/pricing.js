@@ -41,7 +41,6 @@ var PL = [
       "All AI modules",
       "Custom retention",
       "Multi-location management with SSO",
-      "AI Security Assistant and API access",
       "Dedicated success manager",
     ],
   },
@@ -60,7 +59,7 @@ var MODS = [
   "Queue line exceeded alert",
   "General Theft Detection",
 ];
-var cur = 1,
+var cur = -1,
   yr = false,
   pick = [];
 function price(p) {
@@ -72,17 +71,26 @@ function price(p) {
 }
 function updateFormPlan() {
   var plan = PL[cur];
-  if (!plan) return;
-  var slug = plan.slug || plan.n.toLowerCase();
   var planInput = $("selected-plan-input");
-  if (planInput) planInput.value = slug;
   var planName = $("selected-plan-name");
+  var modulesInput = $("selected-modules-input");
+  var modulesCount = $("selected-plan-modules-count");
+
+  if (!plan) {
+    if (planInput) planInput.value = "";
+    if (planName) planName.textContent = "Please select a plan";
+    if (modulesInput) modulesInput.value = "";
+    if (modulesCount)
+      modulesCount.textContent = "Please select a plan and AI modules";
+    return;
+  }
+
+  var slug = plan.slug || plan.n.toLowerCase();
+  if (planInput) planInput.value = slug;
   if (planName) planName.textContent = plan.n;
 
-  var modulesInput = $("selected-modules-input");
   if (modulesInput) modulesInput.value = JSON.stringify(pick);
 
-  var modulesCount = $("selected-plan-modules-count");
   if (modulesCount) {
     if (pick.length === 0) {
     modulesCount.textContent = "Please select AI modules you would like for your business.";
@@ -140,10 +148,18 @@ function rp() {
         picker.scrollIntoView({ behavior: "smooth", block: "center" });
     };
   });
-  var L = PL[cur].l;
+  var selected = PL[cur];
+  if (!selected) {
+    $("pk").textContent = "Choose your AI modules";
+    $("pn").textContent = "Select a plan above to unlock AI modules.";
+    $("mods").innerHTML = "";
+    if ($("modsNext")) $("modsNext").hidden = true;
+    return;
+  }
+  var L = selected.l;
   $("pk").textContent = "Choose your AI modules";
   $("pn").textContent =
-    PL[cur].n +
+    selected.n +
     " plan: " +
     pick.length +
     " of " +

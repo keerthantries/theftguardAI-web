@@ -109,6 +109,16 @@
   color: var(--blue);
   margin-left: 2px;
 }
+.cform .modules-hint {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--blue);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cform .modules-hint:hover { color: var(--blue2); }
 .fg2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

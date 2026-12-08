@@ -1016,6 +1016,7 @@ export default function Page() {
 
   async function handleLeadSubmit(event) {
     event.preventDefault();
+    const formEl = event.currentTarget;
     const data = new FormData(event.currentTarget);
     const firstName = String(data.get("firstName") || "").trim();
     const email = String(data.get("email") || "").trim();
@@ -1028,7 +1029,7 @@ export default function Page() {
     };
 
     if (!firstName) return fail("first-name", "Please enter your first name.");
-    if (!email) return fail("email", "Please enter your work email.");
+    if (!email) return fail("email", "Please enter your email.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
       return fail(
         "email",
@@ -1059,6 +1060,7 @@ export default function Page() {
         company_website: data.get("company_website"),
       });
       setPhoneDigits("");
+      formEl.reset();
       setLeadStatus({
         state: "success",
         msg: "Thanks — we've received your request and will reply within 48 hours.",
@@ -2395,6 +2397,13 @@ export default function Page() {
                     Typically days per store, since there is nothing to replace.
                   </p>
                 </details>
+                <details>
+                  <summary>Is my footage secure?</summary>
+                  <p>
+                    Yes. Access is role-based, and video stays on your network
+                    unless you opt into cloud sync.
+                  </p>
+                </details>
               </div>
             </div>
             <p className="faq-more">
@@ -2458,8 +2467,8 @@ export default function Page() {
               <div className="cinfo">
                 <div>
                   <small>Email</small>
-                  <a href="mailto:info@darshaai.com?subject=DarshaAI%20enquiry">
-                    <b>info@darshaai.com</b>
+                  <a href="mailto:info@vsaastechnologies.com?subject=DarshaAI%20enquiry">
+                    <b>info@vsaastechnologies.com</b>
                   </a>
                 </div>
                 <div>
@@ -2492,13 +2501,13 @@ export default function Page() {
                 type="hidden"
                 name="plan"
                 id="selected-plan-input"
-                value="growth"
+                defaultValue=""
               />
               <input
                 type="hidden"
                 name="aiModules"
                 id="selected-modules-input"
-                value=""
+                defaultValue=""
               />
               <div
                 className="selected-plan-badge"
@@ -2511,17 +2520,29 @@ export default function Page() {
               >
                 Selected plan:{" "}
                 <b id="selected-plan-name" style={{ color: "#fff" }}>
-                  Growth
+                  Please select a plan
                 </b>
                 <div
                   id="selected-plan-modules-count"
-                  style={{
-                    marginTop: "4px",
-                    fontSize: "12px",
-                    color: "#f0c4c8",
+                  className="modules-hint"
+                  role="link"
+                  tabIndex={0}
+                  onClick={() =>
+                    document
+                      .getElementById("plans")
+                      ?.scrollIntoView({ behavior: "smooth", block: "center" })
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      document
+                        .getElementById("plans")
+                        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
                   }}
+                  style={{ marginTop: "6px" }}
                 >
-                  Modules selected: 0
+                  Please select a plan and AI modules
                 </div>
               </div>
               <div className="fg2">
@@ -2544,7 +2565,7 @@ export default function Page() {
                 </label>
                 <label>
                   <span>
-                    Work email{" "}
+                    Email{" "}
                     <span className="req" aria-hidden="true">
                       *
                     </span>
@@ -2714,8 +2735,8 @@ export default function Page() {
             <div>
               <h2 className="fcol-title">Contact</h2>
               <a href="#contact">Request a demo</a>
-              <a href="mailto:info@darshaai.com?subject=DarshaAI%20enquiry">
-                info@darshaai.com
+              <a href="mailto:info@vsaastechnologies.com?subject=DarshaAI%20enquiry">
+                info@vsaastechnologies.com
               </a>
             </div>
           </div>

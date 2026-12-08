@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
               url: "https://darshaai.com/",
               description:
                 "AI loss prevention for physical retail, built on existing CCTV.",
-              email: "info@darshaai.com",
+              email: "info@vsaastechnologies.com",
               telephone: "+91-8125291166",
               address: {
                 "@type": "PostalAddress",

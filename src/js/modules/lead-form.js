@@ -86,8 +86,8 @@ function init(form) {
       console.error("[lead-form]", error);
       status.dataset.state = "error";
       status.textContent = /timed out/i.test(error?.message || "")
-        ? "The request timed out. Please try again, or email info@darshaai.com."
-        : "Something went wrong. Please try again, or email info@darshaai.com.";
+        ? "The request timed out. Please try again, or email info@vsaastechnologies.com."
+        : "Something went wrong. Please try again, or email info@vsaastechnologies.com.";
     } finally {
       setBusy(false);
       submit.disabled = form.classList.contains("is-sent");

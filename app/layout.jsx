@@ -1,3 +1,4 @@
+import Script from "next/script";
 import "../src/styles/app.css";
 
 export const metadata = {
@@ -64,7 +65,17 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id={
+            process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ||
+            "14e04833-eb07-49e2-a6f2-e5a6f7841057"
+          }
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

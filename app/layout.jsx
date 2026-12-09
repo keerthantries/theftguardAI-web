@@ -9,6 +9,9 @@ export const metadata = {
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.png" },
+  verification: {
+    google: "oUebrNWIT4lQSezjMrUY5oRGV0jcbNJ_DWkE-WqQlUY",
+  },
   openGraph: {
     type: "website",
     siteName: "DarshaAI",

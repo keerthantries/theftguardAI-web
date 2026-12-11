@@ -390,6 +390,42 @@ function IndPerson({ pose = "stand", flag = false }) {
   );
 }
 export default function Page() {
+  const heroVideoRef = useRef(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    let attached = false;
+    let timerId = null;
+    const events = ["pointerdown", "keydown", "scroll", "touchstart"];
+
+    const attachVideo = () => {
+      if (attached) return;
+      attached = true;
+      if (timerId !== null) clearTimeout(timerId);
+      events.forEach((ev) => window.removeEventListener(ev, attachVideo));
+      const src = video.dataset.src;
+      if (src && !video.src) {
+        video.src = src;
+        video.load();
+        video.play().catch(() => {});
+      }
+    };
+
+    events.forEach((ev) =>
+      window.addEventListener(ev, attachVideo, { once: true, passive: true }),
+    );
+    const rafId = requestAnimationFrame(() => {
+      timerId = window.setTimeout(attachVideo, 1500);
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (timerId !== null) clearTimeout(timerId);
+      events.forEach((ev) => window.removeEventListener(ev, attachVideo));
+    };
+  }, []);
+
   const [indActive, setIndActive] = useState(0);
   const indCur = IND_DATA[indActive] || IND_DATA[0];
 
@@ -670,7 +706,7 @@ export default function Page() {
               </span>
               <h1>
                 AI CCTV loss prevention that sees the risk{" "}
-                <em>before it slips away.</em>
+                <em data-text="before it slips away.">before it slips away.</em>
               </h1>
               <p className="hero-sub">
                 Turn your existing security cameras into intelligent eyes.
@@ -742,13 +778,15 @@ export default function Page() {
 
                 <div className="hx-view">
                   <video
+                    ref={heroVideoRef}
                     className="hx-video"
-                    src="https://res.cloudinary.com/doqbjnliq/video/upload/v1795766512/herovideo_tfqys3.mp4"
+                    poster="/hero-poster.webp"
+                    data-src="https://res.cloudinary.com/doqbjnliq/video/upload/v1795766512/herovideo_tfqys3.mp4"
                     autoPlay
                     loop
                     muted
                     playsInline
-                    preload="auto"
+                    preload="none"
                   ></video>
 
                   <div className="hx-hud" aria-hidden="true">
@@ -768,13 +806,13 @@ export default function Page() {
 
                 <ol className="hx-flow" aria-label="Detection pipeline">
                   <li className="s1">
-                    <i>1</i>Detect
+                    <i data-n="1">1</i>Detect
                   </li>
                   <li className="s2">
-                    <i>2</i>Verify
+                    <i data-n="2">2</i>Verify
                   </li>
                   <li className="s3">
-                    <i>3</i>Alert
+                    <i data-n="3">3</i>Alert
                   </li>
                   <span className="hx-track" aria-hidden="true">
                     <em></em>
@@ -1458,13 +1496,16 @@ export default function Page() {
                       <stop offset="0" stopColor="#3CC4D6" stopOpacity=".4" />
                       <stop offset="1" stopColor="#3CC4D6" stopOpacity="0" />
                     </linearGradient>
+                    <clipPath id="lcClip">
+                      <rect id="lcRect" x="40" y="0" width="465" height="230" />
+                    </clipPath>
                   </defs>
                   <line className="gl" x1="40" x2="500" y1="40" y2="40" />
                   <line className="gl" x1="40" x2="500" y1="100" y2="100" />
                   <line className="gl" x1="40" x2="500" y1="160" y2="160" />
                   <line className="gl" x1="40" x2="500" y1="220" y2="220" />
                   <path id="la" />
-                  <path id="lc" />
+                  <path id="lc" clipPath="url(#lcClip)" />
                   <circle id="ld" r="6" fill="#E39B00" />
                   <text className="ct" x="40" y="236">
                     Week 1

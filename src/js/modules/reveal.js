@@ -31,3 +31,17 @@ if (items.length && !reducedMotion) {
 } else {
   items.forEach((item) => item.classList.add("in"));
 }
+
+/* Pause infinite CSS animations when their host section is off-screen */
+const animHosts = $$(".hero, #features, .how-it-works, .marquee, .cap-scene");
+if (animHosts.length && typeof IntersectionObserver !== "undefined") {
+  const pauseObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+      });
+    },
+    { rootMargin: "100px 0px" },
+  );
+  animHosts.forEach((el) => pauseObserver.observe(el));
+}

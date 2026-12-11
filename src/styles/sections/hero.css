@@ -139,6 +139,7 @@
   color: var(--hx-ink);
 }
 .hero h1 em {
+  position: relative;
   display: block;
   margin-top: 4px;
   font-style: normal;
@@ -148,11 +149,26 @@
     var(--hx-red) 45%,
     #ff4a55 100%
   );
-  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+}
+.hero h1 em::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    #ff4a55,
+    var(--hx-red) 55%,
+    var(--hx-red-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  pointer-events: none;
   animation: hxShift 6s ease-in-out infinite alternate;
 }
 .hero-sub {
@@ -634,11 +650,20 @@
   text-transform: uppercase;
 }
 .hx-cam i {
+  position: relative;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #ff3b4e;
+}
+.hx-cam i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 59, 78, 0.7);
   animation: hxPulse 1.8s infinite;
+  pointer-events: none;
 }
 .hx-corner {
   position: absolute;
@@ -679,7 +704,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: -30%;
+  top: 0;
   height: 30%;
   background: linear-gradient(
     180deg,
@@ -687,6 +712,7 @@
     rgba(255, 59, 78, 0.22),
     transparent
   );
+  transform: translate3d(0, -100%, 0);
   animation: hxScan 5s linear infinite;
 }
 /* AI detection box — tune these 4 numbers to match your video */
@@ -780,6 +806,7 @@
   color: var(--hx-mute);
 }
 .hx-flow li i {
+  position: relative;
   display: grid;
   place-items: center;
   width: 22px;
@@ -793,13 +820,36 @@
   font-style: normal;
   color: var(--hx-red);
 }
-.hx-flow .s1 i {
+.hx-flow li i::after {
+  content: attr(data-n);
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--hx-red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.hx-flow .s1 i::after {
   animation: hxS1 7s infinite;
 }
-.hx-flow .s2 i {
+.hx-flow .s2 i::after {
   animation: hxS2 7s infinite;
 }
-.hx-flow .s3 i {
+.hx-flow .s3 i::before {
+  content: "";
+  position: absolute;
+  inset: -6.5px;
+  border-radius: 50%;
+  border: 5px solid rgba(217, 15, 43, 0.16);
+  opacity: 0;
+  transform: scale(0.85);
+  animation: hxS3Ring 7s infinite;
+  pointer-events: none;
+}
+.hx-flow .s3 i::after {
   animation: hxS3 7s infinite;
 }
 .hx-track {
@@ -886,8 +936,11 @@
   }
 }
 @keyframes hxShift {
+  from {
+    opacity: 0;
+  }
   to {
-    background-position: 100% center;
+    opacity: 1;
   }
 }
 @keyframes hxSpin {
@@ -906,16 +959,21 @@
 }
 @keyframes hxPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 59, 78, 0.7);
+    transform: scale(1);
+    opacity: 1;
   }
   70%,
   100% {
-    box-shadow: 0 0 0 8px rgba(255, 59, 78, 0);
+    transform: scale(3.28);
+    opacity: 0;
   }
 }
 @keyframes hxScan {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
   to {
-    top: 100%;
+    transform: translate3d(0, 333.333%, 0);
   }
 }
 @keyframes hxTrack {
@@ -955,48 +1013,52 @@
 @keyframes hxS1 {
   0%,
   94% {
-    background: var(--hx-red);
-    color: #fff;
-    border-color: var(--hx-red);
+    opacity: 1;
   }
   100% {
-    background: #fff;
-    color: var(--hx-red);
+    opacity: 0;
   }
 }
 @keyframes hxS2 {
   0%,
   38% {
-    background: #fff;
-    color: var(--hx-red);
+    opacity: 0;
   }
   44%,
   94% {
-    background: var(--hx-red);
-    color: #fff;
-    border-color: var(--hx-red);
+    opacity: 1;
   }
   100% {
-    background: #fff;
-    color: var(--hx-red);
+    opacity: 0;
   }
 }
 @keyframes hxS3 {
   0%,
   78% {
-    background: #fff;
-    color: var(--hx-red);
+    opacity: 0;
   }
   84%,
   94% {
-    background: var(--hx-red);
-    color: #fff;
-    border-color: var(--hx-red);
-    box-shadow: 0 0 0 5px rgba(217, 15, 43, 0.16);
+    opacity: 1;
   }
   100% {
-    background: #fff;
-    color: var(--hx-red);
+    opacity: 0;
+  }
+}
+@keyframes hxS3Ring {
+  0%,
+  78% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  84%,
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
   }
 }
 

@@ -22,7 +22,7 @@ export default function SiteHeader({ isHome = false }) {
             aria-label="DarshaAI home"
           >
             <Image
-              src="/darsha-logo.png"
+              src="/darsha-logo-header.webp"
               alt="DarshaAI — Intelligent CCTV loss prevention logo"
               width={146}
               height={34}

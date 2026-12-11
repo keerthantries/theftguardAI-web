@@ -3,7 +3,8 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   experimental: {
-    inlineCss: true,
+    cpus: 2,
+    inlineCss: false,
     optimizePackageImports: ["lucide-react"],
   },
 };

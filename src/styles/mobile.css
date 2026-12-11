@@ -78,11 +78,13 @@
   .lead {
     font-size: 0.95rem;
   }
-  .navbar {
+  .navbar,
+  header#hd.solid .navbar {
     padding: 6px 6px 6px 13px;
     gap: 8px;
   }
-  .logo img {
+  .logo img,
+  header#hd.solid .logo img {
     height: 24px;
   }
 

@@ -12,6 +12,7 @@ import { $ } from "../lib/dom.js";
   });
   A = P + " L500 220 L40 220Z";
   var lc = $("lc");
+  var lcRect = $("lcRect");
   var la = $("la");
   var ld = $("ld");
   var proofEl = document.querySelector(".proof");
@@ -19,13 +20,11 @@ import { $ } from "../lib/dom.js";
 
   lc.setAttribute("d", P);
   la.setAttribute("d", A);
-  var len = lc.getTotalLength() || 520;
-  lc.style.cssText =
-    "stroke-dasharray:" +
-    len +
-    ";stroke-dashoffset:" +
-    len +
-    ";transition:stroke-dashoffset 2s ease";
+  if (lcRect) {
+    lcRect.style.transformOrigin = "40px 0";
+    lcRect.style.transform = "scaleX(0)";
+    lcRect.style.transition = "transform 2s ease";
+  }
   var ex = 500,
     ey = 220 - 0.4 * 170;
   ld.setAttribute("cx", ex);
@@ -39,7 +38,9 @@ import { $ } from "../lib/dom.js";
         [].forEach.call(document.querySelectorAll(".rf"), function (r) {
           r.style.strokeDashoffset = 301.6 * (1 - r.dataset.p / 100);
         });
-        lc.style.strokeDashoffset = 0;
+        if (lcRect) {
+          lcRect.style.transform = "scaleX(1)";
+        }
         la.style.opacity = 1;
         ld.style.opacity = 1;
         io2.disconnect();

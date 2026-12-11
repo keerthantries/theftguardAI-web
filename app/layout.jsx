@@ -1,14 +1,14 @@
-import Script from "next/script";
 import { Inter, IBM_Plex_Mono } from "next/font/google";
 import JsonLd from "../components/JsonLd";
+import DeferredAnalytics from "../components/DeferredAnalytics";
 import { ORGANIZATION } from "./_lib/schema";
 import "../src/styles/app.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-inter",
+  preload: true,
 });
 
 const plex = IBM_Plex_Mono({
@@ -16,6 +16,7 @@ const plex = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-plex",
+  preload: false,
 });
 
 export const metadata = {
@@ -92,26 +93,7 @@ export default function RootLayout({ children }) {
       <body>
         <JsonLd data={ORGANIZATION} />
         {children}
-        <Script
-          src="https://cloud.umami.is/script.js"
-          data-website-id={
-            process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ||
-            "14e04833-eb07-49e2-a6f2-e5a6f7841057"
-          }
-          strategy="lazyOnload"
-        />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_ID}');
-          `}
-        </Script>
+        <DeferredAnalytics gaId={GA_ID} />
       </body>
     </html>
   );

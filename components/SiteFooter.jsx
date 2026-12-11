@@ -15,7 +15,7 @@ export default function SiteFooter({ isHome = false }) {
             >
               <Image
                 className="flogo"
-                src="/darsha-logo-dark.png"
+                src="/darsha-logo-footer.webp"
                 alt="DarshaAI — Intelligent CCTV loss prevention logo"
                 width={131}
                 height={46}

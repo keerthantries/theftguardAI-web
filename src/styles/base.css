@@ -43,6 +43,12 @@ a {
   background: var(--blue);
   color: #fff;
 }
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
 .w {
   max-width: 1200px;
   margin: 0 auto;

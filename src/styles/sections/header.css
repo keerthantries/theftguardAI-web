@@ -154,6 +154,7 @@ header.solid .logo-text {
 .nbtn {
   position: relative;
   overflow: hidden;
+  white-space: nowrap;
   padding: 13px 24px;
   border-radius: 16px;
   font-size: 0.96rem;
@@ -312,21 +313,32 @@ header.solid .logo-text {
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1080px) and (min-width: 901px) {
+@media (max-width: 1180px) and (min-width: 1001px) {
+  .navbar {
+    gap: 12px;
+    padding: 12px 14px 12px 20px;
+  }
+  header#hd.solid .navbar {
+    padding: 10px 12px 10px 18px;
+  }
+  .logo img,
+  header#hd.solid .logo img {
+    height: 32px;
+  }
   .navlinks {
     gap: 0;
   }
   .navlinks a {
-    padding: 9px 11px;
-    font-size: 0.84rem;
+    padding: 8px 10px;
+    font-size: 0.85rem;
   }
   .nbtn {
-    padding: 10px 14px;
-    font-size: 0.85rem;
+    padding: 10px 16px;
+    font-size: 0.86rem;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .navlinks {
     display: none;
   }
@@ -358,9 +370,11 @@ header.solid .logo-text {
   .nright {
     margin-left: auto;
   }
-  .navbar {
+  .navbar,
+  header#hd.solid .navbar {
     gap: 12px;
     padding: 8px 8px 8px 18px;
+    min-height: 54px;
   }
   .mmenu {
     max-height: calc(100dvh - 110px);
@@ -371,7 +385,7 @@ header.solid .logo-text {
     overflow: hidden;
   }
 }
-@media (min-width: 901px) {
+@media (min-width: 1001px) {
   .mmenu {
     display: none !important;
   }
@@ -382,17 +396,20 @@ header.solid .logo-text {
   }
 }
 @media (max-width: 639px) {
-  header {
+  header#hd {
     top: 8px;
   }
-  header.solid {
+  header#hd.solid {
     top: 6px;
   }
-  .navbar {
+  .navbar,
+  header#hd.solid .navbar {
     border-radius: 18px;
     padding: 7px 7px 7px 14px;
+    min-height: 48px;
   }
-  .logo img {
+  .logo img,
+  header#hd.solid .logo img {
     height: 26px;
   }
 }

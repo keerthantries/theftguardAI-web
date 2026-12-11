@@ -2,7 +2,10 @@ import { $, $$ } from "../lib/dom.js";
 
 /** Header navigation: scroll spy, sliding highlight, mobile menu, FAB. */
 const links = $$(".navlinks a");
-const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
+const sections = links.map((link) => {
+  const href = link.getAttribute("href") || "";
+  return href.startsWith("#") ? document.querySelector(href) : null;
+});
 const highlight = $("nbg");
 const fab = $("fab");
 const assistant = $("assistant");

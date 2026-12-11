@@ -5,6 +5,15 @@ const header = $("hd");
 const progress = $("prog");
 
 let queued = false;
+let maxScroll = 1;
+
+/** Read layout once and cache it; updates only on resize. */
+function measure() {
+  maxScroll = Math.max(
+    1,
+    document.documentElement.scrollHeight - window.innerHeight,
+  );
+}
 
 function update() {
   queued = false;
@@ -12,8 +21,7 @@ function update() {
   header?.classList.toggle("solid", y > 40);
 
   if (progress) {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = `${Math.min(100, (y / Math.max(max, 1)) * 100)}%`;
+    progress.style.width = `${Math.min(100, (y / maxScroll) * 100)}%`;
   }
 }
 
@@ -23,6 +31,16 @@ function onScroll() {
   requestAnimationFrame(update);
 }
 
+measure();
 update();
 window.addEventListener("scroll", onScroll, { passive: true });
-window.addEventListener("resize", onScroll, { passive: true });
+window.addEventListener("resize", () => {
+  measure();
+  onScroll();
+}, { passive: true });
+
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(() => {
+    measure();
+  }).observe(document.documentElement);
+}

@@ -64,7 +64,7 @@
 }
 .chips button {
   font:
-    600 0.85rem "Inter",
+    600 0.85rem var(--font-inter),
     sans-serif;
   background: transparent;
   color: #f2e1df;
@@ -180,7 +180,7 @@
 .chathead .clr {
   margin-left: auto;
   font:
-    600 0.75rem "Inter",
+    600 0.75rem var(--font-inter),
     sans-serif;
   background: transparent;
   color: #c9a9ad;
@@ -216,7 +216,7 @@
   outline: 0;
   color: #f2e1df;
   font:
-    500 0.92rem "Inter",
+    500 0.92rem var(--font-inter),
     sans-serif;
 }
 .askrow input::placeholder {

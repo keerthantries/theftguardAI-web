@@ -1,0 +1,13 @@
+# Darsha AI
+
+DarshaAI is an AI loss-prevention platform that turns existing CCTV cameras into an active detection system for retail stores, supermarkets, pharmacies, warehouses and hospitality sites. It detects concealment, billing gaps, cart walkouts and restricted-zone access, then sends a short video alert to the dashboard and mobile app in seconds. Video is processed on site, so detection continues when the internet drops.
+
+## Key pages
+
+- [Home](https://darshaai.com/): product overview, AI capabilities, industries, FAQ and pricing.
+- [Solutions](https://darshaai.com/solutions/): all solution pages by environment.
+- [Retail theft detection](https://darshaai.com/solutions/retail-theft-detection/): concealment, billing gaps and cart walkouts on existing CCTV.
+- [CCTV AI analytics](https://darshaai.com/solutions/cctv-ai-analytics/): how AI analytics turns existing cameras into loss prevention.
+- [Supermarket loss prevention](https://darshaai.com/solutions/supermarket-loss-prevention/): dense aisles, checkouts and queue pressure.
+- [Warehouse security AI](https://darshaai.com/solutions/warehouse-security-ai/): docks, perimeters and restricted zones.
+- [Pharmacy shoplifting prevention](https://darshaai.com/solutions/pharmacy-shoplifting-prevention/): high-value shelves, vaults and lone-worker cover.

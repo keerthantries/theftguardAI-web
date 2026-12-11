@@ -71,7 +71,7 @@
   right: 12px;
   top: 10px;
   font:
-    700 0.68rem "IBM Plex Mono",
+    700 0.68rem var(--font-plex),
     monospace;
   color: #fff;
   background: var(--red);
@@ -104,7 +104,7 @@
   left: 14px;
   bottom: 12px;
   font:
-    500 0.78rem "IBM Plex Mono",
+    500 0.78rem var(--font-plex),
     monospace;
   color: #e3c9cc;
   font-style: normal;

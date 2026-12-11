@@ -80,7 +80,7 @@
   right: 22px;
   top: 4px;
   font:
-    800 6rem/1 "Inter",
+    800 6rem/1 var(--font-inter),
     sans-serif;
   color: var(--cy);
   opacity: 0.35;

@@ -26,12 +26,17 @@ import { $ } from "../lib/dom.js";
       h[0] +
       "</text>";
   });
-  $("lg2").innerHTML = g;
-  $("lkb").onclick = function () {
-    var on = $("lkw").classList.toggle("on");
+  var lg2 = $("lg2");
+  var lkb = $("lkb");
+  if (!lg2 || !lkb) return;
+  lg2.innerHTML = g;
+  lkb.onclick = function () {
+    var on = $("lkw")?.classList.toggle("on");
     this.textContent = on ? "Turn off DarshaAI" : "Turn on DarshaAI";
-    $("lkc").textContent = on
-      ? "With DarshaAI, each leak is spotted and plugged as it opens."
-      : "Without DarshaAI, money leaks out quietly, a little at a time.";
+    if ($("lkc")) {
+      $("lkc").textContent = on
+        ? "With DarshaAI, each leak is spotted and plugged as it opens."
+        : "Without DarshaAI, money leaks out quietly, a little at a time.";
+    }
   };
 })();

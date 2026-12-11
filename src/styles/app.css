@@ -2,8 +2,8 @@
 @import "./main.css";
 @import "tailwindcss/utilities.css";
 
-@source "../../app";
-@source "../../components";
+@source "../../app/**/*.{js,jsx,ts,tsx}";
+@source "../../components/**/*.{js,jsx,ts,tsx}";
 @source "../js/**/*.js";
 
 @theme {
@@ -20,6 +20,6 @@
   --color-muted: #6f6264;
   --color-line: #eae3e0;
   --color-surface: #ffffff;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
 }

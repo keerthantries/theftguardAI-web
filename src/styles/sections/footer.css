@@ -9,7 +9,7 @@ footer {
 }
 .fc4 {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1.2fr 1fr 1fr 1fr;
   gap: 32px;
 }
 @media (max-width: 900px) {
@@ -57,7 +57,7 @@ footer {
 }
 .fc4 .logo-text {
   display: inline-block;
-  font: 800 1.3rem/1 "Inter", sans-serif;
+  font: 800 1.3rem/1 var(--font-inter), sans-serif;
   letter-spacing: -0.03em;
   color: var(--ink);
   background: #fff;

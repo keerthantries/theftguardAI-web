@@ -2,7 +2,7 @@ import { $, reducedMotion } from "../lib/dom.js";
 
 const RM = reducedMotion;
 
-/* dashboard: KPIs and video wall */
+/* dashboard: KPIs, chart and video wall — built only when the section nears view */
 var KP = [
   ["Alerts today", "22", [3, 5, 4, 7, 6, 9, 8, 11]],
   ["Cameras online", "46 / 48", [44, 45, 46, 46, 45, 46, 47, 46]],
@@ -25,17 +25,6 @@ function spark(a) {
     '" fill="none" stroke="var(--lens)" stroke-width="2"/></svg>'
   );
 }
-$("kpis").innerHTML = KP.map(function (k) {
-  return (
-    '<div class="kpi"><small>' +
-    k[0] +
-    "</small><b>" +
-    k[1] +
-    "</b>" +
-    spark(k[2]) +
-    "</div>"
-  );
-}).join("");
 
 /* Video wall - 3 videos repeated in 2 rows */
 const VIDEOS = [
@@ -43,21 +32,55 @@ const VIDEOS = [
   "https://res.cloudinary.com/doqbjnliq/video/upload/v1795771813/clip_50bb4230-541e-4549-802c-b6e4da997cef_1795699861969_bylfxl.mp4",
   "https://res.cloudinary.com/doqbjnliq/video/upload/v1795771812/clip_0630fbc2-9a35-4eb6-b6a7-42825bd6f2dc_1795692153951_lowref.mp4",
 ];
-// Row 1: video 1, video 3, video 2
-// Row 2: video 2, video 1, video 3
 const ORDER = [0, 2, 1, 1, 0, 2];
+const LABELS = ["Entrance", "Aisle 2", "Billing", "Stock room", "Aisle 5", "Exit"];
 
-$("cams").innerHTML = ORDER.map(function (idx, i) {
-  return (
-    '<div class="cam">' +
-    '<video class="wall-video" src="' +
-    VIDEOS[idx] +
-    '" autoPlay loop muted playsInline preload="auto"></video>' +
-    '<span class="lb">CAM 0' +
-    (i + 1) +
-    " · " +
-    ["Entrance", "Aisle 2", "Billing", "Stock room", "Aisle 5", "Exit"][i] +
-    '</span><span class="lv">LIVE</span>' +
-    "</div>"
-  );
-}).join("");
+let built = false;
+
+function build() {
+  if (built) return;
+  built = true;
+
+  const kpis = $("kpis");
+  if (kpis) {
+    kpis.innerHTML = KP.map(function (k) {
+      return (
+        '<div class="kpi"><small>' +
+        k[0] +
+        "</small><b>" +
+        k[1] +
+        "</b>" +
+        spark(k[2]) +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  const cams = $("cams");
+  if (cams) {
+    cams.innerHTML = ORDER.map(function (idx, i) {
+      return (
+        '<div class="cam">' +
+        '<video class="wall-video" src="' +
+        VIDEOS[idx] +
+        '" autoPlay loop muted playsInline preload="metadata"></video>' +
+        '<span class="lb">CAM 0' +
+        (i + 1) +
+        " · " +
+        LABELS[i] +
+        '</span><span class="lv">LIVE</span>' +
+        "</div>"
+      );
+    }).join("");
+  }
+}
+
+function start() {
+  build();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", start, { once: true });
+} else {
+  start();
+}

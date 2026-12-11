@@ -78,7 +78,7 @@ header.solid .logo img {
   height: 34px;
 }
 .logo-text {
-  font: 800 1.4rem/1 "Inter", sans-serif;
+  font: 800 1.4rem/1 var(--font-inter), sans-serif;
   letter-spacing: -0.03em;
   color: var(--ink);
   white-space: nowrap;

@@ -152,7 +152,7 @@
   top: 26px;
   right: 24px;
   font:
-    500 0.78rem "IBM Plex Mono",
+    500 0.78rem var(--font-plex),
     monospace;
   color: #a89497;
 }
@@ -168,7 +168,7 @@
   border-radius: 99px;
   padding: 8px 20px;
   font:
-    600 0.9rem "Inter",
+    600 0.9rem var(--font-inter),
     sans-serif;
   color: #5c4b4e;
   cursor: pointer;
@@ -197,7 +197,7 @@
 }
 .mc small {
   font:
-    600 0.68rem "IBM Plex Mono",
+    600 0.68rem var(--font-plex),
     monospace;
   color: var(--blue);
   letter-spacing: 0.14em;

@@ -15,7 +15,7 @@ body {
   color: var(--ink);
   overscroll-behavior: none;
   font:
-    400 17px/1.65 "Inter",
+    400 17px/1.65 var(--font-inter),
     system-ui,
     sans-serif;
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -112,7 +112,7 @@ section {
   color: #fff;
   text-decoration: none;
   font:
-    700 0.95rem "Inter",
+    700 0.95rem var(--font-inter),
     sans-serif;
   cursor: pointer;
   transition:

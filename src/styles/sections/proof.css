@@ -42,7 +42,7 @@
   align-items: center;
   justify-content: center;
   font:
-    800 1.5rem "Inter",
+    800 1.5rem var(--font-inter),
     sans-serif;
   color: #fff;
   letter-spacing: -0.03em;
@@ -101,7 +101,7 @@
 .ct {
   fill: #c9a9ad;
   font:
-    12px "IBM Plex Mono",
+    12px var(--font-plex),
     monospace;
 }
 .chart-note {

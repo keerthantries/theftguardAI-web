@@ -22,7 +22,7 @@
 .kpi b {
   display: block;
   font:
-    800 1.8rem "Inter",
+    800 1.8rem var(--font-inter),
     sans-serif;
   letter-spacing: -0.03em;
 }
@@ -84,7 +84,7 @@
   left: 10px;
   top: 8px;
   font:
-    500 0.72rem "IBM Plex Mono",
+    500 0.72rem var(--font-plex),
     monospace;
   color: #f1f1f1;
 }
@@ -93,7 +93,7 @@
   right: 10px;
   top: 8px;
   font:
-    600 0.68rem "IBM Plex Mono",
+    600 0.68rem var(--font-plex),
     monospace;
   color: #120b0d;
   background: var(--cy);

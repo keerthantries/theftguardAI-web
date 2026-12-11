@@ -1,0 +1,238 @@
+/* Solutions pages: shared header, article layout and footer. */
+
+.sol-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.sol-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+}
+.sol-logo {
+  display: flex;
+  align-items: center;
+}
+.sol-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.sol-nav a {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sol-nav a:hover {
+  color: var(--blue);
+}
+.sol-nav a.sol-navbtn {
+  color: #fff;
+}
+.sol-main {
+  padding-bottom: 72px;
+}
+.sol-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 30px;
+  color: var(--mute);
+  font-size: 0.86rem;
+}
+.sol-crumb a {
+  color: var(--mute);
+  text-decoration: none;
+}
+.sol-crumb a:hover {
+  color: var(--blue);
+}
+.sol-hero {
+  padding: 22px 0 8px;
+}
+.sol-hero h1 {
+  max-width: 20ch;
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+}
+.sol-hero .sol-lede {
+  max-width: 68ch;
+  margin-top: 20px;
+  color: var(--mute);
+  font-size: 1.08rem;
+}
+.sol-body {
+  max-width: 780px;
+  margin-top: 34px;
+}
+.sol-body section {
+  padding: 26px 0;
+  overflow: visible;
+}
+.sol-body h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+}
+.sol-body h3 {
+  margin: 24px 0 8px;
+  font-size: 1.12rem;
+}
+.sol-body p {
+  margin: 0 0 14px;
+  color: #3f3537;
+}
+.sol-body ul {
+  margin: 0 0 14px;
+  padding-left: 18px;
+}
+.sol-body li {
+  margin-bottom: 6px;
+}
+.sol-cta {
+  margin-top: 30px;
+  padding: 38px;
+  border-radius: 18px;
+  background: var(--navy);
+  color: #fff;
+}
+.sol-cta h2 {
+  color: #fff;
+}
+.sol-cta p {
+  max-width: 60ch;
+  margin-top: 10px;
+  color: #c9a9ad;
+}
+.sol-cta .btn {
+  margin-top: 18px;
+}
+.sol-related {
+  margin-top: 46px;
+}
+.sol-related ul {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sol-related a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sol-related a:hover {
+  text-decoration: underline;
+}
+.sol-faq {
+  margin-top: 22px;
+}
+.sol-faq details {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sol-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.sol-faq p {
+  margin-top: 10px;
+}
+.sol-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+.sol-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.sol-card h2 {
+  font-size: 1.15rem;
+}
+.sol-card p {
+  margin: 10px 0 16px;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+.sol-card a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+.sol-card a:hover {
+  text-decoration: underline;
+}
+.sol-footer {
+  padding: 48px 0 24px;
+  background: var(--navy);
+  color: #fff;
+}
+.sol-foot-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 1fr 1fr;
+  gap: 28px;
+}
+.sol-foot-grid a {
+  display: block;
+  margin-bottom: 8px;
+  color: #c9a9ad;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.sol-foot-grid a:hover {
+  color: #fff;
+}
+.sol-foot-title {
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.sol-foot-tag {
+  margin-top: 14px;
+  color: #c9a9ad;
+}
+.sol-foot-bot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: #a78a8e;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 820px) {
+  .sol-nav {
+    gap: 14px;
+  }
+  .sol-nav a {
+    font-size: 0.9rem;
+  }
+  .sol-foot-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .sol-nav a:not(.sol-navbtn) {
+    display: none;
+  }
+  .sol-hero h1 {
+    max-width: none;
+  }
+  .sol-cta {
+    padding: 26px;
+  }
+}

@@ -14,7 +14,7 @@
   gap: 52px;
   animation: mq 36s linear infinite;
   font:
-    700 1rem "Inter",
+    700 1rem var(--font-inter),
     sans-serif;
   color: #5c4b4e;
 }

@@ -1,0 +1,3 @@
+http://darshaai.com/* https://darshaai.com/:splat 301
+http://www.darshaai.com/* https://darshaai.com/:splat 301
+https://www.darshaai.com/* https://darshaai.com/:splat 301

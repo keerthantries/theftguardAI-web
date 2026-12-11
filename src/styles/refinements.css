@@ -23,7 +23,7 @@ body {
   border-radius: 0;
   background: none;
   font:
-    600 0.72rem "IBM Plex Mono",
+    600 0.72rem var(--font-plex),
     monospace;
   color: var(--blue);
   padding-right: 9px;
@@ -144,7 +144,7 @@ body {
   display: grid;
   place-items: center;
   font:
-    600 0.74rem "IBM Plex Mono",
+    600 0.74rem var(--font-plex),
     monospace;
   flex: none;
   background: #1e1215;
@@ -495,7 +495,7 @@ body {
   color: #fff;
   text-decoration: none;
   font:
-    700 0.86rem "Inter",
+    700 0.86rem var(--font-inter),
     sans-serif;
   box-shadow: 0 18px 40px -14px rgba(20, 14, 16, 0.85);
   transition:

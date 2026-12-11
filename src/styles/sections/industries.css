@@ -159,7 +159,7 @@
   border-radius: 999px;
   background: rgba(153, 0, 14, 0.28);
   font:
-    700 0.65rem "IBM Plex Mono",
+    700 0.65rem var(--font-plex),
     ui-monospace,
     monospace;
   letter-spacing: 0.1em;
@@ -223,7 +223,7 @@
 .ind-metrics span {
   display: block;
   font:
-    700 0.6rem "IBM Plex Mono",
+    700 0.6rem var(--font-plex),
     ui-monospace,
     monospace;
   letter-spacing: 0.1em;
@@ -252,7 +252,7 @@
 .ind-mods-label {
   display: block;
   font:
-    700 0.62rem "IBM Plex Mono",
+    700 0.62rem var(--font-plex),
     ui-monospace,
     monospace;
   letter-spacing: 0.12em;
@@ -373,7 +373,7 @@
   justify-content: space-between;
   gap: 10px;
   font:
-    600 0.62rem "IBM Plex Mono",
+    600 0.62rem var(--font-plex),
     ui-monospace,
     monospace;
   letter-spacing: 0.08em;
@@ -421,7 +421,7 @@
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.14);
   font:
-    700 0.58rem "IBM Plex Mono",
+    700 0.58rem var(--font-plex),
     ui-monospace,
     monospace;
   letter-spacing: 0.04em;

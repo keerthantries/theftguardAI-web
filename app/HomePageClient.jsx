@@ -416,7 +416,7 @@ export default function Page() {
       window.addEventListener(ev, attachVideo, { once: true, passive: true }),
     );
     const rafId = requestAnimationFrame(() => {
-      timerId = window.setTimeout(attachVideo, 1500);
+      timerId = window.setTimeout(attachVideo, 3500);
     });
 
     return () => {

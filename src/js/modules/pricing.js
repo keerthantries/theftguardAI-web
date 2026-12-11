@@ -72,51 +72,53 @@ function price(p) {
 function updateFormPlan() {
   var plan = PL[cur];
   var planInput = $("selected-plan-input");
-  var planName = $("selected-plan-name");
   var modulesInput = $("selected-modules-input");
-  var modulesCount = $("selected-plan-modules-count");
+  var summary = $("selected-plan-summary");
 
   if (!plan) {
     if (planInput) planInput.value = "";
-    if (planName) planName.textContent = "Please select a plan";
     if (modulesInput) modulesInput.value = "";
-    if (modulesCount)
-      modulesCount.textContent = "Please select a plan and AI modules";
+    if (summary)
+      summary.textContent = "Please select a plan and AI modules";
     return;
   }
 
   var slug = plan.slug || plan.n.toLowerCase();
   if (planInput) planInput.value = slug;
-  if (planName) planName.textContent = plan.n;
-
   if (modulesInput) modulesInput.value = JSON.stringify(pick);
 
-  if (modulesCount) {
-    if (pick.length === 0) {
-    modulesCount.textContent = "Please select AI modules you would like for your business.";
-  } else {
-    modulesCount.textContent =
-      "Modules selected (" + pick.length + "/" + plan.l + "): " + pick.join(", ");
-  }
-  }
+  if (summary)
+    summary.textContent =
+      plan.n +
+      " · " +
+      pick.length +
+      " of " +
+      plan.l +
+      " AI modules" +
+      (pick.length ? ": " + pick.join(", ") : " selected");
 }
 
 function rp() {
   updateFormPlan();
   var planCount = PL.length;
-  var cols = planCount === 4 ? 4 : planCount === 2 ? 2 : planCount === 1 ? 1 : 3;
+  var cols =
+    planCount === 4 ? 4 : planCount === 2 ? 2 : planCount === 1 ? 1 : 3;
   if ($("plans")) {
     $("plans").style.setProperty("--plan-cols", cols);
   }
   $("plans").innerHTML = PL.map(function (x, i) {
     var tagHtml = x.badgeText
-      ? '<span class="tag">' + x.badgeText + '</span>'
+      ? '<span class="tag">' + x.badgeText + "</span>"
       : x.pop
         ? '<span class="tag">Most chosen</span>'
         : "";
     return (
       '<div class="plan' +
       (i == cur ? " sel" : "") +
+      '" data-slug="' +
+      (x.slug || x.n.toLowerCase()) +
+      '" data-name="' +
+      x.n +
       '">' +
       tagHtml +
       "<h3>" +
@@ -159,12 +161,7 @@ function rp() {
   var L = selected.l;
   $("pk").textContent = "Choose your AI modules";
   $("pn").textContent =
-    selected.n +
-    " plan: " +
-    pick.length +
-    " of " +
-    L +
-    " modules selected.";
+    selected.n + " plan: " + pick.length + " of " + L + " modules selected.";
   $("mods").innerHTML = "";
   MODS.forEach(function (m) {
     var b = document.createElement("button"),
@@ -207,7 +204,10 @@ if ($("modsNext")) {
   };
 }
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/+$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(
+  /\/+$/,
+  "",
+);
 
 fetch(API_BASE + "/plans")
   .then((res) => (res.ok ? res.json() : null))
@@ -228,8 +228,8 @@ fetch(API_BASE + "/plans")
           slug: p.slug,
           p: p.price ?? 0,
           l: limit,
-          pop: p.badge ? 1 : idx === 1 ? 1 : 0,
-          badgeText: p.badge || (idx === 1 ? "Most chosen" : ""),
+          pop: p.badge ? 1 : 0,
+          badgeText: p.badge || "",
           f: p.features || [],
         };
       });

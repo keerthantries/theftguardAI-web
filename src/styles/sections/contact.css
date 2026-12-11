@@ -104,10 +104,19 @@
   gap: 6px;
   font-weight: 600;
   font-size: 0.88rem;
+  position: relative;
 }
 .cform .req {
   color: var(--blue);
   margin-left: 2px;
+}
+.cform .modules-hint .plan-label {
+  white-space: nowrap;
+  font-weight: 700;
+}
+.cform .modules-hint #selected-plan-summary {
+  flex: 1;
+  min-width: 0;
 }
 .cform .modules-hint {
   display: flex;
@@ -217,7 +226,7 @@
     min-height: 64px;
   }
   .phone-row {
-    grid-template-columns: 82px 1fr;
+    grid-template-columns: 70px 1fr;
     gap: 8px;
   }
   .cform .ck {
@@ -286,11 +295,14 @@
 }
 .phone-row {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 74px 1fr;
   gap: 10px;
 }
 .phone-row select {
-  padding: 12px 8px;
+  min-width: 0;
+  padding: 12px 6px;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
 }
 .cform .btn {
   width: 100%;
@@ -306,11 +318,22 @@
   overflow: hidden;
 }
 .field-error {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.8rem;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid #f1c7cc;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #ffc9a8;
+  line-height: 1.35;
+  color: #b3122a;
+  white-space: normal;
+  pointer-events: none;
 }
 .form-status {
   min-height: 1.4rem;

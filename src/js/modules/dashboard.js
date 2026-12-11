@@ -1,4 +1,4 @@
-import { $, reducedMotion } from "../lib/dom.js";
+import { $, $$, reducedMotion } from "../lib/dom.js";
 
 const RM = reducedMotion;
 
@@ -26,13 +26,16 @@ function spark(a) {
   );
 }
 
-/* Video wall - 3 videos repeated in 2 rows */
+/* Video wall - six tiles, five unique clips. Duplicate tiles point at the
+   first clips so the same file is reused from cache. */
 const VIDEOS = [
   "https://res.cloudinary.com/doqbjnliq/video/upload/v1795771812/herovideo_qiguvy.mp4",
   "https://res.cloudinary.com/doqbjnliq/video/upload/v1795771813/clip_50bb4230-541e-4549-802c-b6e4da997cef_1795699861969_bylfxl.mp4",
   "https://res.cloudinary.com/doqbjnliq/video/upload/v1795771812/clip_0630fbc2-9a35-4eb6-b6a7-42825bd6f2dc_1795692153951_lowref.mp4",
+  "https://res.cloudinary.com/doqbjnliq/video/upload/v1796965336/theft-asset_muwx6o.mp4",
+  "https://res.cloudinary.com/doqbjnliq/video/upload/v1796965566/Right_Pocket_zh4unt.mp4",
 ];
-const ORDER = [0, 2, 1, 1, 0, 2];
+const ORDER = [0, 2, 1, 3, 4, 0];
 const LABELS = ["Entrance", "Aisle 2", "Billing", "Stock room", "Aisle 5", "Exit"];
 
 let built = false;
@@ -57,26 +60,76 @@ function build() {
   }
 
   const cams = $("cams");
-  if (cams) {
-    cams.innerHTML = ORDER.map(function (idx, i) {
-      return (
-        '<div class="cam">' +
-        '<video class="wall-video" src="' +
-        VIDEOS[idx] +
-        '" autoPlay loop muted playsInline preload="metadata"></video>' +
-        '<span class="lb">CAM 0' +
-        (i + 1) +
-        " · " +
-        LABELS[i] +
-        '</span><span class="lv">LIVE</span>' +
-        "</div>"
-      );
-    }).join("");
+  if (!cams) return;
+
+  cams.innerHTML = ORDER.map(function (idx, i) {
+    return (
+      '<div class="cam">' +
+      '<video class="wall-video" src="' +
+      VIDEOS[idx] +
+      '" loop muted playsInline preload="metadata"></video>' +
+      '<span class="lb">CAM 0' +
+      (i + 1) +
+      " · " +
+      LABELS[i] +
+      '</span><span class="lv">LIVE</span>' +
+      "</div>"
+    );
+  }).join("");
+
+  playWhenVisible(cams);
+}
+
+/* Play only the tiles on screen; pause the rest to save CPU and data. */
+function playWhenVisible(cams) {
+  const videos = $$(".wall-video", cams);
+  if (!videos.length) return;
+
+  const play = (video) => {
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
+  };
+
+  if (reducedMotion || typeof IntersectionObserver !== "function") {
+    videos.forEach(play);
+    return;
   }
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) play(entry.target);
+        else entry.target.pause();
+      });
+    },
+    { threshold: 0.15 },
+  );
+
+  videos.forEach(function (video) {
+    observer.observe(video);
+  });
 }
 
 function start() {
-  build();
+  const section = $("platform");
+  if (!section) return;
+
+  if (reducedMotion || typeof IntersectionObserver !== "function") {
+    build();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        build();
+        obs.disconnect();
+      });
+    },
+    { rootMargin: "400px 0px" },
+  );
+  observer.observe(section);
 }
 
 if (document.readyState === "loading") {

@@ -60,6 +60,7 @@ export default function AdminShell({ children }) {
   if (!admin) return null;
 
   const logout = () => {
+    if (!window.confirm("Are you sure you want to log out?")) return;
     clearSession();
     router.replace("/admin/login");
   };

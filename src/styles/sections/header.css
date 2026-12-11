@@ -332,6 +332,31 @@ header.solid .logo-text {
   }
   .burger {
     display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .burger span {
+    left: 9px;
+    right: 9px;
+  }
+  .burger span:nth-child(1) {
+    top: 12px;
+  }
+  .burger span:nth-child(2) {
+    top: 17px;
+  }
+  .burger span:nth-child(3) {
+    top: 22px;
+  }
+  .burger[aria-expanded="true"] span:nth-child(1) {
+    top: 17px;
+  }
+  .burger[aria-expanded="true"] span:nth-child(3) {
+    top: 17px;
+  }
+  .nright {
+    margin-left: auto;
   }
   .navbar {
     gap: 12px;

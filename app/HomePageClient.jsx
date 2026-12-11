@@ -1,7 +1,9 @@
 "use client";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import Boot from "../components/Boot";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
+import LazyMount from "../components/LazyMount";
 import { useState, useEffect, useRef } from "react";
 import { submitLead } from "../src/js/lib/api.js";
 
@@ -417,6 +419,9 @@ export default function Page() {
   const [phoneCountry, setPhoneCountry] = useState("IN");
   const [phoneDigits, setPhoneDigits] = useState("");
   const [leadStatus, setLeadStatus] = useState({ state: "idle", msg: "" });
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [businessType, setBusinessType] = useState("Retail");
+  const [businessOther, setBusinessOther] = useState("");
   const phoneLen = PHONE_LENS[phoneCountry] || 10;
 
   function onCountryChange(event) {
@@ -434,27 +439,48 @@ export default function Page() {
     const location = String(data.get("location") || "").trim();
     const digits = phoneDigits.replace(/\D/g, "");
 
-    const fail = (id, msg) => {
-      setLeadStatus({ state: "error", msg });
-      document.getElementById(id)?.focus();
-    };
+    const selectedPlanEl = document.querySelector("#plans .plan.sel");
+    const planSlug = selectedPlanEl?.dataset.slug || data.get("plan") || "";
+    const pickedModules = Array.from(
+      document.querySelectorAll('#mods button[aria-pressed="true"]'),
+    )
+      .map((button) => button.textContent.trim())
+      .filter(Boolean);
+    const aiModules = pickedModules.length
+      ? pickedModules
+      : data.get("aiModules");
 
-    if (!firstName) return fail("first-name", "Please enter your first name.");
-    if (!email) return fail("email", "Please enter your email.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
-      return fail(
-        "email",
-        "Enter a valid email address, e.g. name@company.com.",
-      );
-    if (!digits) return fail("phone", "Please enter your phone number.");
-    if (digits.length !== phoneLen)
-      return fail("phone", `Enter a ${phoneLen}-digit phone number.`);
-    if (!location) return fail("location", "Please enter your store location.");
+    const errors = {};
+    if (!firstName) errors.firstName = "Please enter your name.";
+    else if (/\d/.test(firstName))
+      errors.firstName = "Name cannot contain numbers.";
+    if (!email) errors.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+      errors.email = "Enter a valid email address, e.g. name@company.com.";
+    if (!digits) errors.phone = "Please enter your phone number.";
+    else if (digits.length !== phoneLen)
+      errors.phone = `Enter a ${phoneLen}-digit phone number.`;
+    if (!location) errors.location = "Please enter your store location.";
+    if (businessType === "Other" && !businessOther.trim())
+      errors.businessOther = "Please tell us about your business.";
     if (data.get("consent") !== "on")
-      return fail(
-        "consent",
-        "Please confirm we can contact you about DarshaAI.",
-      );
+      errors.consent = "Please confirm we can contact you about DarshaAI.";
+
+    if (Object.keys(errors).length) {
+      setFieldErrors(errors);
+      setLeadStatus({ state: "idle", msg: "" });
+      const firstId = {
+        firstName: "first-name",
+        email: "email",
+        phone: "phone",
+        location: "location",
+        businessOther: "business-other",
+        consent: "consent",
+      }[Object.keys(errors)[0]];
+      document.getElementById(firstId)?.focus();
+      return;
+    }
+    setFieldErrors({});
 
     setLeadStatus({ state: "pending", msg: "Sending…" });
     try {
@@ -462,15 +488,18 @@ export default function Page() {
         firstName: data.get("firstName"),
         email: data.get("email"),
         phone: `+${PHONE_CODES[phoneCountry] || ""} ${digits}`.trim(),
-        businessType: data.get("businessType"),
+        businessType:
+          businessType === "Other" ? businessOther.trim() : businessType,
         location: data.get("location"),
         message: data.get("message"),
         consent: data.get("consent") === "on",
-        plan: data.get("plan"),
-        aiModules: data.get("aiModules"),
+        plan: planSlug,
+        aiModules,
         company_website: data.get("company_website"),
       });
       setPhoneDigits("");
+      setBusinessType("Retail");
+      setBusinessOther("");
       formEl.reset();
       setLeadStatus({
         state: "success",
@@ -486,6 +515,15 @@ export default function Page() {
       });
     }
   }
+
+  const clearFieldError = (key) =>
+    setFieldErrors((prev) => (prev[key] ? { ...prev, [key]: "" } : prev));
+
+  const resetSentState = () => {
+    setLeadStatus((prev) =>
+      prev.state === "success" ? { state: "idle", msg: "" } : prev,
+    );
+  };
 
   const formatInr = (val) => {
     if (val >= 1e7) return `₹${(val / 1e7).toFixed(2)} crore`;
@@ -610,81 +648,7 @@ export default function Page() {
           </symbol>
         </defs>
       </svg>
-      <header id="hd">
-        <div className="w">
-          <div className="navbar">
-            <a className="logo" href="#top" aria-label="DarshaAI home">
-              <Image
-                src="/darsha-logo.png"
-                alt="DarshaAI — Intelligent CCTV loss prevention logo"
-                width={146}
-                height={34}
-                priority
-              />
-            </a>
-            <nav className="navlinks" id="nl" aria-label="Main">
-              <span className="nbg" id="nbg"></span>
-              <a href="#how">How it works</a>
-              <a href="/solutions/">Solutions</a>
-              <a href="#about">About</a>
-              <a href="#features">AI capabilities</a>
-              <a href="#industries">Industries</a>
-              <a href="#faq">FAQ</a>
-              <a href="#pricing">Pricing</a>
-            </nav>
-            <div className="nright">
-              <a className="btn nbtn" href="#contact">
-                Book a demo{" "}
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-              <button
-                className="burger"
-                id="bgr"
-                aria-controls="mm"
-                aria-label="Open menu"
-                aria-expanded="false"
-              >
-                <span></span>
-                <span></span>
-                <span></span>
-              </button>
-            </div>
-          </div>
-          <div className="mmenu" id="mm">
-            <a href="#how">How it works</a>
-            <a href="/solutions/">Solutions</a>
-            <a href="#about">About</a>
-            <a href="#features">AI capabilities</a>
-            <a href="#industries">Industries</a>
-            <a href="#faq">FAQ</a>
-            <a href="#pricing">Pricing</a>
-            <a className="mbtn" href="#contact">
-              Book a demo{" "}
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader isHome />
 
       <main id="top">
         <section className="hero" id="home">
@@ -926,7 +890,9 @@ export default function Page() {
             </div>
 
             <div className="hiw-visual rv" aria-hidden="true">
-              <HowPhone step={hiwStep} />
+              <LazyMount minHeight={500}>
+                <HowPhone step={hiwStep} />
+              </LazyMount>
               <p className="hiw-cap" key={hiwStep}>
                 {HIW_STEPS[hiwStep].cap}
               </p>
@@ -1204,7 +1170,9 @@ export default function Page() {
                 aria-label={`Live demo: ${capCur.title}`}
               >
                 <div className="cap-view">
-                  <CapScene key={capCur.key} k={capCur.key} />
+                  <LazyMount minHeight={280}>
+                    <CapScene key={capCur.key} k={capCur.key} />
+                  </LazyMount>
                   <i className="cap-scan" aria-hidden="true"></i>
                   <span className="cap-corner c1"></span>
                   <span className="cap-corner c2"></span>
@@ -1939,7 +1907,13 @@ export default function Page() {
                 <i></i>
               </div>
             </div>
-            <form className="cform rv" onSubmit={handleLeadSubmit} noValidate>
+            <form
+              className="cform rv"
+              onSubmit={handleLeadSubmit}
+              onInput={resetSentState}
+              onChange={resetSentState}
+              noValidate
+            >
               <input
                 type="hidden"
                 name="plan"
@@ -1971,12 +1945,14 @@ export default function Page() {
                   }
                 }}
               >
-                Please select a plan and AI modules
+                <span id="selected-plan-summary">
+                  Please select a plan and AI modules
+                </span>
               </div>
               <div className="fg2">
                 <label>
                   <span>
-                    First name{" "}
+                    Name{" "}
                     <span className="req" aria-hidden="true">
                       *
                     </span>
@@ -1989,7 +1965,19 @@ export default function Page() {
                     maxLength="60"
                     autoComplete="given-name"
                     aria-describedby="first-name-error"
+                    onInput={(e) => {
+                      e.currentTarget.value = e.currentTarget.value.replace(
+                        /\d/g,
+                        "",
+                      );
+                      clearFieldError("firstName");
+                    }}
                   />
+                  {fieldErrors.firstName && (
+                    <span id="first-name-error" className="field-error">
+                      {fieldErrors.firstName}
+                    </span>
+                  )}
                 </label>
                 <label>
                   <span>
@@ -2007,7 +1995,13 @@ export default function Page() {
                     inputMode="email"
                     autoComplete="email"
                     aria-describedby="email-error"
+                    onInput={() => clearFieldError("email")}
                   />
+                  {fieldErrors.email && (
+                    <span id="email-error" className="field-error">
+                      {fieldErrors.email}
+                    </span>
+                  )}
                 </label>
                 <label className="fg-phone">
                   <span>
@@ -2040,6 +2034,7 @@ export default function Page() {
                       autoComplete="tel-national"
                       aria-describedby="phone-error"
                       value={phoneDigits}
+                      onInput={() => clearFieldError("phone")}
                       onChange={(e) =>
                         setPhoneDigits(
                           e.target.value.replace(/\D/g, "").slice(0, phoneLen),
@@ -2047,12 +2042,25 @@ export default function Page() {
                       }
                     />
                   </div>
+                  {fieldErrors.phone && (
+                    <span id="phone-error" className="field-error">
+                      {fieldErrors.phone}
+                    </span>
+                  )}
                 </label>
               </div>
               <div className="fg2">
                 <label>
                   Business type
-                  <select id="business-type" name="businessType">
+                  <select
+                    id="business-type"
+                    name="businessType"
+                    value={businessType}
+                    onChange={(e) => {
+                      setBusinessType(e.target.value);
+                      resetSentState();
+                    }}
+                  >
                     <option value="Retail">Retail</option>
                     <option value="Supermarket">Supermarket</option>
                     <option value="Pharmacy">Pharmacy</option>
@@ -2078,9 +2086,43 @@ export default function Page() {
                     maxLength="80"
                     autoComplete="address-level2"
                     aria-describedby="location-error"
+                    onInput={() => clearFieldError("location")}
                   />
+                  {fieldErrors.location && (
+                    <span id="location-error" className="field-error">
+                      {fieldErrors.location}
+                    </span>
+                  )}
                 </label>
               </div>
+              {businessType === "Other" && (
+                <label>
+                  <span>
+                    Tell us about your business{" "}
+                    <span className="req" aria-hidden="true">
+                      *
+                    </span>
+                  </span>
+                  <input
+                    id="business-other"
+                    name="businessOther"
+                    type="text"
+                    maxLength="80"
+                    placeholder="e.g. Electronics showroom"
+                    aria-describedby="business-other-error"
+                    value={businessOther}
+                    onChange={(e) => {
+                      setBusinessOther(e.target.value);
+                      clearFieldError("businessOther");
+                    }}
+                  />
+                  {fieldErrors.businessOther && (
+                    <span id="business-other-error" className="field-error">
+                      {fieldErrors.businessOther}
+                    </span>
+                  )}
+                </label>
+              )}
               <label>
                 Message
                 <textarea
@@ -2092,13 +2134,24 @@ export default function Page() {
                 ></textarea>
               </label>
               <label className="ck">
-                <input id="consent" name="consent" type="checkbox" required />
+                <input
+                  id="consent"
+                  name="consent"
+                  type="checkbox"
+                  required
+                  onChange={() => clearFieldError("consent")}
+                />
                 <span>
                   I give permission to contact me about DarshaAI.{" "}
                   <span className="req" aria-hidden="true">
                     *
                   </span>
                 </span>
+                {fieldErrors.consent && (
+                  <span id="consent-error" className="field-error">
+                    {fieldErrors.consent}
+                  </span>
+                )}
               </label>
               <div className="hp-field" aria-hidden="true">
                 <label>
@@ -2134,70 +2187,7 @@ export default function Page() {
           </div>
         </section>
       </main>
-      <footer>
-        <div className="w">
-          <div className="fc4">
-            <div>
-              <a href="#top" aria-label="DarshaAI home">
-                <Image
-                  className="flogo"
-                  src="/darsha-logo-dark.png"
-                  alt="DarshaAI — Intelligent CCTV loss prevention logo"
-                  width={131}
-                  height={46}
-                />
-              </a>
-              <p>Intelligence in Every Frame.</p>
-            </div>
-            <div>
-              <h2 className="fcol-title">Solutions</h2>
-              <a href="/solutions/retail-theft-detection/">
-                Retail theft detection
-              </a>
-              <a href="/solutions/cctv-ai-analytics/">CCTV AI analytics</a>
-              <a href="/solutions/supermarket-loss-prevention/">
-                Supermarket loss prevention
-              </a>
-              <a href="/solutions/warehouse-security-ai/">
-                Warehouse security AI
-              </a>
-              <a href="/solutions/pharmacy-shoplifting-prevention/">
-                Pharmacy shoplifting prevention
-              </a>
-            </div>
-            <div>
-              <h2 className="fcol-title">Product</h2>
-              <a href="#features">AI features</a>
-              <a href="#platform">Dashboard</a>
-              <a href="#assistant">AI assistant</a>
-              <a href="#pricing">Pricing</a>
-            </div>
-            <div>
-              <h2 className="fcol-title">Company</h2>
-              <a href="#about">About</a>
-              <a href="#industries">Industries</a>
-              <a href="#faq">FAQ</a>
-            </div>
-            <div>
-              <h2 className="fcol-title">Contact</h2>
-              <a href="#contact">Request a demo</a>
-              <a href="mailto:info@vsaastechnologies.com?subject=DarshaAI%20enquiry">
-                info@vsaastechnologies.com
-              </a>
-            </div>
-          </div>
-          <div className="fbot">
-            <span>
-              © 2026{" "}
-              <span className="brand">
-                Darsha<sup>AI</sup>
-              </span>
-              . All rights reserved.
-            </span>
-            <span>Works on existing CCTV</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter isHome />
 
       <a className="fab" id="fab" href="#assistant">
         <i>✦</i>Ask DarshaAI

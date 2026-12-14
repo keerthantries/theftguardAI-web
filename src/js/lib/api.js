@@ -26,7 +26,9 @@ export async function submitLead(values) {
     if (error.name === "AbortError") {
       throw new Error("The request timed out. Please try again.");
     }
-    throw error;
+    throw new Error(
+      "We couldn't reach the server. Check your connection and try again.",
+    );
   } finally {
     clearTimeout(timer);
   }
@@ -34,10 +36,19 @@ export async function submitLead(values) {
   if (!response.ok) {
     const detail = await response.json().catch(() => null);
     const message =
-      detail?.errors?.map((e) => e.message).join(" ") || detail?.message || "";
-    throw new Error(
-      `Lead submission failed with status ${response.status}${message ? `: ${message}` : ""}`,
-    );
+      detail?.errors?.map((e) => e.message).filter(Boolean).join(" ") ||
+      detail?.message ||
+      "";
+    const fallback =
+      response.status === 429
+        ? "Too many requests. Please wait a moment and try again."
+        : response.status >= 500
+          ? "Our server is having trouble right now. Please try again in a moment."
+          : "Please check your details and try again.";
+    const error = new Error(message || fallback);
+    error.status = response.status;
+    error.fields = detail?.errors || [];
+    throw error;
   }
 
   return response.json().catch(() => ({ ok: true }));

@@ -36,12 +36,18 @@ function spy() {
   });
 
   links.forEach((link, index) => {
+    // Page links (e.g. /solutions/) are not scroll targets — keep their state.
+    if (!sections[index]) return;
     const active = index === current;
     link.classList.toggle("act", active);
     if (active) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
-  moveHighlight(current >= 0 ? links[current] : null);
+  const activeLink =
+    current >= 0
+      ? links[current]
+      : links.find((link) => link.classList.contains("act"));
+  moveHighlight(activeLink || null);
 
   if (fab && assistant) {
     const insideAssistant =

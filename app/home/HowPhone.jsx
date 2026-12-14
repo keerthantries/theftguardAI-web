@@ -1,9 +1,9 @@
 "use client";
 
 const HIW_CH = [
-  { name: "DVR 57 · Channel 10", sub: "RTSP · 1080p" },
-  { name: "DVR 57 · Channel 11", sub: "RTSP · 1080p" },
-  { name: "NVR 02 · Channel 04", sub: "ONVIF · 1080p" },
+  { name: "Aisle 4 · Camera 10", sub: "Connected" },
+  { name: "Aisle 4 · Camera 11", sub: "Connected" },
+  { name: "Counter · Camera 04", sub: "Connected" },
 ];
 
 const HIW_NAV = [

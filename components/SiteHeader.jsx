@@ -9,8 +9,9 @@ const NAV = [
   { hash: "#pricing", label: "Pricing" },
 ];
 
-export default function SiteHeader({ isHome = false }) {
+export default function SiteHeader({ isHome = false, activePage = "" }) {
   const link = (hash) => (isHome ? hash : `/${hash}`);
+  const solutionsActive = activePage === "solutions";
 
   return (
     <header id="hd">
@@ -36,7 +37,13 @@ export default function SiteHeader({ isHome = false }) {
                 {item.label}
               </a>
             ))}
-            <a href="/solutions/">Solutions</a>
+            <a
+              href="/solutions/"
+              className={solutionsActive ? "act" : undefined}
+              aria-current={solutionsActive ? "page" : undefined}
+            >
+              Solutions
+            </a>
           </nav>
           <div className="nright">
             <a className="btn nbtn" href={link("#contact")}>
@@ -72,7 +79,13 @@ export default function SiteHeader({ isHome = false }) {
               {item.label}
             </a>
           ))}
-          <a href="/solutions/">Solutions</a>
+          <a
+            href="/solutions/"
+            className={solutionsActive ? "act" : undefined}
+            aria-current={solutionsActive ? "page" : undefined}
+          >
+            Solutions
+          </a>
           <a className="mbtn" href={link("#contact")}>
             Book a demo{" "}
             <svg

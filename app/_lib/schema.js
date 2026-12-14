@@ -36,7 +36,7 @@ export const SOFTWARE_APPLICATION = {
   applicationCategory: "BusinessApplication",
   description:
     "Turn your existing security cameras into intelligent eyes. Darsha AI detects suspicious activities, identifies potential losses and sends real-time video alerts directly to your phone — helping your team act before it's too late.",
-  operatingSystem: "Web, Edge, IP CCTV / RTSP / ONVIF",
+  operatingSystem: "Web, Edge, existing CCTV",
   url: `${SITE_URL}/`,
 };
 
@@ -45,7 +45,7 @@ export const FAQ_ITEMS = [
   {
     question: "Do I need new cameras?",
     answer:
-      "No. DarshaAI connects to existing IP cameras and recorders. Image quality and angle affect accuracy, and we check them during setup.",
+      "No. DarshaAI connects to the cameras you already use. Image quality and angle affect accuracy, and we check them during setup.",
   },
   {
     question: "How accurate is detection?",

@@ -18,7 +18,7 @@ export const SOLUTIONS = [
       {
         h2: "What DarshaAI looks for on the shop floor",
         paras: [
-          "The platform is built around the loss patterns that retail teams already know, expressed as detection modules you can switch on for each store. You choose the modules that match your format, and the system applies them to the cameras that cover the relevant zones.",
+          "The platform is built around the loss patterns that retail teams already know. You choose what each store should watch for, and the system applies it to the cameras that cover those areas.",
         ],
         subs: [
           {
@@ -44,22 +44,22 @@ export const SOLUTIONS = [
       {
         h2: "From alert to evidence in seconds",
         paras: [
-          "Every alert carries a short clip with the time, camera name and location. The same alert reaches the dashboard and the mobile app, so a floor supervisor can act without returning to a control room. The clip is the evidence. There is no need to search a recorder or scrub through a timeline while the situation is still developing.",
+          "Every alert carries a short clip with the time, camera name and location. The same alert reaches the dashboard and the mobile app, so a floor supervisor can act without returning to a control room. The clip is the evidence. There is no need to search old footage or scrub through a timeline while the situation is still developing.",
           "Alerts can be routed to the right person for the shift, and every confirmation or rejection is recorded. Over time the pattern library reflects your store rather than a generic template. Managers can review the log at the end of the day and see which zones generate useful alerts and which need a camera angle or a zone boundary adjusted.",
         ],
       },
       {
         h2: "A pilot that fits your existing stores",
         paras: [
-          "DarshaAI connects to IP cameras and recorders over RTSP or ONVIF, so there is no new camera hardware to buy. Setup starts with a short review of image quality and camera angles, because both affect accuracy. Zones are then marked on the live view for shelves, counters and staff areas, and the team agrees which modules matter for the first phase.",
-          "Processing runs on site, which keeps the system working when the internet connection drops. Alerts and clips sync to the cloud when the link returns. Access is role-based, and footage stays on your network unless you choose cloud sync. Most stores reach a working pilot in days rather than weeks, because the only thing being added is intelligence on top of the cameras that are already installed.",
+          "DarshaAI connects to the cameras you already use, so there is no new camera hardware to buy. Setup starts with a short review of image quality and camera angles, because both affect accuracy. The areas that matter are then marked on the live view for shelves, counters and staff areas, and the team agrees what to watch for in the first phase.",
+          "The system keeps working even if the internet connection drops. Alerts and clips sync when the link returns. Access is role-based, and footage stays on your network unless you choose cloud sync. Most stores reach a working pilot in days rather than weeks, because the only thing being added is intelligence on top of the cameras that are already installed.",
         ],
       },
     ],
     faqs: [
       {
         q: "Do we need to replace our current cameras?",
-        a: "No. DarshaAI works with existing IP cameras and recorders over RTSP or ONVIF. We review image quality and angles during setup, because placement affects what the system can reliably detect.",
+        a: "No. DarshaAI connects to the cameras you already use. We review image quality and angles during setup, because placement affects what the system can reliably detect.",
       },
       {
         q: "Will staff get a video clip with each alert?",
@@ -67,7 +67,7 @@ export const SOLUTIONS = [
       },
       {
         q: "Does it work when the internet is down?",
-        a: "Processing runs on site, so detection continues offline. Alerts and clips sync to the cloud when the connection returns.",
+        a: "Alerts continue even if the connection drops, and sync when it returns.",
       },
     ],
     related: [
@@ -88,20 +88,20 @@ export const SOLUTIONS = [
       {
         h2: "What CCTV AI analytics actually does",
         paras: [
-          "A conventional CCTV system is a recording tool. It stores footage and waits for someone to review it after an incident. Analytics changes the camera from a passive recorder into an active sensor. The system looks at movement, posture, object interaction and zone boundaries, then compares what it sees with the risk patterns configured for that site.",
+          "A conventional CCTV system is a recording tool. It stores footage and waits for someone to review it after an incident. Analytics changes the camera from a passive observer into an active safety layer. The system looks at movement, posture, object interaction and zone boundaries, then compares what it sees with the risk patterns configured for that site.",
           "DarshaAI applies this to retail stores, pharmacies, warehouses and hospitality spaces. The output is not a dashboard full of raw detections. It is a short, ranked list of events that deserve attention, each with a video clip and the context needed to decide what to do next. Teams spend their time responding instead of searching.",
         ],
       },
       {
         h2: "Built on the cameras you already own",
         paras: [
-          "The platform connects to IP cameras and recorders over RTSP or ONVIF. Existing image quality and camera placement matter, so setup begins with a practical review of what each camera can see. Wide overhead views of shelves work well for concealment detection. Counters need a clear line of sight to hands and bags. Perimeter cameras need stable framing.",
+          "The platform connects to the cameras you already use. Existing image quality and camera placement matter, so setup begins with a practical review of what each camera can see. Wide overhead views of shelves work well for concealment detection. Counters need a clear line of sight to hands and bags. Perimeter cameras need stable framing.",
         ],
         subs: [
           {
-            h3: "On-site processing",
+            h3: "Runs reliably",
             paras: [
-              "Video is processed on site rather than streamed continuously to a remote server. This keeps bandwidth use low and keeps detection running when the internet connection is interrupted. When the link returns, alerts and clips sync to the cloud so the record stays complete.",
+              "The system is designed to keep working even if your internet connection drops. Alerts and clips sync once the connection returns.",
             ],
           },
           {
@@ -115,36 +115,36 @@ export const SOLUTIONS = [
       {
         h2: "The signals that matter to a loss prevention team",
         paras: [
-          "DarshaAI ships with modules for the events that repeatedly appear in shrink reports and incident logs. Concealment and pocketing cover the moment an item disappears into clothing or a bag. Billing gaps cover the mismatch between items on the counter and items that pass the scanner. Cart and trolley walkouts cover exits that bypass checkout.",
-          "Zone modules cover stockrooms, cash offices, loading bays and other restricted areas. Loitering and dwell detection highlight unusual time spent near high-value displays. Queue and flow modules flag bottlenecks that create both service problems and theft opportunities. Each module can be enabled per store, so a small format is not forced to manage settings designed for a warehouse.",
+          "DarshaAI watches for the events that repeatedly appear in shrink reports and incident logs. Concealment and pocketing cover the moment an item disappears into clothing or a bag. Billing gaps cover the mismatch between items on the counter and items that pass the scanner. Cart and trolley walkouts cover exits that bypass checkout.",
+          "Zone coverage includes stockrooms, cash offices, loading bays and other restricted areas. Loitering and dwell detection highlight unusual time spent near high-value displays. Queue and flow alerts flag bottlenecks that create both service problems and theft opportunities. Each can be enabled per store, so a small format is not forced to manage settings designed for a warehouse.",
         ],
       },
       {
         h2: "What a useful alert looks like",
         paras: [
-          "An alert is only useful if it arrives quickly and carries enough context to act. DarshaAI sends the camera name, time, location and a short clip in one notification. The clip shows the approach, the action and the exit, so the reviewer does not need to open a separate recorder. The same event appears in the dashboard log for later review.",
+          "An alert is only useful if it arrives quickly and carries enough context to act. DarshaAI sends the camera name, time, location and a short clip in one notification. The clip shows the approach, the action and the exit, so the reviewer does not need to open a separate system. The same event appears in the dashboard log for later review.",
           "Staff can mark an alert as reviewed or as a false alarm. Those decisions feed back into the system and help tune sensitivity for that store. Over a pilot, the mix of alerts should become more relevant, and the team should spend less time dismissing noise. That feedback loop is the difference between a demo and a tool that earns a place in daily operations.",
         ],
       },
       {
         h2: "Start with one site, then scale",
         paras: [
-          "A pilot usually starts with a single store and a small set of modules. The goal is to prove detection quality on real footage before expanding. Setup covers camera review, zone marking, module selection and a short calibration period. Because nothing is being replaced, the project does not depend on a hardware rollout.",
+          "A pilot usually starts with a single store and a small set of alerts. The goal is to prove detection quality on real footage before expanding. Setup covers camera review, area marking, alert selection and a short calibration period. Because nothing is being replaced, the project does not depend on a hardware rollout.",
           "Once the first site is working, adding another store is mostly a configuration exercise. The same dashboard covers every branch, with permissions that match your operating model. Teams keep one view of alerts, one evidence trail and one place to review how the system is performing.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Is this a replacement for our VMS or recorder?",
-        a: "No. DarshaAI sits alongside your existing recording setup and reads the camera feeds. Your recorder keeps doing its job while analytics adds detection and alerting on top.",
+        q: "Is this a replacement for our current CCTV setup?",
+        a: "No. DarshaAI sits alongside your existing setup and reads the camera feeds. Your current recording keeps running while analytics adds detection and alerting on top.",
       },
       {
         q: "How much bandwidth does it use?",
-        a: "Processing runs on site, so video does not need to be streamed continuously to the cloud. Alerts and short clips sync when a connection is available.",
+        a: "It keeps working even if the connection drops, and alerts sync when a connection is available.",
       },
       {
-        q: "Can we choose which modules run in each store?",
+        q: "Can we choose what each store watches for?",
         a: "Yes. Modules are enabled per store, so a supermarket, a pharmacy and a warehouse can each run the detections that match their layout and risk profile.",
       },
     ],
@@ -206,7 +206,7 @@ export const SOLUTIONS = [
       {
         h2: "A practical rollout for a grocery chain",
         paras: [
-          "Start with one store and the modules that match its biggest known losses. Review the cameras that cover those zones, mark the boundaries and run a short calibration period. Staff learn what a useful alert looks like, and managers learn which parts of the day need the most attention.",
+          "Start with one store and the alerts that match its biggest known losses. Review the cameras that cover those zones, mark the boundaries and run a short calibration period. Staff learn what a useful alert looks like, and managers learn which parts of the day need the most attention.",
           "When the first store is stable, repeat the configuration for the next branch. Because DarshaAI works with existing cameras, expansion does not wait for a hardware order. The dashboard gives head office a single view of alerts across stores while each branch keeps the access it needs.",
         ],
       },
@@ -218,7 +218,7 @@ export const SOLUTIONS = [
       },
       {
         q: "Will it work in a store with older cameras?",
-        a: "It depends on image quality and angle. DarshaAI connects over RTSP or ONVIF, and setup includes a review of what each camera can see before detection is enabled.",
+        a: "It depends on image quality and angle. DarshaAI connects to the cameras you already use, and setup includes a review of what each camera can see before detection is enabled.",
       },
       {
         q: "Do we need staff to watch a live wall of monitors?",
@@ -276,15 +276,15 @@ export const SOLUTIONS = [
       {
         h2: "Alerts and evidence for shift teams",
         paras: [
-          "Every alert carries the camera, time, zone and a short clip. The security desk can review the event immediately, and a supervisor can confirm or reject it from the dashboard. The same log supports an investigation later, because the clip is already attached to the event rather than buried in a recorder.",
+          "Every alert carries the camera, time, zone and a short clip. The security desk can review the event immediately, and a supervisor can confirm or reject it from the dashboard. The same log supports an investigation later, because the clip is already attached to the event rather than buried in old footage.",
           "Role-based access matters on a site with contractors and multiple shifts. The control room sees the full site, a shift lead sees the zones they own, and access to footage is limited to the people who need it. Video stays on the local network unless cloud sync is enabled.",
         ],
       },
       {
         h2: "Running offline and scaling across sites",
         paras: [
-          "Warehouses often sit on connections that are less reliable than a retail store. DarshaAI processes video on site, so detection continues when the link drops. Alerts and clips sync when the connection returns, which means a brief outage does not create a blind spot in the record.",
-          "For operators with several sites, the dashboard can present each location in the same way. A pilot at one warehouse proves detection quality on real dock and perimeter footage. Expanding to another site is then a matter of repeating the zone setup and choosing the modules that fit that location.",
+          "Warehouses often sit on connections that are less reliable than a retail store. DarshaAI is designed to keep detecting when the link drops. Alerts and clips sync when the connection returns, which means a brief outage does not create a blind spot in the record.",
+          "For operators with several sites, the dashboard can present each location in the same way. A pilot at one warehouse proves detection quality on real dock and perimeter footage. Expanding to another site is then a matter of repeating the area setup and choosing what to watch for at that location.",
         ],
       },
     ],
@@ -295,7 +295,7 @@ export const SOLUTIONS = [
       },
       {
         q: "Does it need a stable internet connection?",
-        a: "No. Processing runs on site, so detection keeps working during an outage. Alerts and clips sync to the cloud when the connection returns.",
+        a: "No. Detection keeps working during an outage, and alerts sync when the connection returns.",
       },
       {
         q: "How are contractors handled?",
@@ -360,7 +360,7 @@ export const SOLUTIONS = [
       {
         h2: "Setup without disrupting the counter",
         paras: [
-          "DarshaAI connects to existing IP cameras over RTSP or ONVIF. During setup, the team reviews image quality, marks the OTC and cosmetics shelves, sets the vault and dispensary boundaries, and chooses the modules that match the store's known losses. Processing runs on site, so the system keeps working if the connection drops.",
+          "DarshaAI connects to your existing cameras. During setup, the team reviews image quality, marks the OTC and cosmetics shelves, sets the vault and dispensary boundaries, and agrees what to watch for based on the store's known losses. The system keeps working if the connection drops.",
           "Because nothing is being replaced, the pilot can start with the cameras and shelving already in place. Access is role-based and footage stays on the local network unless cloud sync is enabled. The first phase is about proving detection quality on real footage before expanding to other branches.",
         ],
       },
@@ -376,7 +376,7 @@ export const SOLUTIONS = [
       },
       {
         q: "Is footage stored in the cloud?",
-        a: "Processing runs on site, and video stays on your network unless you enable cloud sync. Access to alerts and clips is role-based.",
+        a: "Video stays on your network unless you enable cloud sync, and access to alerts and clips is role-based.",
       },
     ],
     related: [

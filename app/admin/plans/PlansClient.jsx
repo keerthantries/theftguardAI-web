@@ -9,6 +9,7 @@ const EMPTY = {
   tagline: "",
   price: "",
   priceLabel: "",
+  aiModuleLimit: 4,
   unit: "/ store / month",
   features: "",
   badge: "",
@@ -43,6 +44,7 @@ export default function PlansPage() {
     setForm({
       ...p,
       price: p.price ?? "",
+      aiModuleLimit: p.aiModuleLimit ?? 4,
       features: (p.features || []).join("\n"),
     });
   };
@@ -66,6 +68,7 @@ export default function PlansPage() {
           ? ""
           : form.priceLabel,
       price: form.price === "" ? null : Number(form.price),
+      aiModuleLimit: Math.min(12, Math.max(1, Math.round(Number(form.aiModuleLimit)) || 4)),
       order: Number(form.order) || 0,
       active: !!form.active,
       features: form.features
@@ -149,7 +152,7 @@ export default function PlansPage() {
           <table className="adm-table">
             <thead>
               <tr>
-                {["Order", "Name", "Slug", "Price", "Features", "Status", ""].map((h) => (
+                {["Order", "Name", "Slug", "Price", "AI modules", "Features", "Status", ""].map((h) => (
                   <th key={h} className={h === "" ? "cell-right" : undefined}>{h}</th>
                 ))}
               </tr>
@@ -157,7 +160,7 @@ export default function PlansPage() {
             <tbody>
               {plans.length === 0 && (
                 <tr>
-                  <td colSpan={7}>
+                  <td colSpan={8}>
                     <div className="adm-empty">
                       <Inbox size={26} />
                       <span>No plans configured.</span>
@@ -181,6 +184,7 @@ export default function PlansPage() {
                     {p.priceLabel}{" "}
                     <span style={{ color: "var(--adm-muted)", fontWeight: 400 }}>{p.unit}</span>
                   </td>
+                  <td><span className="badge badge-soft">{p.aiModuleLimit ?? 4} of 12</span></td>
                   <td><span className="badge badge-soft">{p.features?.length || 0} features</span></td>
                   <td>
                     <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -270,11 +274,21 @@ export default function PlansPage() {
                 </div>
                 <div className="field">
                   <label className="label">Price *</label>
-                  <input type="number" required min="0" className="input" value={form.price} onChange={set("price")} />
+                  <input type="number" required min="0" max="9999999" className="input" value={form.price} onChange={set("price")} />
+                  <span style={{ fontSize: 10.5, color: "var(--adm-faint)" }}>
+                    Up to 7 digits (max ₹99,99,999).
+                  </span>
                 </div>
                 <div className="field">
                   <label className="label">Price label *</label>
                   <input required className="input" value={form.priceLabel} onChange={set("priceLabel")} placeholder="auto" />
+                </div>
+                <div className="field">
+                  <label className="label">AI modules limit *</label>
+                  <input type="number" required min="1" max="12" className="input" value={form.aiModuleLimit} onChange={set("aiModuleLimit")} />
+                  <span style={{ fontSize: 10.5, color: "var(--adm-faint)" }}>
+                    Modules this plan can unlock (1–12).
+                  </span>
                 </div>
                 <div className="field">
                   <label className="label">Unit *</label>
@@ -351,6 +365,7 @@ export default function PlansPage() {
               <dl style={{ display: "grid", gridTemplateColumns: "96px 1fr", gap: "9px 14px", margin: 0, fontSize: 11.5 }}>
                 {[
                   ["Price", view.price != null ? `${view.priceLabel || `₹${view.price}`} ${view.unit || ""}`.trim() : "Custom"],
+                  ["AI modules", view.aiModuleLimit ?? 4],
                   ["Slug", view.slug],
                   ["Order", view.order],
                   ["Status", view.active ? "Active on storefront" : "Hidden from storefront"],

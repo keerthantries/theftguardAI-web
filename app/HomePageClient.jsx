@@ -37,7 +37,7 @@ function HxLink({ side, dir }) {
 const HIW_STEPS = [
   {
     title: "Connect",
-    text: "Link existing IP cameras and recorders over RTSP or ONVIF.",
+    text: "Connect to the cameras you already have. No new hardware needed.",
     cap: "Every channel goes live in the app. No new hardware.",
   },
 
@@ -335,7 +335,7 @@ const CAP_SMART = [
   {
     ico: "i9",
     title: "Works on your cameras",
-    text: "Connects over RTSP or ONVIF. Nothing to replace.",
+    text: "Works with the cameras you already use. Nothing to replace.",
   },
   {
     ico: "i5",
@@ -491,8 +491,13 @@ export default function Page() {
     else if (/\d/.test(firstName))
       errors.firstName = "Name cannot contain numbers.";
     if (!email) errors.email = "Please enter your email.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
-      errors.email = "Enter a valid email address, e.g. name@company.com.";
+    else if (
+      !/^[A-Za-z0-9](?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(
+        email,
+      ) ||
+      /\.\./.test(email)
+    )
+      errors.email = "Please enter a valid email address.";
     if (!digits) errors.phone = "Please enter your phone number.";
     else if (digits.length !== phoneLen)
       errors.phone = `Enter a ${phoneLen}-digit phone number.`;
@@ -543,11 +548,19 @@ export default function Page() {
       });
     } catch (error) {
       console.error("[lead-form]", error);
+      const fieldMap = {};
+      (error?.fields || []).forEach((item) => {
+        if (item?.field && item?.message) fieldMap[item.field] = item.message;
+      });
+      if (Object.keys(fieldMap).length) {
+        setFieldErrors((prev) => ({ ...prev, ...fieldMap }));
+      }
       setLeadStatus({
         state: "error",
         msg: /timed out/i.test(error?.message || "")
           ? "The request timed out. Please try again, or email info@vsaastechnologies.com."
-          : "Something went wrong. Please try again, or email info@vsaastechnologies.com.",
+          : error?.message ||
+            "Something went wrong. Please try again, or email info@vsaastechnologies.com.",
       });
     }
   }
@@ -1414,8 +1427,8 @@ export default function Page() {
                   Retail · Hardware Stores
                 </b>
                 <p>
-                  One unified vision engine connecting via RTSP/ONVIF streams.
-                  No sensor rewiring needed.
+                  One unified platform working with the cameras you already
+                  have. No sensor rewiring needed.
                 </p>
               </div>
               <a className="btn" href="#contact">
@@ -1797,9 +1810,9 @@ export default function Page() {
                 <details>
                   <summary>Do I need new cameras?</summary>
                   <p>
-                    No. DarshaAI connects to existing IP cameras and recorders.
-                    Image quality and angle affect accuracy, and we check them
-                    during setup.
+                    No. DarshaAI connects to the cameras you already use. Image
+                    quality and angle affect accuracy, and we check them during
+                    setup.
                   </p>
                 </details>
                 <details>

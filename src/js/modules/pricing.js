@@ -63,11 +63,17 @@ var cur = -1,
   yr = false,
   pick = [];
 function price(p) {
-  return p
-    ? "₹" +
-        Math.round(yr ? p * 0.8 : p).toLocaleString("en-IN") +
-        "<small> / store / month</small>"
-    : "Custom<small> pricing</small>";
+  if (!p) return "Custom<small> pricing</small>";
+  var value = Math.min(Math.round(yr ? p * 0.8 : p), 9999999);
+  var amount = value.toLocaleString("en-IN");
+  var long = amount.replace(/\D/g, "").length >= 6 ? ' class="price-sm"' : "";
+  return (
+    "<span" +
+    long +
+    ">₹" +
+    amount +
+    "</span><small> / store / month</small>"
+  );
 }
 function updateFormPlan() {
   var plan = PL[cur];
@@ -214,14 +220,17 @@ fetch(API_BASE + "/plans")
   .then((data) => {
     if (data?.ok && Array.isArray(data.plans) && data.plans.length > 0) {
       PL = data.plans.map((p, idx) => {
-        let limit = 4;
-        const slug = p.slug?.toLowerCase() || "";
-        if (slug.includes("starter")) limit = 4;
-        else if (slug.includes("growth")) limit = 8;
-        else if (slug.includes("enterprise")) limit = MODS.length;
-        else if (idx === 0) limit = 4;
-        else if (idx === 1) limit = 8;
-        else limit = MODS.length;
+        let limit = Number(p.aiModuleLimit);
+        if (!Number.isFinite(limit) || limit <= 0) {
+          const slug = p.slug?.toLowerCase() || "";
+          if (slug.includes("starter")) limit = 4;
+          else if (slug.includes("growth")) limit = 8;
+          else if (slug.includes("enterprise")) limit = MODS.length;
+          else if (idx === 0) limit = 4;
+          else if (idx === 1) limit = 8;
+          else limit = MODS.length;
+        }
+        limit = Math.max(1, Math.min(MODS.length, Math.round(limit)));
 
         return {
           n: p.name,

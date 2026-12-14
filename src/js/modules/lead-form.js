@@ -87,7 +87,8 @@ function init(form) {
       status.dataset.state = "error";
       status.textContent = /timed out/i.test(error?.message || "")
         ? "The request timed out. Please try again, or email info@vsaastechnologies.com."
-        : "Something went wrong. Please try again, or email info@vsaastechnologies.com.";
+        : error?.message ||
+          "Something went wrong. Please try again, or email info@vsaastechnologies.com.";
     } finally {
       setBusy(false);
       submit.disabled = form.classList.contains("is-sent");
@@ -112,7 +113,7 @@ function validate(field) {
   }
   if (field.required && !field.value.trim()) return "This field is required.";
   if (field.type === "email" && field.value && !field.checkValidity()) {
-    return "Enter a valid email address.";
+    return "Please enter a valid email address.";
   }
   if (field.type === "tel" && field.value) {
     const digits = field.value.replace(/\D/g, "");

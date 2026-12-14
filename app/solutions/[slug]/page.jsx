@@ -71,8 +71,8 @@ export default async function SolutionPage({ params }) {
                 <span className="sol-card-kicker">At a glance</span>
                 <strong>Works with the cameras you already own</strong>
                 <ul>
-                  <li>Connects over RTSP or ONVIF</li>
-                  <li>Processes video on site</li>
+                  <li>Connects to your existing cameras</li>
+                  <li>Runs alongside your current setup</li>
                   <li>Sends clips to dashboard and phone</li>
                   <li>Access by role and location</li>
                 </ul>

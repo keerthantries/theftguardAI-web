@@ -8,7 +8,7 @@ export default function SolutionsLayout({ children }) {
     <>
       <ChromeBoot />
       <div className="prog" id="prog"></div>
-      <SiteHeader />
+      <SiteHeader activePage="solutions" />
       {children}
       <SiteFooter />
     </>

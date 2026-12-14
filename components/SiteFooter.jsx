@@ -21,7 +21,6 @@ export default function SiteFooter({ isHome = false }) {
                 height={46}
               />
             </a>
-            <p>Intelligence in Every Frame.</p>
           </div>
           <div>
             <h2 className="fcol-title">Solutions</h2>

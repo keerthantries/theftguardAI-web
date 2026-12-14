@@ -294,6 +294,10 @@ header.solid .logo-text {
   background: rgba(224, 16, 42, 0.07);
   color: var(--blue);
 }
+.mmenu a.act {
+  background: rgba(224, 16, 42, 0.08);
+  color: var(--blue);
+}
 .mmenu .mbtn {
   justify-content: center;
   gap: 8px;

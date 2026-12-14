@@ -19,17 +19,17 @@ const STEPS = [
   {
     n: "01",
     t: "Connect",
-    d: "Link the IP cameras and recorders you already run over RTSP or ONVIF.",
+    d: "Connect to the cameras you already have. No new hardware needed.",
   },
   {
     n: "02",
     t: "Configure",
-    d: "Mark the shelves, counters and restricted zones that matter to your site.",
+    d: "Tell us which areas matter — shelves, counters and restricted zones.",
   },
   {
     n: "03",
     t: "Act",
-    d: "Get a clear alert with an evidence clip on your dashboard and phone.",
+    d: "Get a clear alert with a short evidence clip on your dashboard and phone.",
   },
 ];
 
@@ -86,8 +86,8 @@ export default function SolutionsIndexPage() {
               <h2>Choose the solution closest to your floor</h2>
             </div>
             <p>
-              Each one uses the same core platform. The difference is the zones,
-              modules and alerts tuned for that environment.
+              Each one uses the same core platform. The difference is the areas
+              and alerts tuned for that environment.
             </p>
           </div>
 

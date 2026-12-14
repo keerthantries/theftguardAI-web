@@ -103,6 +103,11 @@ export default function LeadsPage() {
 
   async function handleAddLead(e) {
     e.preventDefault();
+    const phoneDigits = newLead.phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 20) {
+      setError("Enter a valid phone number with at least 10 digits.");
+      return;
+    }
     setAdding(true);
     setError("");
     try {
@@ -392,6 +397,8 @@ export default function LeadsPage() {
                   <label className="label">Phone *</label>
                   <input
                     required
+                    type="tel"
+                    inputMode="numeric"
                     className="input"
                     value={newLead.phone}
                     onChange={(e) =>

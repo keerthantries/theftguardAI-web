@@ -7,11 +7,19 @@ const sections = links.map((link) => {
   return href.startsWith("#") ? document.querySelector(href) : null;
 });
 const highlight = $("nbg");
+const header = $("hd");
 const fab = $("fab");
 const assistant = $("assistant");
 const contact = $("contact");
 
 let queued = false;
+
+function navOffset() {
+  const bottom = header?.getBoundingClientRect().bottom ?? 84;
+  // Must be at least the CSS scroll-padding, or an anchored section sits just
+  // below the probe and the previous section stays highlighted.
+  return Math.max(104, bottom + 8);
+}
 
 function moveHighlight(link) {
   if (!highlight) return;
@@ -24,17 +32,7 @@ function moveHighlight(link) {
   highlight.style.width = `${link.offsetWidth}px`;
 }
 
-function spy() {
-  queued = false;
-  const probe = window.scrollY + 160;
-  let current = -1;
-
-  sections.forEach((section, index) => {
-    if (!section) return;
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    if (top <= probe) current = index;
-  });
-
+function setActive(current) {
   links.forEach((link, index) => {
     // Page links (e.g. /solutions/) are not scroll targets — keep their state.
     if (!sections[index]) return;
@@ -48,6 +46,60 @@ function spy() {
       ? links[current]
       : links.find((link) => link.classList.contains("act"));
   moveHighlight(activeLink || null);
+}
+
+/* Anchor targets can shift while late/lazy content above them mounts, so a
+   smooth anchor jump is re-aligned once the scroll comes to rest. */
+function sectionTop(el) {
+  return el.getBoundingClientRect().top + window.scrollY;
+}
+
+function alignTo(el) {
+  window.scrollTo({
+    top: Math.max(0, sectionTop(el) - navOffset()),
+    behavior: "instant",
+  });
+}
+
+let aim = null;
+let aimTimer = 0;
+let aimTries = 0;
+
+function settleAim() {
+  if (!aim) return;
+  const desired = Math.max(0, sectionTop(aim) - navOffset());
+  if (Math.abs(desired - window.scrollY) <= 2 || aimTries >= 8) {
+    aim = null;
+    spy();
+    return;
+  }
+  aimTries += 1;
+  window.scrollTo({ top: desired, behavior: "instant" });
+}
+
+function spy() {
+  queued = false;
+  // Small tolerance: scroll positions are rounded to device pixels.
+  const probe = window.scrollY + navOffset() + 4;
+  let current = -1;
+
+  sections.forEach((section, index) => {
+    if (!section) return;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    if (top <= probe) current = index;
+  });
+
+  // Contact is not in the nav. Clear the highlight once it takes over.
+  const contactTop = contact
+    ? contact.getBoundingClientRect().top + window.scrollY
+    : null;
+  if (contactTop !== null && probe >= contactTop) current = -1;
+
+  // A clicked target stays highlighted until the page settles on it.
+  const aimIndex = aim ? sections.indexOf(aim) : -1;
+  if (aimIndex >= 0) current = aimIndex;
+
+  setActive(current);
 
   if (fab && assistant) {
     const insideAssistant =
@@ -64,12 +116,96 @@ function onScroll() {
   requestAnimationFrame(spy);
 }
 
-links.forEach((link) => {
+links.forEach((link, index) => {
   link.addEventListener("mouseenter", () => moveHighlight(link));
   link.addEventListener("mouseleave", spy);
+
+  const target = sections[index];
+  if (!target) return;
+  link.addEventListener("click", () => {
+    // Highlight the chosen section immediately, then let the jump settle.
+    aim = target;
+    aimTries = 0;
+    setActive(index);
+    clearTimeout(aimTimer);
+    aimTimer = setTimeout(settleAim, 500);
+  });
 });
-window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener(
+  "scroll",
+  () => {
+    onScroll();
+    if (!aim) return;
+    clearTimeout(aimTimer);
+    aimTimer = setTimeout(settleAim, 160);
+  },
+  { passive: true },
+);
 window.addEventListener("resize", onScroll, { passive: true });
+
+// A manual scroll cancels the pending anchor correction.
+["wheel", "touchstart", "keydown"].forEach((name) =>
+  window.addEventListener(
+    name,
+    () => {
+      if (!aim) return;
+      aim = null;
+      clearTimeout(aimTimer);
+    },
+    { passive: true },
+  ),
+);
+
+// Cross-page hash links can land short while late content settles.
+let hashWatch = 0;
+let hashTries = 0;
+
+function stopHashWatch() {
+  clearInterval(hashWatch);
+  hashWatch = 0;
+}
+
+function alignHash() {
+  if (!window.location.hash || aim) return;
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (!target) return;
+  // Highlight the section the hash points at, exactly, even after layout shift.
+  if (sections.includes(target)) {
+    aim = target;
+    aimTries = 0;
+  }
+  alignTo(target);
+  spy();
+  if (aim) {
+    clearTimeout(aimTimer);
+    aimTimer = setTimeout(settleAim, 400);
+  }
+}
+
+function watchHash() {
+  if (!window.location.hash) return;
+  hashTries = 0;
+  stopHashWatch();
+  alignHash();
+  hashWatch = setInterval(() => {
+    // Keep correcting for a few seconds while lazy sections mount, then stop.
+    if (aim || ++hashTries > 25) return stopHashWatch();
+    alignHash();
+  }, 200);
+}
+
+if (window.location.hash) {
+  requestAnimationFrame(watchHash);
+  window.addEventListener("load", watchHash);
+}
+
+window.addEventListener("hashchange", watchHash);
+
+// Manual scrolling must win over the hash correction.
+["wheel", "touchstart", "keydown"].forEach((name) =>
+  window.addEventListener(name, stopHashWatch, { passive: true }),
+);
+
 spy();
 
 /* Mobile menu */

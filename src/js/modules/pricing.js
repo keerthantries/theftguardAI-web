@@ -65,14 +65,8 @@ var cur = -1,
 function price(p) {
   if (!p) return "Custom<small> pricing</small>";
   var value = Math.min(Math.round(yr ? p * 0.8 : p), 9999999);
-  var amount = value.toLocaleString("en-IN");
-  var long = amount.replace(/\D/g, "").length >= 6 ? ' class="price-sm"' : "";
   return (
-    "<span" +
-    long +
-    ">₹" +
-    amount +
-    "</span><small> / store / month</small>"
+    "₹" + value.toLocaleString("en-IN") + "<small> / store / month</small>"
   );
 }
 function updateFormPlan() {

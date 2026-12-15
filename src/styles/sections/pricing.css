@@ -266,12 +266,6 @@
 #pricing .plan .price {
   font-size: clamp(2rem, 3.5vw, 2.75rem);
 }
-#pricing .plan .price .price-sm {
-  display: inline-block;
-  font-size: 0.64em;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
 #pricing .plan ul {
   border-top: 1px dashed #d9d2c3;
   padding-top: 20px;

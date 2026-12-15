@@ -40,6 +40,12 @@
   .mods {
     min-width: 0;
   }
+  .split > *,
+  .plans > *,
+  .mods > *,
+  .fc4 > * {
+    min-width: 0;
+  }
 
   /* Header: compact bar, full-width sheet, comfortable taps */
   .navbar {
@@ -90,10 +96,6 @@
 
   footer {
     padding: 44px 0 22px;
-  }
-  .fc4 {
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
   }
   .fc4 a {
     min-height: 40px;

@@ -157,7 +157,7 @@
 }
 
 .sol-section {
-  padding: 54px 0;
+  padding-block: 54px;
 }
 .sol-section + .sol-section {
   border-top: 1px solid var(--line);
@@ -461,7 +461,7 @@ a.sol-card:hover {
     padding-bottom: 30px;
   }
   .sol-section {
-    padding: 38px 0;
+    padding-block: 38px;
   }
   .sol-grid,
   .sol-grid-3,
